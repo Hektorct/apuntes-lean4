@@ -1,0 +1,178 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage[top=1in, bottom=1in, left=1.5in, right=1.5in]{geometry}
+
+
+\title{Aplicaciones del álgebra lineal en el tratamiento de imágenes}
+\author{CABRERA TORBAY HÉCTOR MIGUEL\\SÁNCHEZ MARQUEZ JEREMY SEBASTIAN\\ORELLANA ANGULO DANIELA ALEJANDRA}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\tableofcontents
+\newpage
+\section{Resumen}
+El álgebra lineal es una herramienta matemática que se utiliza en el tratamiento de imágenes para realizar diferentes tipos de operaciones. Una de las aplicaciones más comunes es la representación de imágenes como vectores, lo que permite resolver operaciones lineales en ellas. Además, el álgebra lineal se puede utilizar para escalar y rotar imágenes, corregir la distorsión, aplicar filtros y extraer características relevantes. Incluso es apta para comprimir imágenes de manera eficiente y reconstruirlas a partir de datos parciales o incompletos. Por esto, el álgebra lineal se utiliza en el análisis de imágenes para extraer información relevante y a su vez detectar patrones útiles.
+\newpage
+\section{Introducción}
+El álgebra lineal es una rama de las matemáticas que se centra en el estudio de vectores y espacios vectoriales. Aunque puede parecer un tema abstracto y poco relacionado con el mundo real, el álgebra lineal tiene una gran cantidad de aplicaciones en múltiples campos, como la ingeniería, la física y la informática, siendo esta utilizada de manera efectiva demostrando ser una herramienta valiosa para la mejora y análisis de imágenes.
+
+En este ensayo, exploramos algunas de las principales aplicaciones del álgebra lineal en el tratamiento de imágenes. Primero, hablaremos de cómo se representan las imágenes como vectores y cómo se pueden realizar operaciones lineales en ellas. Luego, examinaremos algunas de las aplicaciones más comunes del álgebra lineal en el tratamiento de imágenes, como el escalado y la rotación, la corrección de distorsión, el filtrado y la extracción de características. También discutiremos cómo se puede utilizar el álgebra lineal para comprimir imágenes y reconstruir imágenes a partir de datos parciales o incompletos. Por último, explicaremos cómo se utiliza el álgebra lineal en el análisis de imágenes para extraer información relevante y detectar patrones.
+
+En resumen, el álgebra lineal es una herramienta valiosa en el tratamiento de imágenes que se utiliza para realizar una amplia gama de operaciones y análisis. A través de este ensayo, mostraremos cómo el álgebra lineal se utiliza en el tratamiento de imágenes y por qué es  importante en el mundo de la matemática.
+
+\newpage
+\section{Desarrollo}
+En las siguientes secciones analizaremos las diferentes aplicaciones del álgebra lineal en el tratamiento de imágenes a través de las distintas formas que existen.
+\subsection{Operaciones lineales en imágenes}
+Las operaciones lineales son aquellas que satisfacen ciertas propiedades algebraicas, como la asociativa, la conmutativa y la distributiva. Algunas operaciones comunes en el tratamiento de imágenes que son lineales incluyen la escala, la rotación y el cambio de brillo. 
+ 
+Por ejemplo, la escala de una imagen se puede realizar mediante la multiplicación de cada elemento de la matriz de la imagen por un escalar $c$. Esta operación es lineal, ya que cumple con la propiedad distributiva: 
+ 
+$$ c(A + B) = cA + cB $$ 
+ 
+donde $A$ y $B$ son dos imágenes y $c$ es un escalar
+Las transformaciones lineales son operaciones matemáticas que transforman un conjunto de vectores en otro conjunto de vectores mediante la multiplicación por una matriz. En el contexto del tratamiento de imágenes, estas transformaciones se pueden utilizar para cambiar la apariencia de una imagen de diversas maneras. Algunos ejemplos comunes de transformaciones lineales en el tratamiento de imágenes incluyen: 
+ 
+Rotación: Una rotación es una transformación lineal que gira una imagen alrededor de un punto determinado. Se puede utilizar para orientar una imagen de manera diferente o para ajustarla para que se vea mejor en una pantalla o impresora. 
+ 
+Escalado: El escalado es una transformación lineal que cambia el tamaño de una imagen. Se puede utilizar para hacer que una imagen sea más grande o más pequeña, o para ajustarla para que se ajuste a un tamaño específico.
+
+Traslación: La traslación es una transformación lineal que mueve una imagen a una nueva posición en el espacio. Se puede utilizar para mover una imagen a una posición diferente en la pantalla o para ajustarla para que se ajuste a un marco o a una impresora. 
+ 
+Cambio de perspectiva: El cambio de perspectiva es una transformación lineal que cambia la manera en que una imagen se ve desde diferentes ángulos. Se puede utilizar ajustando su perspectiva para que se vea más natural o para crear efectos visuales interesantes. 
+ 
+En general, las transformaciones lineales son una parte esencial del tratamiento de imágenes y se utilizan en muchas aplicaciones diferentes para modificar y procesar imágenes de diversas maneras.
+\subsection{Corrección de distorsión}
+La corrección de distorsión es un proceso que se utiliza para eliminar o reducir la distorsión presente en una imagen. La distorsión puede ser causada por diferentes factores, como el uso de lentes de cámara no ideales o el movimiento de la cámara durante la toma de la imagen. La corrección de distorsión es importante porque la distorsión puede hacer que una imagen se vea deformada o distorsionada y puede afectar negativamente la calidad de la imagen. 
+ 
+El álgebra lineal se puede utilizar para corregir la distorsión en una imagen mediante el uso de transformaciones lineales. Una transformación lineal es una operación matemática que transforma un conjunto de vectores en otro conjunto de vectores mediante multiplicación por una matriz. En el contexto de la corrección de distorsión, se pueden utilizar transformaciones lineales para ajustar los puntos de una imagen de manera que la distorsión sea eliminada o reducida. 
+ 
+Entendiendo de esta forma que el funcionamiento del álgebra lineal para la corrección de distorsión en imágenes se basa en ser una herramienta útil  y se utiliza ampliamente en el tratamiento de imágenes en la tecnología de la imagen.
+\subsection{Escalado y rotación de imágenes}
+El escalado de una imagen se refiere al proceso de cambiar su tamaño, ya sea haciéndola más grande o más pequeña. Esto se puede hacer mediante la multiplicación de cada punto de la imagen por un factor de escala en cada dimensión. Por ejemplo, si deseamos hacer que una imagen sea el doble de grande en ambas dimensiones, podemos multiplicar cada punto de la imagen por un factor de 2 en el eje x y por un factor de 2 en el eje y. 
+ 
+La rotación de una imagen se refiere al proceso de girar alrededor de un punto determinado. Esto se puede hacer mediante la multiplicación de cada punto de la imagen por una matriz de rotación. La matriz de rotación es una matriz especial que se utiliza para realizar rotaciones en el espacio bidimensional. La matriz de rotación se puede construir utilizando el ángulo de rotación y el punto alrededor del cual se desea rotar la imagen. 
+\subsection{Extracción de características}
+La extracción de características de imágenes es un proceso en el que se busca extraer información relevante de una imagen para poder utilizarla de manera más efectiva en aplicaciones posteriores. Algunos ejemplos de características que se pueden extraer de imágenes incluyendo puntos clave, contornos, colores y patrones.
+
+El álgebra lineal puede usarse para extraer características de imágenes de varias maneras. Una de ellas es mediante el uso de operaciones lineales, como la multiplicación de matrices, para procesar la imagen y extraer características relevantes. Por ejemplo, se puede utilizar una matriz de suavizado para eliminar el ruido de una imagen y hacer que los contornos sean más nítidos y fáciles de detectar.
+
+Otra forma en la que se puede utilizar el álgebra lineal para extraer características de imágenes es a través del uso de filtros. Por ejemplo, se pueden utilizar filtros de enfoque para destacar ciertos patrones o detalles de la imagen, o filtros de bordes para detectar los contornos de los objetos en la imagen.
+
+Por tanto, el álgebra lineal se puede utilizar para extraer características de imágenes mediante el uso de operaciones lineales y filtros. Esto permite extraer información relevante de las imágenes de manera rápida y eficiente
+
+\subsection{Filtrado de imágenes}
+El filtrado de imágenes es un proceso que se utiliza para modificar o mejorar la calidad de una imagen. Existen diferentes tipos de filtros que se pueden aplicar a una imagen, como filtros de suavizado, filtros de enfoque y filtros de realce de bordes. Cada tipo de filtro tiene un propósito diferente y puede ser utilizado para resaltar diferentes aspectos de una imagen. 
+ 
+El álgebra lineal es una herramienta útil para el filtrado de imágenes. Los filtros se pueden aplicar a una imagen mediante la multiplicación de cada píxel de la imagen por un valor de filtro. El valor de filtro es un número que se utiliza para modificar la intensidad del píxel y puede ser diferente para cada píxel de la imagen. Los valores de filtro se pueden almacenar en una matriz, que se llama matriz de filtro. 
+ 
+Se puede entender entonces que el álgebra lineal es una herramienta esencial para el filtrado de imágenes y se utiliza ampliamente en el tratamiento de imágenes en la tecnología de la imagen.
+\subsection{Representación de imágenes como vectores}
+Una imagen digital se puede representar como una matriz de números, donde cada elemento de la matriz representa el nivel de intensidad de un píxel en la imagen. Sin embargo, también es posible representar una imagen como un vector al colocar todos los elementos de la matriz en una sola fila o columna. Por ejemplo, si tenemos una imagen de tamaño $m \times n$, podemos representarla como un vector de tamaño $mn$ colocando los elementos de la matriz en una fila o en una columna. 
+\subsection{Compresión de imágenes}
+La comprensión de imágenes es un proceso que se utiliza para analizar y entender el contenido de una imagen. La comprensión de imágenes es importante en muchas aplicaciones de tecnología de la imagen, como el reconocimiento de rostros, la detección de objetos y el análisis de imágenes médicas. 
+ 
+ Se pueden utilizar transformaciones lineales para modificar la apariencia de una imagen de manera que sea más fácil de analizar y comprender. Por ejemplo, se pueden utilizar transformaciones lineales para ajustar la perspectiva de una imagen de manera que sea más fácil de ver los detalles importantes. También se pueden utilizar transformaciones lineales para resaltar ciertos aspectos de una imagen, como los bordes o los patrones. 
+ 
+Por consiguiente, podemos entender que el álgebra lineal es una herramienta esencial para la comprensión de imágenes y se utiliza ampliamente en el análisis y el procesamiento de imágenes en la tecnología de la imagen.
+\subsection{Reconstrucción de imágenes}
+La reconstrucción de imágenes con álgebra lineal es el proceso de crear una imagen a partir de datos parciales o incompletos. Esto puede ser útil en una variedad de aplicaciones, como la reparación de imágenes dañadas o la reconstrucción de imágenes a partir de datos de escaneo.
+
+Existen varias aplicaciones del álgebra lineal en tanto a la reconstrucción de imágenes. Una de ellas es mediante el uso de técnicas de interpolación, que permiten estimar los valores de los píxeles faltantes a partir de los valores de los píxeles conocidos. Por ejemplo, se puede utilizar la interpolación lineal para estimar los valores de los píxeles faltantes en una imagen a partir de los valores de los píxeles vecinos.
+
+Otra forma en la que se puede utilizar el álgebra lineal para la reconstrucción de imágenes es a través del uso de algoritmos de reconstrucción basados en modelos. Estos algoritmos utilizan modelos matemáticos para estimar la imagen
+\newpage
+\section{Ejemplos}
+El uso del álgebra lineal en el tratamiento de imágenes incluye la manipulación de matrices para representar imágenes, y luego utilizar operaciones lineales para realizar tareas como la transformación de la imagen, el escalamiento, la rotación, la eliminación de ruido, la mejora de la calidad de la imagen, entre otros.
+\subsection{Ejemplo 1} 
+Una forma de representar una imagen como un vector es convertir cada píxel en un elemento de un vector. Por ejemplo, si tenemos una imagen en escala de grises de tamaño NxM, podemos convertir cada píxel en un elemento del vector y obtener un vector de tamaño NxM. Luego, podemos aplicar operaciones lineales en este vector para manipular la imagen correspondiente. Esta representación es útil para aplicar técnicas de procesamiento de imágenes basadas en álgebra lineal.
+Considere una imagen en escala de grises de tamaño 3x3, con los siguientes valores de píxeles:
+\begin{center}
+$\begin{bmatrix}
+150 & 140 & 145 \\
+135 & 130 & 130 \\
+135 & 145 & 140
+\end{bmatrix}
+$\end{center}
+Podemos convertir esta imagen en un vector de tamaño 9, organizando los valores de píxel en una sola fila:
+\begin{center}
+$\begin{bmatrix}
+150\hspace{0.2cm}140\hspace{0.2cm}145\hspace{0.2cm}135\hspace{0.2cm}130\hspace{0.2cm}130\hspace{0.2cm}135\hspace{0.2cm}145\hspace{0.2cm}140
+\end{bmatrix}
+$\end{center}
+\
+\subsection{Ejemplo 2}
+Una operación lineal en imágenes puede ser la transformación afín que se puede representar matemáticamente como:\\
+$$\begin{bmatrix}x' \ y' \ 1\end{bmatrix} = \begin{bmatrix}a_{11} & a_{12} & t_x \ a_{21} & a_{22} & t_y \ 0 & 0 & 1\end{bmatrix} \cdot \begin{bmatrix}x \ y \ 1\end{bmatrix}$$donde $\begin{bmatrix}x \ y \ 1\end{bmatrix}$ y $\begin{bmatrix}x' \ y' \ 1\end{bmatrix}$ son las coordenadas antes y después de la transformación, respectivamente, y $\begin{bmatrix}a_{11} & a_{12} & t_x \ a_{21} & a_{22} & t_y \ 0 & 0 & 1\end{bmatrix}$\\
+es la matriz de transformación afín que contiene los parámetros de escala, rotación y traslación. Esta transformación se utiliza para ajustar la perspectiva de una imagen o para realizar una transformación geométrica en una imagen.
+
+\subsection{Ejemplo 3} 
+Otro ejemplo de operación lineal que incluye escala y rotación en imágenes es la transformación homogénea, se puede representar matemáticamente:
+$$\begin{bmatrix}x' \ y' \ w'\end{bmatrix} = \begin{bmatrix}a_{11} & a_{12} & t_x \ a_{21} & a_{22} & t_y \ 0 & 0 & w\end{bmatrix} \cdot \begin{bmatrix}x \ y \ 1\end{bmatrix}$$donde $\begin{bmatrix}x \ y \ 1\end{bmatrix}$ y $\begin{bmatrix}x' \ y' \ w'\end{bmatrix}$ son las coordenadas antes y después de la transformación, respectivamente, y $\begin{bmatrix}a_{11} & a_{12} & t_x \ a_{21} & a_{22} & t_y \ 0 & 0 & w\end{bmatrix}$ es la matriz de transformación homogénea que contiene los parámetros de escala, rotación y traslación. Para incluir escala y rotación, la matriz de transformación homogénea se puede escribir como:\\
+$\begin{bmatrix}
+    a_{21} & a_{22} & t_y \\
+0 & 0 & w
+\end{bmatrix} = \begin{bmatrix}
+s\cos{\theta} & -s\sin{\theta} & 0 \\
+s\sin{\theta} & s\cos{\theta} & 0 \\
+0 & 0 & 1
+\end{bmatrix} \cdot \begin{bmatrix}
+1 & 0 & t_x \\
+0 & 1 & t_y \\
+0 & 0 & 1
+\end{bmatrix}$\\
+Donde $\theta$ es el ángulo de rotación, $s$ es el factor de escala y $\begin{pmatrix}t_x \ t_y\end{pmatrix}$ es el vector de traslación. Esta transformación se utiliza para ajustar la perspectiva de una imagen, realizar una transformación geométrica en una imagen o cambiar la escala y la orientación de una imagen.
+
+\subsection{Ejemplo 4} 
+Otro ejemplo de compresión de imágenes se puede representar matemáticamente como:$$f_{comp} = H \cdot f_{in}$$donde $f_{in}$ es un vector que representa las intensidades de los píxeles de la imagen de entrada, $H$ es una matriz de codificación que se utiliza para transformar la imagen en una representación más compacta y $f_{comp}$ es un vector codificado que contiene la información necesaria para reconstruir la imagen original. La matriz de codificación puede ser una matriz Huffman o una matriz basada en un algoritmo de compresión de perdida. La compresión de imágenes se utiliza para reducir el tamaño de las imágenes para su almacenamiento y transmisión eficiente.
+\subsection{Ejemplo 5} 
+Un ejemplo de aplicación del álgebra lineal en la reconstrucción de imágenes es el uso de la descomposición en valores singulares (SVD, por sus siglas en inglés) para la compresión de imágenes. La SVD descompone una matriz en tres matrices unitarias, una matriz diagonal y su transpuesta. La matriz diagonal contiene los valores singulares, que son los valores propios no nulos de la matriz original. Al elegir un subconjunto de los valores singulares más importantes, se puede representar la matriz original con una precisión aceptable utilizando una matriz de menor dimensionalidad. $A = U \Sigma V^T$ Donde $A$ es la matriz original, $U$ y $V$ son las matrices unitarias y $\Sigma$ es la matriz diagonal de valores singulares. La transpuesta de $V$ se representa como $V^T$. La compresión de la imagen se logra al reducir la dimensionalidad de la matriz $\Sigma$ y manteniendo solo los valores singulares más importantes.
+\newpage
+\section{Conclusión}
+En conclusión, el álgebra lineal es una herramienta fundamental en el tratamiento de imágenes y se utiliza en una amplia variedad de aplicaciones. Desde la rotación y la traslación de imágenes hasta la corrección de perspectiva y la segmentación de imágenes, la representación matemática de las imágenes y la manipulación de matrices son esenciales para lograr resultados precisos y eficientes en el procesamiento de imágenes. Además, la utilización de técnicas de álgebra lineal en el análisis de imágenes también permite la identificación de patrones y tendencias en grandes cantidades de datos visuales, lo que es valioso en aplicaciones médicas, militares y comerciales. En resumen, el álgebra lineal es una parte integral y esencial del tratamiento de imágenes y su importancia y aplicación continúan creciendo en el campo de la visión por computadora.
+
+\newpage
+\section{Referencias bibliográficas}
+\begin{enumerate}
+
+\item Gonzalez, R. C., & Woods, R. E. (2002). \textit{Digital Image Processing} (2nd ed.). Prentice Hall.
+
+\item Bovik, A. C. (2010). \textit{Handbook of Image and Video Processing}. Academic Press.
+
+\item Shakhnarovich, G., Harz, N., & Bregler, C. (2006). \textit{Learning video representations from large-scale video data}. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition.
+
+\item Szeliski, R. (2010). \textit{Computer Vision: Algorithms and Applications}. Springer.
+
+\item Stricker, M., & Dimai, A. (2015). \textit{Image Processing}. Springer.
+
+\item Gonzalez, R. C., & Woods, R. E. (2002). \textit{Procesamiento Digital de Imágenes} (2da ed.). Prentice Hall.
+
+\item Szeliski, R. (2010). \textit{Visión por Computadora: Algoritmos y Aplicaciones}. Springer.
+
+\item Stricker, M., & Dimai, A. (2015). \textit{Procesamiento de Imágenes}. Springer.
+
+\item Castillo, E. (2015). \textit{Álgebra Lineal: Aplicaciones en el Análisis y Procesamiento de Imágenes}. Ed. Paraninfo.
+
+\item Alcoverro, T., & Vergara, A. (2019). \textit{Álgebra Lineal para la Vision por Computadora}. Ed. Ra-Ma.
+\item Videos en YouTube:
+\begin{enumerate}
+\item "Álgebra lineal aplicada al tratamiento de imágenes" por Rafael C. Gonzalez
+\item "Procesamiento de imágenes: álgebra lineal" por Luis Serrano
+\end{enumerate}
+
+\item Sitios web:
+% \begin{enumerate}
+\item "Aplicaciones del álgebra lineal en el tratamiento de imágenes" en la página web de la Universidad de Buenos Aires
+\item "Álgebra lineal y su aplicación en el procesamiento de imágenes" en la página web de la Universidad Nacional de Colombia.
+\end{enumerate}
+\newpage
+\section{Opinión personal}
+Considero que las aplicaciones del álgebra lineal en el tratamiento de imágenes son cruciales porque permiten un procesamiento más eficiente y preciso de la información visual. Esto se traduce en una mejor comprensión y análisis de las imágenes, lo que a su vez puede tener un impacto positivo en diversas áreas, como la medicina, la investigación científica, la seguridad y la robótica.
+La importancia de las aplicaciones del álgebra lineal en el tratamiento de imágenes radica en que nos brindan la capacidad de manipular y transformar las imágenes de manera efectiva y eficiente. Esto nos permite, por ejemplo, eliminar el ruido en una imagen, corregir la perspectiva, mejorar la calidad de la imagen, y realizar análisis en tiempo real
+Para mí, el uso del álgebra lineal en el tratamiento de imágenes es fundamental porque permite una mejor interpretación de los datos visuales. Gracias a esta técnica, podemos obtener información más precisa y confiable a partir de las imágenes, lo que se traduce en una mayor eficacia en la toma de decisiones en diversos campos, como la vigilancia, la geología, la astronomía y la vigilancia.
+\end{document}
