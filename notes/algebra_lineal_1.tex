@@ -1,0 +1,382 @@
+\documentclass[12pt]{article}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\renewcommand*{\familydefault}{\sfdefault}
+\usepackage[left=25mm, right=25mm, top=35mm, bottom=30mm, headheight=35mm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{color1}{RGB}{127, 41, 130}
+\definecolor{color2}{RGB}{75, 0, 130}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[utf8]{inputenc}%en el de dar la mano lit solo subimos las imagenes????%
+\usepackage{apacite}
+\bibliographystyle{apacite}
+\usepackage{amssymb}
+\usepackage{amsmath}
+
+
+%encabezado%
+\pagestyle{fancy}
+\cfoot{}
+\rhead{02-09-2023 \\    Pág. \thepage\ - \pageref{LastPage}}
+\lhead{\includegraphics[width=0.3\textwidth]{logo.png}}
+
+%documento
+\begin{document}
+    \begin{titlepage}
+        \newgeometry{left=2cm, right=1cm, top=2cm, bottom=2cm}
+        \begin{tikzpicture}[overlay, fill opacity=0.7] 
+            \fill[color1] (12,-27) rectangle (15,4);
+            \rotatebox{-45}{\fill[color2] (12,-23) rectangle (21,20);}
+        \end{tikzpicture}
+        
+        \begin{spacing}{1.5}
+            \noindent \Large{\textbf{Escuela Superior Politécnica del Litoral}}\\
+            Proyecto de Álgebra Lineal
+        \end{spacing}
+        
+        \vspace{1cm}     
+        \begin{minipage}{0.3\textwidth}
+            \huge\textbf{\rotatebox{90}{Completación de matrices}}
+        \end{minipage}
+        \hfill
+        \begin{minipage}{5cm}
+            \begin{spacing}{4}
+            {\color{white}\fontsize{50}{70}\selectfont \textbf{2\\ 0\\ 2\\ 3}}       
+            \end{spacing}
+            \vspace{2cm}
+
+        \end{minipage}
+        
+        \vfill
+        
+        \begin{flushleft}
+            \color{white}\LARGE\textbf{Integrantes}\\
+            \vspace{0.5cm}
+            \large
+            \begin{itemize}
+                \item \color{white}Jeremy Sánchez
+                \item \color{white}Daniela Orellana
+                \item \color{white}Héctor Cabrera
+                \item \color{white}Marco Ullón
+            \end{itemize}
+        \end{flushleft}
+    \end{titlepage}
+    \pagebreak
+    \tableofcontents
+    \newpage
+\section{Introduction}
+La completación de matrices, una disciplina clave en el ámbito de la estadística y el aprendizaje automático, desempeña un papel fundamental en la recuperación de valores faltantes en conjuntos de datos. Su aplicabilidad se extiende a diversas áreas, desde la imputación de datos incompletos en entornos médicos hasta la recomendación de productos en el comercio electrónico. A medida que esta área de investigación evoluciona, emergen tendencias y enfoques que amplían sus horizontes y la hacen más versátil y precisa. En este artículo, exploraremos algunas de estas tendencias, centrándonos en la incorporación de restricciones adicionales, el manejo de datos faltantes estructurados, la completación en tiempo real y la influencia del aprendizaje profundo. Además, abordaremos la importancia de métricas sólidas para evaluar la efectividad de los algoritmos en esta área en constante desarrollo.
+\section{Aplicaciones}
+La técnica de Matrix Completion tiene una amplia gama de aplicaciones en diversos campos debido a su capacidad para lidiar con matrices incompletas o dispersas. Aquí tienes algunas de las aplicaciones más destacadas:
+\begin{enumerate}
+    \item \textbf{Sistemas de Recomendación:}
+    
+    En sistemas de recomendación, como Netflix, Amazon y Spotify, se utilizan matrices para representar la relación entre usuarios y productos (películas, productos, canciones). Sin embargo, estas matrices suelen ser muy dispersas, ya que los usuarios solo han interactuado con un subconjunto de productos. Matrix Completion se utiliza para predecir y recomendar elementos que un usuario podría estar interesado en, llenando los valores faltantes en la matriz de interacciones usuario-producto.
+    
+    \item \textbf{Visión por Computadora:}
+    
+    En problemas de visión por computadora, como la recuperación de imágenes o la restauración de imágenes dañadas, Matrix Completion puede utilizarse para recuperar información faltante en imágenes o videos. Por ejemplo, puede utilizarse para llenar píxeles faltantes en una imagen borrosa o dañada.
+    
+    \item \textbf{Análisis de Datos e Imágenes Médicas:}
+    
+    En medicina, las imágenes médicas a menudo tienen datos faltantes debido a la naturaleza parcial de las exploraciones o imágenes incompletas. Matrix Completion se aplica para recuperar información faltante en imágenes médicas, lo que puede ser crucial para el diagnóstico y el tratamiento médico.
+    \\\\
+    \item \textbf{Procesamiento de Señales y Audio:}
+    
+    En el procesamiento de señales y audio, se pueden usar técnicas de Matrix Completion para llenar datos faltantes en registros de audio o señales, lo que es útil en aplicaciones de restauración y mejora de audio.
+    
+    \item \textbf{Redes Sociales y Análisis de Redes:}
+    
+    En las redes sociales y el análisis de redes, las matrices se utilizan para representar relaciones entre usuarios, amistades o conexiones en una red. Matrix Completion se emplea para predecir conexiones faltantes o identificar comunidades en redes sociales.
+    
+    \item \textbf{Procesamiento de Lenguaje Natural (NLP):}
+    
+    En NLP, las matrices se utilizan para representar relaciones entre palabras, documentos y características lingüísticas. Matrix Completion se utiliza para llenar espacios en matrices de co-ocurrencia de palabras o en matrices de factorización de términos-documentos.
+    
+    \item \textbf{Genómica y Bioinformática:}
+    
+    En genómica y bioinformática, las matrices se utilizan para representar datos de expresión génica y relaciones entre genes y proteínas. Matrix Completion puede ayudar a llenar datos faltantes en experimentos genómicos o en la inferencia de interacciones genéticas.
+    
+    \item \textbf{Economía y Finanzas:}
+    
+    En economía y finanzas, Matrix Completion se utiliza para estimar matrices de correlación de activos financieros, lo que es esencial en la construcción de carteras de inversión y la gestión de riesgos.
+    
+    \item \textbf{Procesamiento de Imágenes y Videos:}
+    
+    En el procesamiento de imágenes y videos, Matrix Completion se utiliza para llenar datos faltantes en secuencias de imágenes o videos, lo que puede ser útil en aplicaciones de restauración de imágenes y eliminación de ruido.
+    
+    \item \textbf{Problemas de Optimización:}
+    
+    Matrix Completion se utiliza en problemas de optimización convexa y no convexa, como el problema de la matriz de baja clasificación y la factorización matricial, para encontrar soluciones óptimas o aproximadas.
+\end{enumerate}
+Por lo que es facil entender que la completacion de matrices es una técnica versátil con aplicaciones en una amplia variedad de campos donde se encuentran matrices incompletas o dispersas, y su capacidad para llenar valores faltantes es esencial para la toma de decisiones y el análisis de datos en estas áreas.
+
+\section{Representación de Matrices}
+\section*{Matrix Completion (Completación de Matrices)}
+
+En el contexto de Matrix Completion (Completación de Matrices), se trabaja con matrices que suelen estar incompletas o tener valores faltantes. El objetivo principal de la Completación de Matrices es llenar estos valores faltantes o desconocidos para obtener una matriz completa que sea útil para análisis posteriores. A continuación, te explicaré cómo se representan las matrices en este contexto, destacando las diferencias entre matrices densas y matrices dispersas, así como cómo se manejan los valores faltantes.
+
+\subsection{Matrices Densas vs. Matrices Dispersas}
+
+En el caso de matrices densas, cada entrada de la matriz tiene un valor asignado. Esto significa que no hay valores faltantes, y la matriz está completamente llena. Las matrices densas son fáciles de representar y manipular, pero pueden ser ineficientes en términos de almacenamiento y procesamiento si son muy grandes, especialmente cuando la mayoría de los valores son cero.
+
+Por otro lado, las matrices dispersas contienen una gran cantidad de valores faltantes o ceros. Estas matrices son muy comunes en situaciones del mundo real, como sistemas de recomendación, análisis de datos, o datos incompletos en general. Representar estas matrices de manera eficiente es fundamental en Matrix Completion.
+
+\subsection{Representación de Matrices Dispersas}
+
+Para representar matrices dispersas, se utilizan diversas técnicas que permiten ahorrar espacio de almacenamiento y acelerar los cálculos. Algunas de las representaciones más comunes son:
+
+\begin{itemize}
+    \item \textbf{Compressed Sparse Row (CSR):} En esta representación, los valores no nulos de la matriz se almacenan junto con información sobre sus ubicaciones en filas y columnas. Los valores nulos no se almacenan explícitamente, lo que ahorra espacio y acelera las operaciones matriciales.
+    
+    \item \textbf{Compressed Sparse Column (CSC):} Similar a CSR, pero se almacenan los valores no nulos por columnas en lugar de por filas. Esta representación puede ser útil en ciertos cálculos y operaciones.
+    
+    \item \textbf{Dictionary of Keys (DOK):} Aquí, los valores no nulos se almacenan en un diccionario, donde las claves son pares de índices (fila, columna) y los valores son los elementos no nulos. Aunque es eficiente para la inserción y eliminación de elementos, puede ser menos eficiente en términos de espacio en comparación con CSR o CSC.
+\end{itemize}
+
+\subsection{Representación de Matrices Densas}
+
+La representación de matrices densas es más directa y sencilla en comparación con las matrices dispersas, ya que cada entrada de la matriz tiene un valor asignado. En este caso, cada elemento de la matriz se almacena de manera explícita en una estructura de datos. Aquí hay algunas consideraciones importantes sobre la representación de matrices densas:
+
+\begin{itemize}
+    \item \textbf{Arreglo Bidimensional:} La forma más común de representar matrices densas es mediante un arreglo bidimensional (o una lista de listas en lenguajes de programación como Python). Cada fila de la matriz se almacena como una lista o un vector, y todas las filas se combinan para formar la matriz completa.
+    
+    \item \textbf{Eficiencia en el Almacenamiento:} Las matrices densas son eficientes en términos de acceso a los elementos, ya que puedes acceder directamente a cualquier elemento de la matriz utilizando sus índices de fila y columna. Sin embargo, el espacio de almacenamiento necesario es proporcional al tamaño de la matriz, lo que puede ser un problema si estás trabajando con matrices muy grandes.
+    
+    \item \textbf{Operaciones Matriciales:} Las operaciones matriciales en matrices densas son generalmente más fáciles de implementar y más eficientes en términos de tiempo de ejecución que en matrices dispersas. Esto se debe a que no hay valores faltantes que requieran manipulación especial.
+    
+    \item \textbf{Ejemplo en Python:} Aquí hay un ejemplo de cómo se representaría una matriz densa en Python utilizando una lista de listas:
+    
+    Se crea una matriz 3x3 como ejemplo:
+    
+    \[ \text{matriz\_densa} = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix} \]
+    
+    Se accede al elemento en la fila 2 y columna 3 (fila y columna indexadas desde 0):
+    
+    \[ \text{elemento} = \text{matriz\_densa}[1][2] \]
+    
+    Esto devolverá 6.
+\end{itemize}
+
+Las matrices densas se representan de manera directa mediante arreglos bidimensionales en los que cada elemento tiene un valor asignado. Son eficientes en términos de acceso y manipulación de elementos, pero pueden ocupar mucho espacio de almacenamiento, especialmente cuando las matrices son grandes. Estas representaciones son ideales cuando los datos están completamente observados y no hay valores faltantes.
+
+\subsection{Manejo de Valores Faltantes}
+
+En Matrix Completion, el objetivo principal es llenar los valores faltantes de una matriz. Esto se logra mediante técnicas de imputación, que pueden ser basadas en reglas, estadísticas o algoritmos de aprendizaje automático. Algunos métodos comunes incluyen:
+
+\begin{itemize}
+    \item \textbf{Factorización de Matrices:} Utiliza descomposiciones matriciales como SVD (Descomposición de Valores Singulares) o técnicas de factorización matricial para estimar los valores faltantes en función de las relaciones entre las filas y las columnas existentes.
+    
+    \item \textbf{Regularización:} Se pueden aplicar técnicas de regularización para controlar el sobreajuste y mejorar la precisión de la imputación de valores faltantes.
+    
+    \item \textbf{Aprendizaje Automático:} Se pueden emplear modelos de aprendizaje automático, como regresión, redes neuronales o métodos de vecinos más cercanos, para predecir los valores faltantes en función de los valores conocidos y otras características.
+\end{itemize}
+
+En resumen, en Matrix Completion, la representación de matrices es fundamental, especialmente cuando se trata de matrices dispersas con valores faltantes. Se utilizan técnicas de representación eficientes y métodos de imputación para completar los valores desconocidos y obtener una matriz completa que pueda utilizarse en análisis y aplicaciones posteriores.
+
+\section{Técnicas de Matrix Completion}
+
+La completación de matrices es un problema fundamental en diversas aplicaciones de procesamiento de datos, y existen varias técnicas y métodos para abordarlo.
+
+\subsection{Factorización de Matrices}
+
+La factorización de matrices es una técnica común en Matrix Completion. Consiste en descomponer la matriz original en dos o más matrices más pequeñas que, cuando se multiplican, se aproximan a la matriz original. Uno de los algoritmos más conocidos es la Descomposición en Valores Singulares (SVD), que busca una aproximación de rango menor para la matriz original. El método de Factorización de Matrices se utiliza ampliamente en sistemas de recomendación, donde se descompone una matriz de interacciones usuario-elemento en matrices de usuarios y elementos para predecir las recomendaciones.
+
+\subsection{Alternating Least Squares (ALS)}
+
+ALS es un algoritmo de optimización utilizado para la completación de matrices. Funciona alternando entre la optimización de las filas y las columnas de la matriz para ajustar los valores faltantes. Este enfoque es eficaz para matrices muy grandes y dispersas y se utiliza en sistemas de recomendación, como el algoritmo ALS utilizado en la plataforma Netflix.
+
+\subsection{Gradient Descent}
+
+El Descenso de Gradiente es un enfoque de optimización utilizado para minimizar una función de pérdida que mide la diferencia entre la matriz original y su estimación. Este método ajusta gradualmente los valores en la matriz estimada para minimizar el error. Es ampliamente utilizado en algoritmos de completación de matrices y es especialmente eficaz cuando se trabaja con grandes conjuntos de datos.
+
+\subsection{Técnicas de Regresión}
+
+Las técnicas de regresión, como la regresión lineal y la regresión logística, se pueden adaptar para la completación de matrices. Estas técnicas se utilizan para predecir los valores faltantes en función de las relaciones observadas en la matriz original y las variables relacionadas. Son útiles en situaciones donde se pueden identificar relaciones lineales entre los elementos de la matriz.
+
+\subsection{Low-Rank Matrix Approximation}
+
+Otra técnica común es la aproximación de matrices de rango bajo. Esta técnica se basa en la idea de que muchas matrices en el mundo real tienen estructuras de baja clasificación, lo que significa que se pueden aproximar de manera efectiva utilizando solo un número limitado de vectores singulares más grandes. Esto puede reducir significativamente el espacio de almacenamiento y los cálculos necesarios para la completación de matrices.
+
+\subsection{Regularización}
+
+La regularización se utiliza para evitar el sobreajuste y mejorar la calidad de la completación de matrices. Al agregar términos de regularización a la función de pérdida, se puede controlar la complejidad del modelo y mejorar la generalización en la estimación de valores faltantes.
+
+\subsection{Tensor Completion}
+
+Además de la completación de matrices, también existe la completación de tensores, que se aplica cuando los datos están representados en formas multidimensionales. Los métodos de completación de tensores extienden las técnicas de completación de matrices para lidiar con estructuras de datos más complejas.
+
+Es importante destacar que la elección de la técnica de Matrix Completion adecuada depende del contexto y de la naturaleza de los datos. Cada técnica tiene sus ventajas y desventajas, y su aplicabilidad varía según la situación. En muchos casos, es necesario realizar experimentos y comparar varias técnicas para determinar cuál funciona mejor para un conjunto de datos específico.
+
+\section{Algoritmos Principales}
+
+Para abordar el problema de Matrix Completion, se han desarrollado varios algoritmos efectivos:
+
+\begin{enumerate}
+    \item \textbf{Singular Value Thresholding (SVT):} Este algoritmo se basa en la descomposición de valores singulares (SVD) de la matriz y utiliza una técnica de umbralización para estimar las entradas faltantes. SVT ha demostrado ser eficaz en muchas aplicaciones y es conocido por su simplicidad y rendimiento.
+    
+    \item \textbf{Alternating Least Squares (ALS):} ALS es un algoritmo iterativo que descompone la matriz en dos submatrices y alterna entre optimizar una de ellas mientras mantiene la otra constante. Se utiliza comúnmente en sistemas de recomendación.
+    
+    \item \textbf{Gradient Descent-based Methods:} Algunos enfoques utilizan el descenso de gradiente para minimizar la función de costo. Estos métodos son eficaces, pero pueden requerir ajustes cuidadosos de los hiperparámetros.
+\end{enumerate}
+
+Muchos algoritmos de Matrix Completion se basan en la factorización de matrices, donde la matriz original se descompone en matrices más pequeñas que representan características latentes. Esto facilita la imputación de valores faltantes y reduce la dimensionalidad. Además, la regularización es crucial para evitar el sobreajuste y mejorar la generalización de estos modelos. Los hiperparámetros se seleccionan cuidadosamente para optimizar el rendimiento del algoritmo. La evaluación de los algoritmos de Matrix Completion se realiza utilizando métricas como el error cuadrático medio (RMSE) o el coeficiente de correlación de Pearson para medir la calidad de las predicciones en los datos de prueba. Estos algoritmos se aplican en sistemas de recomendación, recuperación de información, procesamiento de imágenes médicas, llenado de valores faltantes en bases de datos y más.
+
+\section{Propiedades}
+
+Dada su capacidad para rellenar matrices con valores faltantes, incompletas o dispersas, la Matrix Completion presenta varias propiedades importantes:
+
+\begin{enumerate}
+    \item \textbf{Capacidad para Lidiar con Datos Incompletos:} La principal propiedad de Matrix Completion es su capacidad para tratar con matrices que tienen muchos valores faltantes o desconocidos. Esto es especialmente útil en situaciones del mundo real donde los datos pueden estar incompletos debido a diversas razones. Por ejemplo, en una matriz de calificaciones de películas por parte de usuarios, se pueden llenar las calificaciones faltantes basándose en relaciones latentes entre usuarios y películas.
+    
+    \item \textbf{Modelado de Relaciones Latentes:} Matrix Completion se basa en la idea de que las matrices incompletas suelen tener relaciones latentes subyacentes entre filas y columnas. Estas relaciones latentes pueden ser descubiertas y utilizadas para llenar los valores faltantes. Por ejemplo, en una matriz de puntuaciones de productos en una tienda en línea, Matrix Completion puede descubrir relaciones latentes entre productos y características, lo que ayuda a llenar valores faltantes y predecir preferencias futuras.
+    
+    \item \textbf{Utilización de Técnicas de Factorización:} En muchas implementaciones de Matrix Completion, se utilizan técnicas de factorización matricial, como SVD (Descomposición de Valores Singulares) o métodos de factorización no negativa, para estimar los valores faltantes en función de las estructuras latentes identificadas. Por ejemplo, en la recomendación de música, se descompone una matriz de usuarios y canciones para predecir calificaciones faltantes y recomendar música.
+    
+    \item \textbf{Conservación de Propiedades Estructurales:} La completación de matrices tiende a conservar propiedades estructurales de las matrices originales, como la simetría o la positividad. Esto es importante en aplicaciones donde las características estructurales son críticas. Por ejemplo, en una matriz de similitud entre nodos en una red social, Matrix Completion puede llenar valores faltantes conservando la propiedad de simetría.
+    
+    \item \textbf{Aplicabilidad en Diversos Campos:} La Matrix Completion tiene una amplia gama de aplicaciones en campos como sistemas de recomendación, visión por computadora, análisis de datos, medicina, procesamiento de señales y más. Su versatilidad la convierte en una herramienta valiosa en múltiples disciplinas.
+    
+    \item \textbf{Problema de Optimización:} La completación de matrices se formula a menudo como un problema de optimización, donde se busca encontrar la matriz completa que mejor se ajuste a los datos observados mientras se cumplen restricciones, como la baja clasificación de la matriz resultante. Por ejemplo, se puede utilizar para encontrar la mejor matriz que se ajuste a las preferencias de usuario para productos.
+    
+    \item \textbf{Regularización y Estabilidad:} Para mejorar la estabilidad y el rendimiento de la herramienta, a menudo se aplican técnicas de regularización que controlan el sobreajuste y mejoran la generalización del modelo a datos desconocidos. Por ejemplo, en sistemas de recomendación, se puede agregar un término de regularización para evitar valores extremos.
+    
+    \item \textbf{Escalabilidad:} La escalabilidad puede ser un desafío en aplicaciones, especialmente cuando se trabaja con grandes conjuntos de datos. Se han desarrollado enfoques y algoritmos eficientes para abordar este problema y manejar matrices de gran tamaño. Por ejemplo, en un motor de búsqueda que completa una matriz de consultas de usuario y resultados de búsqueda.
+    
+    \item \textbf{Evaluación de Desempeño:} Para evaluar la eficacia de las técnicas de Matrix Completion, se utilizan métricas como el error cuadrático medio (MSE) y el error relativo para comparar los valores estimados con los valores reales. Por ejemplo, en sistemas de recomendación, se puede calcular el MSE para medir el rendimiento en la imputación de valores faltantes.
+\end{enumerate}
+
+La Matrix Completion es una herramienta valiosa en una variedad de aplicaciones debido a sus propiedades y características. Se ha convertido en un campo de investigación activo debido a su utilidad en situaciones donde se necesitan datos completos y precisos a partir de matrices parcialmente observadas.
+
+
+
+
+\section{Investigaciones futuras}
+\noindent La completación de matrices es un área de investigación en estadística y aprendizaje automático que se centra en recuperar o estimar valores faltantes en una matriz de datos. Esta tarea es importante para muchas aplicaciones, desde imputar datos faltantes en conjuntos de datos incompletos hasta recomendar productos y predecir tendencias en campos como la medicina, la economía y la tecnología. A medida que avanza la investigación en esta área, se han identificado varias tendencias y áreas de interés que han ampliado el alcance de la suplementación con matrices.A continuación vamos a detallar cada una de ellas.
+
+\subsection{Completación de matrices con restricciones adicionales}
+
+\noindent El aumento de matrices con restricciones adicionales es una rama avanzada  de la imputación de datos faltantes y se refiere a la estimación de  valores faltantes en una matriz de datos cuando se proporciona información adicional o restricciones específicas. Estas limitaciones pueden conocerse de antemano o conocerse a partir de la información disponible. En muchos casos,  simplemente completar los valores que faltan en la tabla no es suficiente; esto debe hacerse sujeto a restricciones o información adicional. Por ejemplo, en las recomendaciones de películas, es importante considerar la interacción entre los usuarios y las películas, así como la información del contenido, como el género y el director. La incorporación de estas restricciones adicionales en los algoritmos de llenado de matrices es una tendencia importante. Aquí ampliamos este concepto y discutimos algunas aplicaciones y enfoques comunes en este campo.
+\subsubsection{Restricciones de bajo rango}
+\noindent Una de las restricciones más comunes para completar matrices es la restricción de bajo nivel. Esta limitación se basa en la idea de que los datos sin procesar se pueden representar eficientemente como una combinación lineal de un número finito de funciones o componentes latentes. Los métodos de llenado de matrices con restricciones de bajo nivel tienen como objetivo encontrar una matriz de bajo nivel que se ajuste mejor a los datos observados y pueda ayudar a completar los valores faltantes.
+\subsubsection{Restricciones de similitud y correlación}
+\noindent En muchas aplicaciones, los datos pueden tener similitudes o correlaciones entre  filas o columnas de una matriz. Por ejemplo, en las recomendaciones de productos, los usuarios con preferencias similares pueden tener hábitos de compra similares. Los límites de similitud y correlación se utilizan para capturar estas relaciones y mejorar la calidad de las estimaciones de los datos faltantes.
+\subsubsection{Restricciones de positividad}
+\noindent En algunos casos, es importante que los valores evaluados en la tabla no sean  negativos. Por ejemplo, en aplicaciones médicas, las estimaciones de los datos faltantes, como las concentraciones de biomarcadores o los recuentos de células, deben ser positivas. Los métodos con restricciones de positividad garantizan que las estimaciones obedezcan a esta propiedad.
+\subsubsection{Restricciones de sparsity}
+\noindent En entornos donde los datos son inherentemente dispersos (la mayoría de las entradas son desconocidas o nulas), las restricciones de esparsidad pueden ser útiles. Estas restricciones fomentan la estimación de valores faltantes de manera que la mayoría de las entradas estimadas sigan siendo nulas, lo que refleja la naturaleza del conjunto de datos.
+\subsubsection{Restricciones de consistencia temporal}
+\noindent En aplicaciones que implican series temporales o datos secuenciales, como el análisis de datos financieros o el monitoreo ambiental, es importante considerar restricciones de consistencia temporal. Estas restricciones garantizan que las estimaciones de datos faltantes se ajusten a patrones temporales y eviten cambios bruscos o incoherencias en los datos a lo largo del tiempo.
+\subsubsection{Restricciones de conocimiento experto}
+\noindent En ciertos casos, los expertos en el dominio pueden proporcionar información adicional o restricciones específicas que deben cumplirse en la estimación de datos faltantes. Incorporar el conocimiento experto en el proceso de completación de matrices puede mejorar significativamente la calidad de las estimaciones.
+\subsection{Datos faltantes estructurados y no aleatorios}
+\noindent A menudo, los datos faltantes no son completamente aleatorios, sino que siguen ciertos patrones o estructuras. Por ejemplo, a algunos pacientes les pueden faltar más datos en el historial médico que a otros debido a determinadas características clínicas. La investigación se ha centrado en desarrollar técnicas para manejar eficientemente este tipo de datos estructurados y faltantes aleatoriamente.
+\subsection{Datos faltantes estructurados y no aleatorios}
+\noindent Con la proliferación de aplicaciones en tiempo real, como la detección de fraude en línea y la personalización del contenido de  sitios web, el llenado de matrices en tiempo real se ha vuelto esencial. Los investigadores están trabajando en algoritmos y métodos que puedan manejar los datos faltantes en tiempo real y proporcionar estimaciones precisas y actualizadas.
+\subsection{Aprendizaje profundo y completación de matrices}
+\noindent  Las técnicas de aprendizaje profundo, como las redes neuronales, también se aplican cada vez más a la graduación matrimonial. Estas redes pueden capturar relaciones complejas entre  elementos matriciales y mejorar la calidad de las estimaciones en comparación con los métodos tradicionales.
+\subsection{Evaluación y métricas robustas}
+\noindent Al desarrollar nuevos algoritmos y técnicas de llenado de matrices, también es importante contar con métricas sólidas para evaluar su desempeño. La investigación se centra en el desarrollo de métricas que reflejen con precisión la calidad de las evaluaciones y la capacidad de los algoritmos para funcionar en situaciones específicas.
+
+\section{Completando Matrices}
+Completación de matrices en Python utilizando la biblioteca Pandas y Scikit-learn. En este proyecto, vamos a abordar la Completación de matrices utilizando una técnica simple llamada Imputación de la Media.
+
+El primera paso:\\
+\texttt{pip install pandas scikit-learn}\\
+eso es para preparar el entorno
+De forma aleatoria obtenemos una matriz con valores faltantes: 
+\begin{table}[h]
+\centering
+\begin{tabular}{ccc}
+\hline
+  A   &   B   &   C   \\
+\hline
+1.0 & NaN & 1.0 \\
+2.0 & 2.0 & 2.0 \\
+NaN & 3.0 & 3.0 \\
+4.0 & NaN & 4.0 \\
+5.0 & 5.0 & NaN \\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccc}
+\hline
+  A   &         B     &    C    \\
+\hline
+1.0 & 3.333333 & 1.0 \\
+2.0 & 2.000000 & 2.0 \\
+3.0 & 3.000000 & 3.0 \\
+4.0 & 3.333333 & 4.0 \\
+5.0 & 5.000000 & 2.5 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.7\textwidth]{primera.jpeg}
+  \caption{Descripción de la imagen.}
+  \label{fig:mi_imagen}
+\end{figure}
+
+OTRO EJEMPLO:
+Tenemos esta matriz 10x10:
+\[
+\begin{bmatrix}
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 3 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 2 & 0 & 2 & 0 & 0 & 5 & 0 & 4 \\
+0 & 5 & 0 & 0 & 0 & 5 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 4 & 0 & 0 & 3 & 5 & 0 & 0 \\
+5 & 0 & 4 & 0 & 5 & 0 & 0 & 0 & 4 & 3 \\
+0 & 0 & 0 & 0 & 0 & 0 & 2 & 3 & 5 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\end{bmatrix}
+\]
+
+Luego utilizando python hacemos el completado de matrices con el método de valores singulares dando como resultado esta matriz\\
+
+\[
+\begin{bmatrix}
+0.00000000e+00 & 0.00000000e+00 & 0.00000000e+00 & 0.00000000e+00 & 0.00000000e+00 \\
+1.17172627e+00 & -7.01099036e-01 & 6.36613562e-03 & -7.50422722e-01 & 4.41568016e-01 \\
+1.37958375e-01 & 3.50334902e-01 & 7.23527019e-01 & 2.95603524e-01 & 2.77207172e-01 \\
+5.34744007e+00 & 2.27433274e+00 & -8.08476324e-02 & -3.39543458e+00 & -1.91595646e+00 \\
+9.70450588e-03 & 9.83741160e-02 & 7.06908300e+00 & -6.73770243e-02 & -3.80878439e-02 \\
+0.00000000e+00 & 0.00000000e+00 & 0.00000000e+00 & 0.00000000e+00 & 0.00000000e+00 \\
+2.98387562e+00 & 5.97924294e+00 & -7.59731304e-02 & 4.54881965e-02 & 2.30573478e+00 \\
+8.27015902e+00 & -4.57291704e+00 & 6.24462711e-02 & 5.05578411e-01 & 1.12759537e+00 \\
+3.71393563e+00 & 2.31231410e+00 & -8.96523055e-03 & 3.95243814e+00 & -1.75426487e+00 \\
+0.00000000e+00 & 0.00000000e+00 & 0.00000000e+00 & 0.00000000e+00 & 0.00000000e+00 \\
+\end{bmatrix}
+\]\\\\\\
+
+Por ultimo si graficamos la matriz con matplotlib.pyplot
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.7\textwidth]{segundo.jpeg}
+  \caption{Descripción de la imagen.}
+  \label{fig:mi_imagen}
+\end{figure}
+
+
+\section{Conclusión}
+La completación de matrices se presenta como una disciplina en constante evolución que desempeña un papel crucial en diversas aplicaciones. La incorporación de restricciones adicionales, la gestión de datos estructurados y no aleatorios, la adaptación a entornos en tiempo real y la influencia del aprendizaje profundo están impulsando esta área hacia niveles de precisión y aplicabilidad sin precedentes. A medida que los desafíos en la imputación de datos faltantes se vuelven más complejos, la colaboración entre expertos en dominios específicos y científicos de datos es esencial para aprovechar todo su potencial. Además, la continua investigación en métricas sólidas permitirá evaluar y perfeccionar los algoritmos que impulsan esta disciplina, asegurando así un futuro prometedor para la completación de matrices en el mundo de la estadística y el aprendizaje automático.
+
+\newpage
+\section{Referencias}
+Candes, E. J., \& Recht, B. (2009). Exact matrix completion via convex optimization. Foundations of Computational mathematics, 9(6), 717-772. \\
+
+Mazumder, R., Hastie, T., \& Tibshirani, R. (2010). Spectral regularization algorithms for learning large incomplete matrices. Journal of machine learning research, 11(Aug), 2287-2322).
+\end{document}
