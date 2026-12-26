@@ -1,0 +1,146 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath} % Required for mathematical formulas
+\usepackage{amsfonts} % Required for mathematical fonts
+\usepackage{amssymb} % Required for mathematical symbols
+
+\title{Análisis de la Radiación de un Pulsar mediante Integración Compleja}
+\author{Héctor Cabrera}
+\date{August 2024}
+
+\begin{document}
+
+\maketitle
+
+\section{Introducción}
+
+Los pulsars son estrellas de neutrones que emiten radiación electromagnética de forma periódica. Este fenómeno es de gran interés en la astrofísica, especialmente en el análisis del espectro de radiación en función de la frecuencia. En este reporte, se analiza la intensidad de la radiación de un pulsar modelada como una función compleja en el dominio de la frecuencia. El objetivo es calcular la integral compleja de esta función utilizando el teorema de los residuos para entender la distribución de la radiación alrededor de una frecuencia característica \( \nu_0 \).
+
+\section{Teoría}
+
+\subsection{Función de Intensidad}
+
+Consideramos la función compleja que describe la intensidad de la radiación en función de la frecuencia \( \nu \):
+
+\[
+I(\nu) = \frac{e^{i \nu \tau}}{(\nu - \nu_0)^2 + \gamma^2}
+\]
+
+donde:
+\begin{itemize}
+    \item \( \nu_0 \) es la frecuencia característica del pulsar.
+    \item \( \gamma \) es el ancho de la línea de emisión.
+    \item \( \tau \) es un parámetro de fase.
+\end{itemize}
+
+\subsection{Selección del Contorno}
+
+Para evaluar la integral compleja de \( I(\nu) \), seleccionamos un contorno en el plano complejo. Un contorno circular de radio \( R \) centrado en \( \nu_0 \) es una elección natural, ya que rodea la región donde la frecuencia \( \nu \) toma valores.
+
+\subsection{Cálculo del Residuo}
+
+La integral a evaluar es:
+
+\[
+\int_{\Gamma} \frac{e^{i \nu \tau}}{(\nu - \nu_0)^2 + \gamma^2} d\nu
+\]
+
+donde \( \Gamma \) es el contorno circular elegido. Usando el teorema de los residuos, identificamos los polos de la función \( I(\nu) \) en:
+
+\[
+\nu = \nu_0 \pm i \gamma
+\]
+
+El residuo en el polo simple \( \nu = \nu_0 + i \gamma \) se calcula como:
+
+\[
+\text{Res}\left( \frac{e^{i \nu \tau}}{(\nu - \nu_0)^2 + \gamma^2}, \nu_0 + i \gamma \right) = \frac{e^{i (\nu_0 + i \gamma) \tau}}{2 i \gamma}
+\]
+
+\section{Ejemplo Numérico}
+
+Consideramos los siguientes valores:
+\begin{itemize}
+    \item \( \nu_0 = 1400 \text{ MHz} \)
+    \item \( \gamma = 5 \text{ MHz} \)
+    \item \( \tau = 0.0001 \text{ s} \)
+\end{itemize}
+
+El residuo se calcula como:
+
+\[
+\text{Res} = \frac{e^{i (1400 \cdot 0.0001) - 5 \cdot 0.0001}}{2 i \cdot 5}
+\]
+
+Calculamos:
+
+\[
+e^{i (1400 \cdot 0.0001) - 5 \cdot 0.0001} = e^{i \cdot 0.14 - 0.0005}
+\]
+
+\[
+e^{i \cdot 0.14} \approx \cos(0.14) + i \cdot \sin(0.14) \approx 0.990 + i \cdot 0.14
+\]
+
+\[
+e^{-0.0005} \approx 1 - 0.0005 \approx 0.9995
+\]
+
+\[
+e^{i \cdot 0.14 - 0.0005} \approx (0.990 + i \cdot 0.14) \cdot 0.9995 \approx 0.989 + i \cdot 0.1397
+\]
+
+\[
+\text{Res} = \frac{0.989 + i \cdot 0.1397}{2 i \cdot 5} = \frac{0.989 + i \cdot 0.1397}{10 i}
+\]
+
+Separando la parte real e imaginaria:
+
+\[
+\text{Res} = \frac{0.989}{10 i} + \frac{0.1397 i}{10 i} = -\frac{0.989}{10} i + \frac{0.1397}{10}
+\]
+
+\[
+\text{Res} = -0.0989 i + 0.01397
+\]
+
+Multiplicando por \( 2 \pi i \):
+
+\[
+\int_{\Gamma} \frac{e^{i \nu \tau}}{(\nu - \nu_0)^2 + \gamma^2} d\nu = 2 \pi i \cdot \left( -0.0989 i + 0.01397 \right)
+\]
+
+\[
+= 2 \pi i \cdot -0.0989 i + 2 \pi i \cdot 0.01397
+\]
+
+\[
+= 2 \pi \cdot 0.0989 + 2 \pi i \cdot 0.01397
+\]
+
+\[
+= 0.1978 \pi + 0.0279 \pi i
+\]
+
+\section{Interpretación Física}
+
+La integral obtenida proporciona información sobre la intensidad total de la radiación en la frecuencia alrededor de \( \nu_0 \). La fase \( \tau \) y el ancho de línea \( \gamma \) afectan la distribución de la radiación, lo que permite interpretar cómo se distribuye la energía en diferentes frecuencias.
+
+\section{Conclusión}
+
+En este reporte se ha analizado la radiación de un pulsar mediante la integración compleja, concluyendo que el teorema de los residuos es una herramienta poderosa para entender la distribución de la radiación en función de la frecuencia. Este análisis contribuye al entendimiento de fenómenos astrofísicos y refuerza la importancia de las matemáticas en la física.
+
+\begin{thebibliography}{99}
+
+\bibitem{Taylor_Weisberg}
+J. H. Taylor and J. M. Weisberg, \textit{Pulsar Astronomy}, 2nd ed., Cambridge University Press, 2005.
+
+\bibitem{Brown_Churchill}
+J. Brown and R. Churchill, \textit{Complex Variables and Applications}, 9th ed., McGraw-Hill Education, 2018.
+
+\bibitem{Press_et_al}
+W. H. Press, S. A. Teukolsky, W. T. Vetterling, and B. P. Flannery, \textit{Numerical Recipes: The Art of Scientific Computing}, 3rd ed., Cambridge University Press, 2007.
+
+\end{thebibliography}
+
+\end{document}
