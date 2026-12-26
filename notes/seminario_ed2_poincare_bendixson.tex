@@ -1,0 +1,247 @@
+\documentclass[10pt, aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\setbeamertemplate{navigation symbols}{} % Remove navigation symbols
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing, patterns, shapes, arrows, calc, positioning}
+
+% Personalizar colores si es necesario
+\setbeamercolor{title}{fg=blue!80!black}
+\setbeamercolor{frametitle}{fg=blue!80!black}
+
+% Comandos personalizados
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dotx}{\dot{x}}
+\newcommand{\doty}{\dot{y}}
+\newcommand{\bfx}{\mathbf{x}}
+\newcommand{\bfp}{\mathbf{p}}
+\newcommand{\bfz}{\mathbf{z}}
+
+% Configurar teoremas
+\theoremstyle{definition}
+\newtheorem{defi}{Definition}
+\newtheorem{teo}{Theorem}
+\newtheorem{lema}{Lemma}
+\newtheorem{coro}{Corollary}
+
+% Información de la portada
+\title{The Poincaré-Bendixson Theorem}
+\subtitle{Complete Analysis with Proof and Applications}
+\author{Héctor Cabrera}
+\institute{Escuela Superior Politécnica Del Litoral}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+\title{The Poincaré-Bendixson Theorem}
+\subtitle{Complete Analysis with Proof and Applications}
+\author{Héctor Cabrera}
+\institute{Escuela Superior Politécnica Del Litoral}
+\date{\today}
+\titlepage
+\end{frame}
+
+\begin{frame}{Fundamental Importance}
+\begin{itemize}
+\item Critical result in planar dynamical systems theory
+\item Provides complete classification of asymptotic behavior in $\mathbb{R}^2$
+\item Explains why chaos cannot occur in 2D continuous systems
+\item Foundation for proving existence of periodic solutions
+\item Applications across multiple scientific disciplines
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mathematical Framework}
+Consider autonomous systems in the plane:
+\[
+\begin{cases}
+\dot{x} = f(x,y) \\
+\dot{y} = g(x,y)
+\end{cases}
+\quad \text{or} \quad \dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}), \quad \mathbf{x} \in \mathbb{R}^2
+\]
+
+\begin{block}{Regularity conditions}
+$f, g \in C^1$ - ensures existence and uniqueness of solutions through each point
+\end{block}
+\end{frame}
+
+\begin{frame}{Core Concept: $\omega$-Limit Sets}
+\begin{definition}
+For a trajectory $\phi_t(\mathbf{x}_0)$, the $\omega$-limit set is:
+\[
+\omega(\mathbf{x}_0) = \{ \mathbf{p} \in \mathbb{R}^2 \, | \, \exists\, t_n \to \infty \text{ with } \phi_{t_n}(\mathbf{x}_0) \to \mathbf{p} \}
+\]
+\end{definition}
+
+\begin{itemize}
+\item Captures long-term behavior of trajectories
+\item Always closed and invariant
+\item May be a single point, periodic orbit, or more complex set
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Invariant Sets and Their Properties}
+\begin{definition}
+A set $M \subset \mathbb{R}^2$ is positively invariant if:
+\[
+\mathbf{x}_0 \in M \implies \phi_t(\mathbf{x}_0) \in M \quad \forall t \geq 0
+\]
+\end{definition}
+
+\begin{block}{Construction method}
+Often constructed using Lyapunov functions or by verifying that the vector field points inward everywhere on the boundary
+\end{block}
+\end{frame}
+
+\begin{frame}{Poincaré-Bendixson Theorem Statement}
+\begin{block}{Hypotheses}
+\begin{enumerate}
+\item $R \subset \mathbb{R}^2$ is compact (closed and bounded)
+\item $R$ is positively invariant under the flow
+\item Finite number of fixed points in $R$
+\end{enumerate}
+\end{block}
+
+\begin{block}{Conclusion}
+For any $\mathbf{x}_0 \in R$, $\omega(\mathbf{x}_0)$ is either:
+\begin{enumerate}
+\item A fixed point
+\item A periodic orbit
+\item A connected set of fixed points with connecting trajectories
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{Practical Corollary}
+\begin{corollary}
+If $\omega(\mathbf{x}_0)$ contains no fixed points, then it must be a periodic orbit.
+\end{corollary}
+
+\begin{block}{Application significance}
+Enables existence proofs for periodic solutions without explicit solution of differential equations
+\end{block}
+\end{frame}
+
+\begin{frame}{Example: Nonlinear Oscillator}
+Consider the system:
+\[
+\begin{cases}
+\dot{x} = y \\
+\dot{y} = -\delta y - x - x^3 \quad (\delta > 0)
+\end{cases}
+\]
+
+\begin{itemize}
+\item Single fixed point at $(0,0)$ (stable spiral)
+\item Energy function: $V(x,y) = \frac{1}{2}y^2 + \frac{1}{2}x^2 + \frac{1}{4}x^4$
+\item Derivative: $\dot{V} = -\delta y^2 \leq 0$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Constructing the Trapping Region}
+Define annular region:
+\[
+R = \{ (x,y) \in \mathbb{R}^2 \, | \, c_1 \leq V(x,y) \leq c_2 \}
+\]
+
+\begin{itemize}
+\item $R$ is compact and positively invariant ($\dot{V} \leq 0$)
+\item $(0,0)$ excluded for appropriate $c_1 > 0$
+\item No fixed points in $R$
+\item By corollary: $\omega(\mathbf{x}_0)$ must be periodic orbit
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Proof Strategy Overview}
+To prove: If $\omega(\mathbf{x}_0)$ is non-empty, compact, connected, and contains no fixed points, then it is a periodic orbit.
+
+\begin{enumerate}
+\item Establish general properties of $\omega$-limit sets
+\item Introduce concept of transversals
+\item Analyze monotonicity of intersections
+\item Construct periodic orbit from limiting behavior
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Transversals: Essential Tools}
+\begin{definition}
+A transversal $L$ is a smooth curve segment such that the vector field is not tangent to $L$ at any point.
+\end{definition}
+
+\begin{lemma}
+Trajectories cross transversals in a consistent direction, and intersection points along a transversal occur in monotonic sequence.
+\end{lemma}
+\end{frame}
+
+\begin{frame}{Core Argument of the Proof}
+\begin{itemize}
+\item Take $\mathbf{z} \in \omega(\mathbf{x}_0)$ (not fixed point)
+\item Construct transversal $L$ through $\mathbf{z}$
+\item Trajectory crosses $L$ at points $p_1, p_2, p_3, \dots$
+\item Points are monotonic on $L$ $\Rightarrow$ converge to $p^*$
+\item $p^* \in \omega(\mathbf{x}_0)$ and trajectory through $p^*$ is periodic
+\item $\omega(\mathbf{x}_0)$ equals this periodic orbit
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Third Case: Connected Structures}
+\begin{exampleblock}{Heteroclinic and homoclinic connections}
+\begin{itemize}
+\item Possible when fixed points exist in $\omega$-limit set
+\item Unstable manifolds connect to stable manifolds
+\item Forms closed loops containing fixed points
+\item $\omega$-limit set is the entire connection structure
+\end{itemize}
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Theoretical Significance}
+\begin{itemize}
+\item Complete classification of asymptotic behavior in 2D
+\item Explains absence of chaos in planar systems
+\item Provides geometric insight into flow structure
+\item Foundation for perturbation methods and Poincaré maps
+\item Contrasts with possible behaviors in higher dimensions
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Applications and Limitations}
+\begin{block}{Applications}
+\begin{itemize}
+\item Existence proofs for periodic solutions
+\item Stability analysis of nonlinear systems
+\item Modeling of oscillatory phenomena in science and engineering
+\end{itemize}
+\end{block}
+
+\begin{block}{Limitations}
+\begin{itemize}
+\item Restricted to two-dimensional systems
+\item Requires precise construction of invariant sets
+\item Does not extend to discrete systems or higher dimensions
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Conclusion}
+The Poincaré-Bendixson Theorem represents:
+\begin{itemize}
+\item A cornerstone of planar dynamical systems theory
+\item A complete characterization of possible asymptotic behaviors
+\item A powerful tool for existence proofs
+\item A fundamental result explaining structural differences between low and high-dimensional systems
+\end{itemize}
+
+\end{frame}
+
+
+
+
+\end{document}
