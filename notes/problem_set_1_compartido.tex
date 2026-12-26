@@ -1,0 +1,922 @@
+\documentclass[a4paper,12pt]{article}
+\author{}
+\date{}
+\usepackage[papersize={216mm,330mm},tmargin=20mm,bmargin=20mm,lmargin=20mm,rmargin=20mm]{geometry}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathabx}%\for eqref
+\usepackage{lscape}
+\usepackage{graphicx}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Escuela Superior Politécnica del Litoral}
+\chead{\thepage}
+\rhead{Facultad de Ciencias Naturales y Matemáticas}
+\lfoot{Differential Equations II}
+\cfoot{Problem Set I}
+\rfoot{Prof. Jesús Aponte, Ph. D}
+
+\title{\Large \textbf {Escuela Superior Politécnica del Litoral}\\ Facultad de Ciencias Naturales y Matemáticas \\ Differential Equations II\\ \vspace{5mm} \LARGE \textbf{Problem Set I} \\ \vspace{0.5cm} \normalsize por  \\\vspace{0.5cm} \Large \textit{Héctor Cabrera} \\ \vspace{0.5cm} \Large \textit{Micaela Cadena}}
+%\title{\Large \textbf Escuela Superior Politécnica del Litoral}\\ Facultad de Ciencias Naturales y Matemáticas \\ Análisis Matemático II \\ \vspace{5mm} \LARGE \textbf{Topología: Ejercicios Propuestos} \\ \vspace{1cm} \normalsize por \\ \vspace{1cm} \Large \textit{Micaela Cadena}}
+\begin{document}
+	\maketitle
+%	\begin{table}[!ht]
+%		\begin{tabular}{c c c}
+%			\textit{"Não vamos entrar em pânico! Vou vender} \\ \textit{um de meus fígados, posso viver com} \\ \textit{um só..."} \textbf{- Homer J. Simpson} & & 
+%		\end{tabular}
+%	\end{table}
+
+
+\begin{enumerate}
+    \item Find the real Jordan form of the matrix
+    \[
+    A = \begin{bmatrix}
+    -2 & -3 & 1 & 4 & -4 \\
+    -3 & -9 & 1 & 5 & -1 \\
+    0 & -1 & -1 & 1 & -1 \\
+    -5 & -14 & 2 & 9 & -4 \\
+    -3 & -9 & 0 & 7 & -4
+    \end{bmatrix}
+    \]
+    and a real Jordan basis (yes!).
+
+
+    
+The characteristic polynomial of the matrix \( A \) is:
+
+\[
+p(t) = -t^5 - 7t^4 - 20t^3 - 28t^2 - 19t - 5
+\]
+
+equivalently:
+
+\[
+p(t) = -(t + 1)^3 \cdot (t^2 + 4t + 5)
+\]
+
+For complex numbers, the quadratic factor further decomposes as:
+
+\[
+p(t) = -(t + 1)^3 (t + 2 - i)(t + 2 + i)
+\]
+
+The matrix \( A - (-1)I \) (i.e., \( A + I \)) is:
+
+\[
+A + I = \begin{bmatrix}
+-1 & -3 & 1 & 4 & -4 \\
+-3 & -8 & 1 & 5 & -1 \\
+0 & -1 & 0 & 1 & -1 \\
+-5 & -14 & 2 & 10 & -4 \\
+-3 & -9 & 0 & 7 & -3
+\end{bmatrix}
+\]
+
+This is obtained by adding the identity matrix \( I \) to the original matrix \( A \):
+\[
+A + I = A - (-1)I
+\]
+
+
+When solving the system \((A + I)\mathbf{x} = \mathbf{0}\) to find the eigenspace for \(\lambda = -1\), we obtain the following solution:
+
+\[
+\begin{cases}
+x_1 = x_5 \\
+x_2 = \frac{1}{2}x_5 \\
+x_3 = \frac{1}{2}x_5 \\
+x_4 = \frac{3}{2}x_5 \\
+x_5 = x_5
+\end{cases}
+\]
+
+The general solution is:
+\[
+\mathbf{X} = x_5 \begin{pmatrix} 1 \\ \frac{1}{2} \\ \frac{1}{2} \\ \frac{3}{2} \\ 1 \end{pmatrix}
+\]
+
+The fundamental system of solutions consists of the single eigenvector:
+\[
+\mathbf{v}_1 = \begin{pmatrix} 1 \\ \frac{1}{2} \\ \frac{1}{2} \\ \frac{3}{2} \\ 1 \end{pmatrix}
+\]
+
+The matrix $(A + I)^3$ is given by:
+
+\[
+(A + I)^3 = \begin{bmatrix}
+4 & 8 & -4 & -4 & 0 \\
+-4 & -8 & 0 & 8 & -4 \\
+0 & 0 & 0 & 0 & 0 \\
+-4 & -8 & -2 & 10 & -6 \\
+0 & 0 & -2 & 2 & -2
+\end{bmatrix}
+\]
+
+For the generalized eigenspace of $(A + I)^3\mathbf{x} = \mathbf{0}$, we obtain the general solution:
+
+\[
+\mathbf{X} = \begin{pmatrix}
+-2x_2 + 2x_4 - x_5 \\
+x_2 \\
+x_4 - x_5 \\
+x_4 \\
+x_5
+\end{pmatrix}
+\]
+
+The fundamental system of solutions consists of three linearly independent vectors:
+\[
+\begin{cases}
+\mathbf{w}_1 = \begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \\ 0 \end{pmatrix} & \text{(corresponds to } x_2\text{)} \\
+\mathbf{w}_2 = \begin{pmatrix} 2 \\ 0 \\ 1 \\ 1 \\ 0 \end{pmatrix} & \text{(corresponds to } x_4\text{)} \\
+\mathbf{w}_3 = \begin{pmatrix} -1 \\ 0 \\ -1 \\ 0 \\ 1 \end{pmatrix} & \text{(corresponds to } x_5\text{)}
+\end{cases}
+\]
+% In the Jordan basis construction section
+We take $\mathbf{w}_1$ and verify that it is not in the kernel of $(A + I)^2$:
+\[
+\mathbf{w}_1 \notin \ker(A + I)^2
+\]
+If this condition holds, then $\mathbf{w}_1$ will be our $\mathbf{v}_1$ (the highest-order generalized eigenvector in the Jordan chain for $\lambda = -1$).
+
+% Jordan chain construction
+To find $\mathbf{v}_2$, we build the Jordan chain by applying $(A + I)$ to $\mathbf{v}_1$:
+\[
+\mathbf{v}_2 = (A + I)^2\mathbf{v}_1
+\]
+
+After performing the calculation $(A + I)\mathbf{v}_1$, we obtain the vector $\mathbf{v}_2$:
+
+\[
+\mathbf{v}_2 = \begin{pmatrix} 
+-1 \\ 
+-2 \\ 
+-1 \\ 
+-4 \\ 
+-3 
+\end{pmatrix}
+\]
+
+The vector $\mathbf{v}_3$ is obtained analogously by multiplying $(A + I)$ with $\mathbf{v}_2$:
+
+\[
+\mathbf{v}_3 = (A + I)\mathbf{v}_2 = (A + I)\begin{pmatrix} -1 \\ -2 \\ -1 \\ -4 \\ -3 \end{pmatrix}
+\]
+
+{Computation Results}
+
+After performing the calculations, we obtain the eigenvector $\mathbf{v}_1$:
+
+\[
+\mathbf{v}_3 = \begin{pmatrix}
+2 \\
+1 \\
+1 \\
+3 \\
+2
+\end{pmatrix}
+\]
+
+\textbf{Jordan Basis Vectors}\\
+
+The complete Jordan chain for $\lambda = -1$ forms the set:
+
+\[
+\mathcal{B}_{\text{Jordan}} = \left\{
+\underbrace{\begin{pmatrix}
+-2 \\
+1 \\
+0 \\
+0 \\
+0
+\end{pmatrix}}_{\mathbf{v}_1},
+\underbrace{\begin{pmatrix}
+-1 \\
+-2 \\
+-1 \\
+-4 \\
+-3
+\end{pmatrix}}_{\mathbf{v}_2},
+\underbrace{\begin{pmatrix}
+2 \\
+1 \\
+1 \\
+3 \\
+2
+\end{pmatrix}}_{\mathbf{v}_3}
+\right\}
+\]
+
+
+
+
+
+The matrix \( A - (-2 + i)I \) (which equals \( A + (2 - i)I \)) is:
+
+\[
+A + (2 - i)I = \begin{bmatrix}
+-i & -3 & 1 & 4 & -4 \\
+-3 & -7-i & 1 & 5 & -1 \\
+0 & -1 & 1-i & 1 & -1 \\
+-5 & -14 & 2 & 11-i & -4 \\
+-3 & -9 & 0 & 7 & 2-i
+\end{bmatrix}
+\]
+
+
+For the complex eigenvalue $\lambda = -2 + i$, solving $(A + (2 - i)I)\mathbf{v} = \mathbf{0}$ yields:
+
+\[
+\mathbf{X} = x_5 \begin{pmatrix}
+1 - i \\
+1 + i \\
+0 \\
+2 + i \\
+1
+\end{pmatrix}
+\]
+
+The fundamental solution (complex eigenvector) is:
+\[
+\mathbf{v}_{\text{complex}} = \begin{pmatrix}
+1 - i \\
+1 + i \\
+0 \\
+2 + i \\
+1
+\end{pmatrix}
+\]
+
+The complex eigenvector can be decomposed as:
+
+\[
+\mathbf{v}_{\text{complex}} = \begin{pmatrix}
+1 - i \\
+1 + i \\
+0 \\
+2 + i \\
+1
+\end{pmatrix}
+= \begin{pmatrix}
+1 \\
+1 \\
+0 \\
+2 \\
+1
+\end{pmatrix}
++ i \begin{pmatrix}
+-1 \\
+1 \\
+0 \\
+1 \\
+0
+\end{pmatrix}
+\]
+
+\[
+\text{\textbf{B}} = \left\{ 
+\underbrace{
+\begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}}_{\mathbf{v}_1}, 
+\underbrace{
+\begin{pmatrix} -1 \\ -2 \\ -1 \\ -4 \\ -3 \end{pmatrix}}_{\mathbf{v}_2}, 
+\underbrace{
+\begin{pmatrix} 2 \\ 1 \\ 1 \\ 3 \\ 2 \end{pmatrix}}_{\mathbf{v}_3}, 
+\underbrace{
+\begin{pmatrix} -1 \\ 1 \\ 0 \\ 1 \\ 0 \end{pmatrix}}_{\Im(\mathbf{v})}, 
+\underbrace{
+\begin{pmatrix} 1 \\ 1 \\ 0 \\ 2 \\ 1 \end{pmatrix}}_{\Re(\mathbf{v})} 
+\right\}
+\]
+
+La matriz de Jordan para $A$ es:
+
+\[
+J = \begin{bmatrix}
+-1 &  0 &  0 &  0 &  0 \\
+ 1 & -1 &  0 &  0 &  0 \\
+ 0 &  1 & -1 &  0 &  0 \\
+ 0 &  0 &  0 & -2 & -1 \\
+ 0 &  0 &  0 &  1 & -2
+\end{bmatrix}
+\]
+
+
+    \item Let \( A \) be an \( n \times n \) matrix. Use the real Jordan form of \( A \) to show that
+    \[
+    \det(e^A) = e^{\mathrm{tr}(A)}.
+    \]
+    \textbf{Solution:}\\
+    Let \( \lambda \) be an eigenvalue of \( A \). For simplicity, let \( J_\lambda \) denote a Jordan \( \lambda \)-block, that is,
+\[
+J_\lambda = \mathrm{diag}(A_1, \ldots, A_\ell),
+\]
+where each \( A_i \) is a block of the form:
+\[
+A_i = 
+\begin{bmatrix}
+\lambda & 0 & 0 & \cdots & 0 \\
+1 & \lambda & 0 & \ddots & \vdots \\
+\vdots & \ddots & \ddots & \ddots & 0 \\
+\vdots & & \ddots & \lambda & 0 \\
+0 & \cdots & \cdots & 1 & \lambda
+\end{bmatrix}.
+\]
+
+For an elementary Jordan block \( A \), we have
+\[
+e^A = 
+\begin{bmatrix}
+e^\lambda  & 0 & 0 & \cdots & 0 \\
+1 & e^\lambda  & 0 & \ddots & \vdots \\
+0 & 1 & e^\lambda  & \ddots & 0\\
+\vdots & \vdots & \ddots & \ddots & 0 \\
+\frac{1}{(n-1)!} & 0 & \cdots & 1 & e^\lambda 
+\end{bmatrix}.
+\]
+Hence,
+\[
+\det(e^A) = \det\left( e^\lambda \cdot N \right) = e^{\lambda n} \cdot \det(N),
+\]
+where \( N \) is a unipotent upper triangular matrix with all diagonal entries equal to 1, so \( \det(N) = 1 \). Therefore,
+\[
+\det(e^A) = e^{n \lambda } = e^{\mathrm{tr}(A)}.
+\]
+
+From this, it is clear that the result is valid for the Jordan \( \lambda \)-block \( J_\lambda \). Now, let \( \lambda_1, \ldots, \lambda_k \) be the distinct eigenvalues of \( A \) (real or complex), and let \( \mathcal{B} \) be a basis for \( \mathbb{C}^n \) giving \( A_\mathbb{C} \), the Jordan canonical form of \( A \), that is,
+\[
+[ A_\mathbb{C}]_{\mathcal{B}} = \mathrm{diag}(J_{\lambda_1}, \ldots, J_{\lambda_k}).
+\]
+
+Then,
+\begin{align*}
+\det A_\mathbb{C}  &= \det e^{[ A_\mathbb{C}]_{\mathcal{B}}} \\
+&= \prod_{i=1}^{k} \det\left( \mathrm{diag}(e^{J_{\lambda_1}}, \ldots, e^{J_{\lambda_k}}) \right) \\
+&= \prod_{i=1}^{k} \det(e^{J_{\lambda_i}}) \\
+&= \prod_{i=1}^{k} e^{\mathrm{tr}(J_{\lambda_i})} \\
+&= e^{\sum_{i=1}^k \mathrm{tr}(J_{\lambda_i})} \\
+&= e^{\mathrm{tr}([ A_\mathbb{C}]_{\mathcal{B}})} \\
+&= e^{\mathrm{tr}(A_\mathbb{C})}.
+\end{align*}
+
+Also, observe that the determinant and the trace of a matrix are the same as the determinant and the trace of its complexification. Since the linear map \( A \mapsto A_\mathbb{C} \) respects matrix products and limits, we get that
+$$
+[e^{A}] _{\mathcal{C}} = e^{A_\mathbb{C}}.
+$$
+
+This concludes the proof.
+
+
+    
+
+    \item Prove that if every solution of a system \( x' = Ax \) tends to 0, then for every eigenvalue \( \lambda \) of \( A \), we have \( \mathrm{Re}(\lambda) < 0 \).\\
+    \textbf{Solution:}\\
+ Consider the linear system \( x'(t) = A x(t) \) with initial condition \( x(0) = x_0 \in \mathbb{R}^n \).
+
+Whose general solution is given by:
+\[
+x(t) = e^{tA} x_0,
+\]
+where \( e^{tA} \) denotes the matrix exponential of \( tA \).
+
+Now, we assume that \( \lim_{t \to \infty} x(t) = 0 \) for all \( x_0 \in \mathbb{R}^n \). This implies that
+\[
+\lim_{t \to \infty} e^{tA} = 0. \quad %\text{(in operator norm)}.
+\]
+
+Let \( A = PJP^{-1} \) be the real Jordan decomposition of \( A \), where \( J \) is a block diagonal matrix composed of Jordan blocks:
+\[
+J = \mathrm{diag}(J_{\lambda_1}, \ldots, J_{\lambda_k}).
+\]
+Then, by exponential matrix properties
+\[
+e^{tA} = P e^{tJ} P^{-1}, \quad \text{with} \quad e^{tJ} = \mathrm{diag}(e^{J_{\lambda_1}}, \ldots, e^{J_{\lambda_k}})
+\]
+
+For each Jordan \( \lambda_i \) - block \( J_{\lambda_i} \) we have:
+\[
+e^{tJ_i} = e^{\lambda_i t} \cdot P_i(t),
+\]
+where \( P_i(t) \) is a matrix polynomial in \( t \) of some $k$ degree, less than the size of the block.
+
+Thus, each component of the solution \( x(t) \) is a linear combination of terms of the form:
+\[
+t^k e^{\lambda_i t}, \quad k \in \mathbb{N}, \quad \lambda_i \in \mathbb{C}.
+\]
+
+Now, consider its asymptotic behavior as \( t \to \infty \):
+\begin{itemize}
+    \item If \( \operatorname{Re}(\lambda_i) = 0 \), then \( e^{\lambda_i t} \) is bounded but \( t^k \to \infty \), so the product diverges.
+    \item If \( \operatorname{Re}(\lambda_i) > 0 \), then \( t^k e^{\lambda_i t} \to \infty \), so the solution diverges.
+    \item If \( \operatorname{Re}(\lambda_i) < 0 \), then \( e^{\lambda_i t} \to 0 \), and \(t^k e^{\lambda_i t}\) converges to 0.
+\end{itemize}
+
+Therefore, the condition that \( x(t) \to 0 \) as \( t \to \infty \) for all \( x_0 \) implies:
+\[
+\operatorname{Re}(\lambda) < 0 \quad \text{for every eigenvalue } \lambda \text{ of } A.
+\]
+
+    \item Use the real Jordan form to classify all \( 3 \times 3 \) first-order differential systems (as we did for all \( 2 \times 2 \) systems).\\
+    \textbf{Solution:}\\
+%%%
+
+Let \( A \in \mathbb{R}^{3 \times 3} \). The general solution to the system \( x'(t) = A x(t) \) is given by
+\[
+x(t) = e^{tA} x_0.
+\]
+By the real Jordan decomposition, there exists an invertible matrix \( P \in \mathbb{R}^{3 \times 3} \) such that
+\[
+A = PJP^{-1},
+\]
+where \( J \) is a block-diagonal matrix composed of real \(\lambda\) - Jordan blocks. Then
+\[
+x(t) = P e^{tJ} P^{-1} x_0,
+\]
+so it suffices to study the structure of \( e^{tJ} \). We classify all possible Jordan forms \( J \) and describe the corresponding solutions.
+
+\textbf{Case I: Three real, distinct eigenvalues}
+
+Suppose \( A \) has three distinct real eigenvalues \( \lambda_1, \lambda_2, \lambda_3 \in \mathbb{R} \). Then
+\[
+J = \begin{bmatrix}
+\lambda_1 & 0 & 0 \\
+0 & \lambda_2 & 0 \\
+0 & 0 & \lambda_3
+\end{bmatrix}.
+\]
+
+\textbf{General solution:}
+\[
+x(t) = c_1 e^{\lambda_1 t} v_1 + c_2 e^{\lambda_2 t} v_2 + c_3 e^{\lambda_3 t} v_3,
+\]
+where \( v_1, v_2, v_3 \) are eigenvectors of \( A \).
+
+Analogous to the 2x2 systems, we obtain that:
+\begin{itemize}
+    \item if \( \lambda_1 < \lambda_2 < \lambda_3 <0 \), the phase portrait is a sink.
+    \item if \( 0 < \lambda_1 < \lambda_2 < \lambda_3 \), the phase portrait is a source.
+    \item if at least one of the signs of $\lambda_i$ for \(i=1,2,3\) differs from the rest, the phase portrait is a saddle.
+\end{itemize}
+
+\textbf{Case II: On real eigenvalue of algebraic mutiplicity 3}\\
+If geometric multiplicity is $3$. Then,
+\[
+J = \begin{bmatrix}
+\lambda & 0 & 0 \\
+0 & \lambda & 0 \\
+0 & 0 & \lambda
+\end{bmatrix}.
+\]
+\textbf{General solution:}
+\[
+x(t) = e^{\lambda t} (c_1 v_1+ c_2v_2 + c_3 v_3)\]
+where \(v_1, v_2, v_3\) are eigenvectors of $A$.\\
+Here we present two possible cases:
+\begin{itemize}
+    \item if \(\lambda <0\) we obtain a sink (focus).
+    \item if \(\lambda >0\) the phase portrait is a source (focus).
+\end{itemize}
+On the other hand, if geometric multiplicity $1$. Then,
+\[
+J = \begin{bmatrix}
+\lambda & 0 & 0 \\
+1 & \lambda & 0 \\
+0 & 1& \lambda
+\end{bmatrix}.
+\]
+
+If $\lambda$ has algebraic multiplicity 2, then:
+
+\[
+J = 
+\begin{pmatrix}
+\lambda & 0 & 0 \\
+1 & \lambda & 0 \\
+0 & 0 & \lambda
+\end{pmatrix}
+\]
+
+
+Its general solution presents linear combinations of terms of the form \(e^{\lambda t}, te^{\lambda t}, t^2 e^{\lambda t}.\)
+
+Here:
+if $\lambda<0$, we are presented with a stable improper node, otherwise if $\lambda>0$, the phase frame is an unstable improper node.
+
+\textbf{Case III: A \(2 \times 2\) Jordan block and a distinct real eigenvalue}
+
+Suppose \( A \) has a real eigenvalue \( \lambda \) with a Jordan block of size 2 and a distinct eigenvalue \( \mu \in \mathbb{R} \). Then
+\[
+J = \begin{bmatrix}
+\lambda & 0 & 0 \\
+1 & \lambda & 0 \\
+0 & 0 & \mu
+\end{bmatrix}.
+\]
+
+The general solution will be a linear combination of \(e^{\lambda t}, te^{\lambda t}\) and \( e^{\mu t}.\)
+where two vectors \( v, w \) will form a Jordan chain for \( \lambda \), and \( u \) is an eigenvector for \( \mu \).
+
+Here, the phase portrait will depend on the signs of \(\lambda\) and \(\mu\). 
+If they have opposite signs, the portrait corresponds to a saddle. If both signs are positive, it will be a source, and a sink if both signs are negative. The trajectories will be exponential curves in the 3-dimensional plane.(We might say, this is an improper node in 3D, stable for negative signs and unstable for positive signs)
+
+\textbf{Case IV: One real eigenvalue and a complex conjugate pair}
+
+Suppose \( A \) has a real eigenvalue \( \lambda \in \mathbb{R} \) and a pair of complex conjugate eigenvalues \( a \pm bi \), with \( b \neq 0 \). Then the real Jordan form is
+\[
+J = \begin{bmatrix}
+\lambda & 0 & 0 \\
+0 & a & b \\
+0 & -b & a
+\end{bmatrix}.
+\]
+
+\textbf{General solution:}
+\[
+x(t) = c_1 e^{\lambda t} v + e^{a t} \left( c_2 \cos(bt)\, u_1 + c_3 \sin(bt)\, u_2 \right),
+\]
+
+where \( v \) is an eigenvector for \( \lambda \), and \( u_1, u_2 \) span the plane corresponding to the complex conjugate pair.
+
+In a $xyz$-plane, the sign of \(\lambda\) causes exponential growth or decay in the z-axis, and the behaviour on the $xy$-plane will be analogous as in the 2x2 case. For \(a=0\), we will have a center, for negative a it's a spiral sink, or a spiral source for positive a. If b is negative the spirals tend to 0 counterclockwise, and for b positive, the spirals tend to 0 clockwise. 
+
+    \item Let \( A \) be an \( n \times n \) matrix. A matrix \( B \) is called a \textbf{real logarithm} of \( A \) if \( e^B = A \). Show that \( A \) has a real logarithm if and only if \( A \) is non-singular and the number of Jordan \( \lambda \)-blocks is even for each negative eigenvalue \( \lambda \).
+
+    For the first implication:
+
+$A$ has a real logarithm then it is nonsingular and moreover the number of blocks for each negative eigenvalue is even:
+
+\begin{itemize}
+    \item $A = e^{B}$, by exercise 2 we know that $\det(A) = e^{\text{tr}(B)}$, which guarantees that it is different from zero.
+
+
+    \item For all $\lambda \in \operatorname{spec}(A)$, $\lambda \neq 0$.
+    We know that if $\mu$ or $y$ is an eigenvalue of $B$, then $e^{\mu}$ is an eigenvalue of $e^{B}$.
+
+    It must exist $\mu_0 \in \operatorname{spec}(B)$ such that:
+    \[ e^{\lambda_0} = \mu < 0 \]
+    \[ \lambda = |\lambda| \cdot e^{i\pi} \]
+
+
+    \[
+    \begin{aligned}
+        &\mu_0 = \log(|\lambda|) + i\pi, \\
+    \end{aligned}
+    \]
+
+    an $\mu_0 = \log(|\lambda|) - i\pi$.
+
+    This leads us to:
+
+    \[
+    \begin{aligned}
+        \ker((A_{\mathbb C} - \lambda I) & = \ker((e^{B_{\mathbb C}} - e^{\mu_0}I) \oplus (e^{B_{\mathbb C }} - e^{\overline{\mu_0}}I)) \\
+        &= \ker(e^{B_{\mathbb C}} - e^{\mu_0}I) + \ker(e^{B_{\mathbb C}} - e^{\overline{\mu_0}}I) \\
+        & = 2m
+    \end{aligned}
+    \]
+\end{itemize}
+
+
+
+\*{Proof of Sufficiency}
+
+Let $A$ be an $n \times n$ nonsingular real matrix such that for every negative eigenvalue $\lambda$ of $A$, the number of Jordan $\lambda$-blocks is even. We will construct a real matrix $B$ such that $e^B = A$.
+
+We proceed through the following steps:
+
+\begin{enumerate}
+    \item \textbf{Real Jordan Canonical Form}: \\
+    Since $A$ is real and nonsingular, it admits a real Jordan decomposition. For each negative eigenvalue $\lambda = -|\lambda|$ (with geometric multiplicity $m$), the Jordan blocks come in pairs due to our evenness condition. Each pair can be represented as:
+    \[
+    \begin{pmatrix}
+    J(\lambda) & 0 \\
+    0 & J(\lambda)
+    \end{pmatrix},
+    \]
+    where $J(\lambda)$ is a standard Jordan block for $\lambda$.
+
+    \item \textbf{Logarithm for Negative Jordan Blocks}: \\
+    For each pair of Jordan blocks associated to $\lambda = -|\lambda|$, we take the complex logarithm $\mu = \log|\lambda| + i\pi$ and construct:
+    \[
+    B_\lambda = \begin{pmatrix}
+    \log|\lambda| & -\pi \\
+    \pi & \log|\lambda|
+    \end{pmatrix} \oplus \cdots \oplus \begin{pmatrix}
+    \log|\lambda| & -\pi \\
+    \pi & \log|\lambda|
+    \end{pmatrix},
+    \]
+    where the direct sum extends over all block pairs. Note that $e^{B_\lambda}$ recovers the original pair of Jordan blocks for $\lambda$.
+
+    \item \textbf{Logarithm for Positive and Complex Eigenvalues}: \\
+    For positive eigenvalues $\lambda > 0$, we take $B_\lambda = \log(\lambda)I$. For complex conjugate pairs $\lambda = re^{i\theta}$, we use real blocks of the form:
+    \[
+    B_\lambda = \begin{pmatrix}
+    \log r & -\theta \\
+    \theta & \log r
+    \end{pmatrix}.
+    \]
+
+    \item \textbf{Construction of $B$}: \\
+    The matrix $B$ is constructed as the direct sum of all $B_\lambda$ blocks corresponding to $A$'s Jordan decomposition. By construction, $B$ is real and satisfies $e^B = A$.
+\end{enumerate}
+
+
+
+    \item Consider the \( n \)-order differential equation
+    \[
+    x^{(n)} + a_{n-1} x^{(n-1)} + \cdots + a_1 x' + a_0 x = 0. \tag{*}
+    \]
+    We know that the change of variable
+    \[
+    x_1 = x, \quad x_2 = x', \quad \ldots, \quad x_n = x^{(n-1)}
+    \]
+    transforms (*) into the equivalent first order differential system
+    \[
+    x' = Ax = 
+    \begin{bmatrix}
+    0 & 1 & \cdots & 0 \\
+    0 & 0 & \cdots & 0 \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \cdots & 1 \\
+    -a_0 & -a_1 & \cdots & -a_{n-1}
+    \end{bmatrix}
+    x.
+    \]
+    \begin{enumerate}
+        \item Prove that the set of solutions of (*) is an \( n \)-dimensional subspace of \( C^\infty(\mathbb{R}) \).
+
+        Let \( x \) and \( y \) be solutions of the differential equation:
+\[
+w^{(n)} + a_{n-1} w^{(n-1)} + a_{n-2} w^{(n-2)} + \cdots + a_1 w' + a_0 w = 0. \quad (*)
+\]
+
+Consider a linear combination of \( x \) and \( y \):
+\[
+w = a x + b y, \quad \text{where } a, b \in \mathbb{R}.
+\]
+
+Compute the derivatives of \( w \):
+\[
+w' = a x' + b y',
+\]
+\[
+\vdots
+\]
+\[
+w^{(n)} = a x^{(n)} + b y^{(n)}.
+\]
+
+Substitute \( w \) and its derivatives into \((*)\):
+\[
+w^{(n)} + a_{n-1} w^{(n-1)} + \cdots + a_0 w = 
+\]
+\[
+= \left(a x^{(n)} + b y^{(n)}\right) + a_{n-1} \left(a x^{(n-1)} + b y^{(n-1)}\right) + \cdots + a_0 \left(a x + b y\right).
+\]
+
+Factor out \( a \) and \( b \):
+\[
+= a \left(x^{(n)} + a_{n-1} x^{(n-1)} + \cdots + a_0 x\right) + b \left(y^{(n)} + a_{n-1} y^{(n-1)} + \cdots + a_0 y\right).
+\]
+
+Since \( x \) and \( y \) are solutions of \((*)\), the expressions in parentheses vanish:
+\[
+= a \cdot 0 + b \cdot 0 = 0.
+\]
+
+Thus, \( w \) is also a solution of \((*)\). This shows that the set of solutions is closed under linear combinations, proving it is a subspace of \( C^{\infty}(\mathbb{R}) \).
+
+Let 
+\[ S_1 = \{ f : \mathbb{R} \rightarrow \mathbb{R} \, | \, (f^{(n)} + a_{n-1}f^{(n-1)} + \ldots + a_0f) = 0 \} \]
+
+and let 
+\[ S_2 = \{ x : \mathbb{R}^n \rightarrow \mathbb{R}^n \, | \, x' = A \cdot x \} \]
+
+where \( A \) is the general matrix.  
+From what was studied in class, we obtained that \( S_2 \) is \( n \)-dimensional.  
+
+Define 
+\[ T(f) := (f, f', \ldots, f^{(n-1)}) \]
+
+If \( f \in S_1 \), then  
+\[ \ {f^{(n)} + a_{n-1}f^{(n-1)} + \cdots + a_0f} = 0 \](\(*\))
+
+
+Let  
+\[ X = (f, f', \ldots, f^{(n)}) \]
+
+\[ A \cdot X = 
+\begin{pmatrix}
+0 & 1 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+-a_0 & -a_1 & \cdots & -a_{n-1} \\
+\end{pmatrix}
+\begin{pmatrix}
+f \\
+\vdots \\
+f^{(n-1)}
+\end{pmatrix}
+\]
+
+\[ = (f', f'', \ldots, f^{(n-1)}, -a_0 f - a_1 f' - \cdots - a_{n-1} f^{(n-1)}) \]
+
+From \((*)\), we obtain that  
+\[ = (f', f'', \ldots, f^{(n-1)}, f^{(n)}) = X' \]
+
+Let us see that it is direct. Let \( f, g \in S_1 \) and \( \alpha, \beta \in \mathbb{R} \).
+
+\[ T(\alpha f + \beta g) = (\alpha f' + \beta g', \ldots, \alpha f^{(n-1)} + \beta g^{(n-1)}) \]
+
+\[ = (\alpha f', \ldots, \alpha f^{(n-1)}) + (\beta g', \ldots, \beta g^{(n-1)}) \]
+
+\[ = \alpha(f', \ldots, f^{(n-1)}) + \beta(g', \ldots, g^{(n-1)}) \]
+
+\[ = \alpha T(f) + \beta T(g) \quad \text{(linear)} \]
+
+- Let us see that it is bijective.
+  \[ T(f) = T(g) \]
+  \[ (f, f', \ldots, f^{(n-1)}) = (g, g', \ldots, g^{(n-1)}) \]
+  \[ \implies f = g \]
+  
+- If \( x \in S_2 \), then it satisfies  
+  \[ x' = A \cdot x \]
+  \[ x_1' = x_2 \]
+If \( x \in S_2 \) then  
+\[x' = Ax\]  
+
+From this we obtain that  
+\[
+\begin{pmatrix}
+x_1' \\
+x_2' \\
+\vdots \\
+x_n'
+\end{pmatrix} = 
+\begin{pmatrix}
+x_2 \\
+x_3 \\
+\vdots \\
+-a_0x_1 - a_1x_2 - \cdots - a_{n-1}x_{n-1}
+
+\end{pmatrix}
+\]  
+
+It suffices to take the corresponding functions.  
+We only need to take  
+\[x_1 = f\]  
+We see that it satisfies  
+
+\[x_1 \in S_1\]
+
+\[f' = x'_1 = x_2\]
+
+\[f'' = x''_1 = x'_2=x_3\]
+
+We have the derivative relationships:
+\[ f^{(\mathbb{'''})} = x_1^{(\mathbb{'''})} = x_2^{(\mathbb{''})} = x_3^{(\mathbb{'})} = x_4 \]
+\[ f^{(n-1)} = x_1^{(n-1)} = \cdots = x_{(n-1)}^{(\mathbb{'})} = x_n \]
+and finally:
+\[ f^{(n)} = x_n' \]
+
+Performing the following calculation:
+\[ f^{(n)} + a_{n-1}f^{(n-1)} + \cdots + a_0f = \]
+\[ (-a_{n-1}f^{(n-1)} - a_{n-2}f^{(n-2)} - \cdots - a_0f) + a_{n-1}f^{(n-1)} + \cdots + a_0f = 0 \]
+
+This holds whenever we take:
+\[ x = (x_1, \ldots, x_n) \in S_2 \quad \text{there exists } f = x_1 \text{ with } x_1 \in S_1 \]
+
+That is, $T$ is surjective:
+
+The mapping $T: S_1 \to S_2$ defined by:
+\[ T(f) = (f, f', \ldots, f^{(n-1)}) \]
+is an isomorphism because:
+\begin{enumerate}
+    \item It's linear: $T(\alpha f + \beta g) = \alpha T(f) + \beta T(g)$
+    \item Injective: $T(f) = T(g) \Rightarrow f = g$
+    \item Surjective: For any $X \in S_2$, $\exists f \in S_1$ such that $T(f) = X$
+\end{enumerate}
+Thus, $\dim S_1 = \dim S_2 = n$.
+
+
+ 
+        \item Prove that the characteristic polynomial of \( A \) is
+        \[
+        p_A(t) = t^n + a_{n-1} t^{n-1} + \cdots + a_1 t + a_0.
+        \]
+
+
+\textbf{Step-by-Step Proof for Companion Matrix}\\
+
+Consider the companion matrix of size $n \times n$:
+\[
+A = 
+\begin{pmatrix}
+0 & 1 & 0 & \cdots & 0 \\
+0 & 0 & 1 & \cdots & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+-a_0 & -a_1 & -a_2 & \cdots & -a_{n-1}
+\end{pmatrix}
+\]
+
+\textbf{Base Case (n=1)}\\
+For $A = (-a_0)$:
+\[
+P(t) = \det(t - A) = t + a_0
+\]
+
+\textbf{Case n=2)}\\
+For $A = \begin{pmatrix}0&1\\-a_0&-a_1\end{pmatrix}$:
+\[
+P(t) = \det\begin{pmatrix}t&-1\\a_0&t+a_1\end{pmatrix} = t(t+a_1) + a_0 = t^2 + a_1 t + a_0
+\]
+
+\textbf{Case n=3)}\\
+For $A = \begin{pmatrix}0&1&0\\0&0&1\\-a_0&-a_1&-a_2\end{pmatrix}$:
+\[
+P(t) = \det\begin{pmatrix}t&-1&0\\0&t&-1\\a_0&a_1&t+a_2\end{pmatrix}
+\]
+\[
+= t \cdot \det\begin{pmatrix}t&-1\\a_1&t+a_2\end{pmatrix} + a_0 \cdot \det\begin{pmatrix}-1&0\\t&-1\end{pmatrix}
+\]
+\[
+= t(t(t+a_2)+a_1) + a_0 = t^3 + a_2 t^2 + a_1 t + a_0
+\]
+
+\textbf{General Case (n=k+1)}\\
+For the $(k+1)\times(k+1)$ matrix:
+\[
+P(t) = \det\begin{pmatrix}
+t & -1 & 0 & \cdots & 0 \\
+0 & t & -1 & \cdots & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+a_0 & a_1 & a_2 & \cdots & t+a_k
+\end{pmatrix}
+\]
+
+Expanding along first row:
+\[
+= t \cdot \det(\text{k}\times\text{k matrix}) + (-1)^k a_0 \cdot \det(\text{lower triangular})
+\]
+\[
+= t(t^k + a_k t^{k-1} + \cdots + a_1) + a_0 = t^{k+1} + a_k t^k + \cdots + a_0
+\]
+
+\textbf{Conclusion}\\
+By mathematical induction, the characteristic polynomial is:
+\[
+P(t) = t^n + a_{n-1}t^{n-1} + \cdots + a_1 t + a_0
+\]
+
+
+
+        
+        \item Prove that if \( \lambda \) is a real or complex eigenvalue of \( A \), then the index of the operator \( A_{\mathbb{C}} - \lambda I_{\mathbb{C}} \) restricted to \( E(A_{\mathbb{C}}, \lambda) \) coincides with the multiplicity of \( \lambda \) in the characteristic polynomial of \( A \) (in other words, there is exactly one elementary Jordan \( \lambda \)-block in the Jordan representation of \( A_{\mathbb{C}} \)).
+    \end{enumerate}
+
+\textbf{Proof.}\\
+Let \( T := A_{\mathbb{C}} - \lambda I \), and define the generalized eigenspace
+\[
+E := E(A_{\mathbb{C}}, \lambda) = \ker(T^m)
+\]
+for some minimal integer \( m \geq 1 \). Since \( \lambda \) is an eigenvalue of \( A_{\mathbb{C}} \), the operator \( T \) is nilpotent on \( E \).
+
+Let \( p_A(t) \in \mathbb{R}[t] \subset \mathbb{C}[t] \) denote the characteristic polynomial of \( A \), and let \( m \) denote the algebraic multiplicity of \( \lambda \), root of \( p_A(t) \). Then it is known that
+\[
+\dim E = m,
+\]
+i.e., the dimension of the generalized eigenspace equals the algebraic multiplicity of \( \lambda \).
+
+Now consider the Jordan canonical form of \( A_{\mathbb{C}} \). Since \( T \) is nilpotent on \( E \), its Jordan form consists of a direct sum of Jordan blocks of the form
+\[
+J_k(0) = \begin{bmatrix}
+0 &  & & 0 \\
+1& \ddots & & \\
+&\ddots & \ddots &  \\
+0 & &  1& 0
+\end{bmatrix}.
+\]
+Where $J_k(0)$ is a $k$x$k$ matrix
+
+Let \( k \) denote the index of \( T \), i.e., the minimal integer such that 
+$T^k=0$ but $T^{k-1}\neq 0$, or equivalently, \
+\[
+\ker(T^k) = \ker(T^{k+1}).
+\]
+Then \( k \) is the size of the largest Jordan block associated to \( \lambda \) in \( E \).
+
+Suppose there is exactly one Jordan block for \( \lambda \), and it is of size \( m \). Then, the dimension of \( E \) is \( m \). Also, the nilpotent operator \( T \) has a single Jordan block of size \( m \). Therefore, the index of \( T \) on \( E \) is \( m \).
+
+Conversely, suppose the index of \( T \) on \( E \) is \( m = \dim E \). Then, the largest Jordan block must have size \( m \). Since the total size of all Jordan blocks is \( m \), there can be only one block.
+Hence, there is exactly one Jordan block corresponding to \( \lambda \).\
+This concludes the proof.
+
+    
+\end{enumerate}
+
+
+
+	
+\end{document}
