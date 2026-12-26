@@ -1,0 +1,309 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{fancyhdr}
+\usepackage{geometry}
+
+\title{Exploración de los Números de Stirling: Teoría, Aplicaciones y Propiedades}
+\author{Cabrera Torbay Héctor Miguel\\
+Sánchez Márquez Jeremy Sebastián\\
+Orellana Angulo Daniela Alejandra}
+
+\date{Agosto 2023}
+
+\geometry{top=3cm}
+\geometry{margin=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.5cm]{logo_espol.png}}
+\fancyhead[R]{\includegraphics[width=5cm]{logo_fcnm.png}}
+\fancyfoot[C]{\thepage}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\newpage
+
+
+\section{Introducción}
+En el vasto mundo de las matemáticas, existen conceptos que, aunque a primera vista puedan parecer abstractos, desempeñan un papel crucial en la resolución de problemas en una amplia variedad de disciplinas. Los números de Stirling de conjuntos y ciclos son ejemplos extraordinarios de tales conceptos. A pesar de su aparente simplicidad, estos números combinatorios encierran un potencial sorprendente para contar, clasificar y modelar situaciones complejas. En este proyecto, nos sumergiremos en el fascinante universo de los números de Stirling, explorando sus definiciones, propiedades y aplicaciones en campos que abarcan desde la teoría de grupos hasta la estadística y la teoría de grafos.
+\section{Números de Stirling de Conjuntos}
+Los números de Stirling de conjuntos, denotados como S(n, k), son una secuencia de números combinatorios que se utilizan para contar las formas en que se pueden dividir un conjunto de n elementos en k subconjuntos no vacíos o particiones. Estos números son fundamentales en la teoría combinatoria y encuentran aplicaciones en diversas áreas de las matemáticas y la ciencia.
+\subsection{Definición}
+S(n, k) representa la cantidad de formas en que se pueden particionar un conjunto de n elementos en exactamente k subconjuntos no vacíos. Para ilustrar esto, consideremos un ejemplo simple: si tenemos un conjunto de 3 elementos (A, B, C) y queremos dividirlo en 2 subconjuntos, podemos hacerlo de las siguientes maneras:
+\begin{align*}
+\{A, B\}, \{C\} \\
+\{A, C\}, \{B\} \\
+\{B, C\}, \{A\}
+\end{align*}
+
+En este caso, S(3, 2) = 3, ya que hay tres formas distintas de particionar el conjunto en dos subconjuntos.
+\subsection{Propiedades}
+
+\textbf{Números de Stirling de Primera Especie (denotados como $S(n, k)$):}
+
+1. \textbf{Recurrencia}: Los Números de Stirling de Primera Especie obedecen una relación de recurrencia, que puede expresarse de la siguiente manera:
+
+\[
+S(n, k) = k \cdot S(n-1, k) + S(n-1, k-1)
+\]
+
+Esta relación permite calcular los números de Stirling de una fila a partir de los números de la fila anterior.
+
+2. \textbf{Suma de Stirling de Primera Especie}: La suma de los números de Stirling de Primera Especie para un valor fijo de "n" es igual a "n!" (n factorial), es decir:
+
+\[
+S(n, 1) + S(n, 2) + \ldots + S(n, n) = n!
+\]
+
+3. \textbf{Relación con los Números de Bell}: Los Números de Stirling de Primera Especie están relacionados con los Números de Bell, que cuentan las particiones de un conjunto. Específicamente, el número de maneras en que se pueden dividir n elementos en k conjuntos no vacíos es igual a $S(n, k)$ multiplicado por el número de Bell $B(k)$.
+
+\textbf{Números de Stirling de Segunda Especie (denotados como $S(n, k)$):}
+
+1. \textbf{Recurrencia}: Al igual que los Números de Stirling de Primera Especie, los Números de Stirling de Segunda Especie también obedecen una relación de recurrencia:
+
+\[
+S(n, k) = k \cdot S(n-1, k) + S(n-1, k-1)
+\]
+
+2. \textbf{Suma de Stirling de Segunda Especie}: La suma de los números de Stirling de Segunda Especie para un valor fijo de "n" es igual a los Números de Bell, que representan el número total de formas en que se pueden dividir n elementos en subconjuntos no vacíos:
+
+\[
+S(n, 1) + S(n, 2) + \ldots + S(n, n) = B(n)
+\]
+
+3. \textbf{Identidad de Vandermonde}: Los Números de Stirling de Segunda Especie están relacionados con el coeficiente binomial y siguen la siguiente identidad de Vandermonde:
+
+\[
+S(n+1, k+1) = S(n, k) + (n + 1) \cdot S(n, k+1)
+\]
+
+Estas propiedades son fundamentales para comprender y trabajar con los Números de Stirling de Primera y Segunda Especie en problemas de combinatoria y teoría de números.
+
+\subsection{Aplicaciones}
+
+Los números de Stirling de conjuntos, ya sean los de primera clase o los de segunda clase, tienen una amplia variedad de aplicaciones en diversas áreas de las matemáticas y la ciencia:
+\begin{enumerate}
+    \item \textbf{Combinatoria:}
+    Los números de Stirling de primera clase se utilizan para contar permutaciones de un conjunto, teniendo en cuenta las restricciones de ciclos.
+    Supongamos que tenemos un conjunto de 3 elementos:
+    $A = \{a, b, c\}$
+    Podemos usar los números de Stirling de primera clase para contar el número de permutaciones con exactamente 2 ciclos disjuntos. El número de permutaciones posibles en este caso sería:
+    $S(3, 2) = 3$
+    
+    Los números de Stirling de segunda clase se utilizan para contar particiones de un conjunto en subconjuntos no vacíos. Por ejemplo, la cantidad de formas en que puedes dividir un conjunto en grupos no ordenados.
+    Si tenemos un conjunto de 4 elementos:
+    $B = \{1, 2, 3, 4\}$
+    Podemos usar los números de Stirling de segunda clase para contar el número de formas en que podemos dividir este conjunto en dos subconjuntos no vacíos. Hay 7 formas posibles de hacerlo:\\
+    $\{\{1, 2, 3\}, \{4\}\}, \{\{1, 2, 4\}, \{3\}\}, \{\{1, 3, 4\}, \{2\}\}, \{\{2, 3, 4\}, \{1\}\}, \{\{1, 2\}, \\ \{3, 4\}\}, \{\{1, 3\}, \{2, 4\}\}, \{\{1, 4\}, \{2, 3\}\}$.
+
+    \item \textbf{Teoría de la probabilidad:}
+    Los números de Stirling de segunda clase se utilizan en la teoría de la probabilidad para calcular las probabilidades de distribución multinomial, que es útil en experimentos donde hay varias categorías de resultados posibles.
+    Supongamos que estamos lanzando un dado justo de 6 caras dos veces. Los números de Stirling de segunda clase se utilizan para calcular la cantidad de formas en que podemos obtener una suma particular de los resultados. Por ejemplo, si queremos encontrar la probabilidad de obtener una suma de 7, usamos:
+    $S(2, 7) = 6$
+    Lo que significa que hay 6 formas diferentes de obtener una suma de 7 al lanzar dos dados.
+
+    \item \textbf{Álgebra y Análisis:}
+    Los números de Stirling de segunda clase pueden usarse en álgebra para expresar potencias de matrices triangulares superiores. Por ejemplo, si tenemos una matriz triangular superior:
+    $A = \{\{1, 2, 3\}, \{0, 4, 5\}, \{0, 0, 6\}\}$
+    Entonces $A^k$ se puede expresar en términos de los números de Stirling de segunda clase.
+
+    \item \textbf{Teoría de números:}
+    Los números de Stirling de segunda clase están relacionados con la función partición, que cuenta el número de formas en que un número puede expresarse como una suma de enteros positivos, así como con la función partición. Por ejemplo:
+    $S(4, 2) = 11$
+    Significa que hay 11 formas diferentes de expresar el número 4 como la suma de 2 enteros positivos. Estas formas son:
+    $4 = 1 + 3 = 2 + 2 = 3 + 1 = 1 + 1 + 2 = 1 + 2 + 1 = 2 + 1 + 1 = 1 + 1 + 1 + 1 = 1 + 1 + 1 + 1$.
+
+    \item \textbf{Teoría de grafos:}
+    Los números de Stirling de segunda clase se utilizan para contar árboles generadores en un grafo, lo que es útil en el análisis de redes y conexiones en teoría de grafos.
+    Supongamos que tenemos un grafo con 4 nodos y queremos contar el número de árboles generadores en este grafo. Los números de Stirling de segunda clase se utilizan para calcular este número.
+
+    \item \textbf{Biología y Genética:}
+    En genética, los números de Stirling de segunda clase pueden utilizarse para calcular el número de formas en que diferentes alelos pueden combinarse en la descendencia de organismos con ciertos genotipos.
+    Supongamos que estamos estudiando la genética de un organismo que tiene 3 alelos diferentes para un gen particular: A, B y C. Queremos determinar cuántas formas diferentes hay para que la descendencia herede exactamente 2 de estos alelos. Podemos usar los números de Stirling de segunda clase para calcular esto. Si tenemos:
+    $S(3, 2) = 3$
+    Significa que hay 3 formas diferentes en que la descendencia puede heredar exactamente 2 de los 3 alelos (por ejemplo, AB, AC, BC).
+
+    \item \textbf{Estadísticas:}
+    En estadísticas, los números de Stirling se utilizan en la representación de variables aleatorias como sumas de variables discretas, lo que es útil en la teoría de la probabilidad y la estadística matemática.
+    Supongamos que estamos analizando datos de ventas en una tienda durante un período de tiempo y queremos calcular la probabilidad de que se realicen exactamente 3 ventas en un día determinado. Si tenemos una distribución de Poisson con una tasa de llegada de 2 ventas por día, podemos expresar la probabilidad de que se realicen exactamente 3 ventas en términos de números de Stirling de primera clase: 
+    $P(X = 3) = \left(\frac{2^3}{3!}\right) \cdot S(3, 3)$
+    Donde:
+    $S(3, 3) = 1$
+    Esto nos da la probabilidad deseada.
+
+    \item \textbf{Informática y Ciencia de la Computación:}
+    Los números de Stirling se utilizan en algoritmos de optimización, como el algoritmo de Bellman-Ford para encontrar caminos más cortos en grafos ponderados.
+    Por ejemplo, si estamos analizando el rendimiento de un algoritmo que divide un problema en subproblemas más pequeños y luego combina sus soluciones, podemos expresar el tiempo de ejecución en términos de números de Stirling. Esto nos ayuda a entender cómo crece el tiempo de ejecución en función del tamaño del problema.
+
+    \item \textbf{Física:}
+    En física teórica, los números de Stirling pueden utilizarse en la descripción de sistemas cuánticos y en la teoría de partículas para contar estados y procesos relevantes.
+    Por ejemplo, en la teoría de la estructura de núcleos atómicos, los números de Stirling de segunda clase pueden usarse para contar las formas en que los nucleones (protones y neutrones) pueden distribuirse en niveles de energía en el núcleo.
+\end{enumerate}
+
+\section{Números de Stirling de Ciclos}
+
+Los números de Stirling de ciclos son una secuencia de números combinatorios que se utilizan para contar las formas en que se pueden permutar un conjunto de n elementos en k ciclos disjuntos. Estos números son especialmente útiles en la teoría de grupos y la teoría de permutaciones. A continuación, se explican en detalle los números de Stirling de ciclos y algunas de sus aplicaciones.
+\subsection{Definición}
+Los números de Stirling de ciclos, denotados como $C(n, k)$, representan la cantidad de formas en que se pueden permutar un conjunto de $n$ elementos en exactamente $k$ ciclos disjuntos. Dos elementos están en el mismo ciclo si y solo si pertenecen al mismo ciclo de la permutación. Para ilustrar esto, consideremos un ejemplo con un conjunto de 4 elementos ($A$, $B$, $C$, $D$) y tratemos de permutarlo en 2 ciclos:
+
+\[
+(A, B)(C, D) \\
+(A, C)(B, D) \\
+(A, D)(B, C)
+\]
+
+En este caso, $C(4, 2) = 3$, ya que hay tres formas distintas de permutar el conjunto en 2 ciclos.
+
+\subsection{Propiedades}
+
+Los números de Stirling de segunda especie, denotados como $S(n, k)$, son una parte fundamental de la teoría combinatoria y tienen varias propiedades importantes:
+
+1. Definición:
+   \[
+   S(n, k) = \frac{1}{k!} \sum_{j=0}^{k} (-1)^j \binom{k}{j} (k-j)^n
+   \]
+
+2. Relación de recurrencia:
+   \[
+   S(n, k) = k \cdot S(n-1, k) + S(n-1, k-1)
+   \]
+
+3. Valores iniciales:
+   \[
+   S(n, 0) = 0 \quad \text{si } n \geq 1
+   \]
+   \[
+   S(0, 0) = 1
+   \]
+   \[
+   S(n, n) = 1 \quad \text{si } n \geq 1
+   \]
+
+4. Suma de los números de Stirling de una fila:
+   \[
+   \sum_{k=0}^{n} S(n, k) = n!
+   \]
+
+5. Números de Stirling y funciones exponenciales:
+   \[
+   x^n = \sum_{k=0}^{n} S(n, k) \cdot (x)_k
+   \]
+   Donde $(x)_k$ representa el símbolo de Pochhammer, definido como $(x)_k = x(x+1)(x+2)\cdots(x+k-1)$.
+
+6. Relación con los coeficientes binomiales:
+   \[
+   S(n, k) = \frac{1}{k!} \sum_{j=0}^{k} (-1)^j \binom{k}{j} (k-j)^n
+   \]
+
+7. Interpretación combinatoria:
+   $S(n, k)$ representa el número de formas en que se pueden dividir $n$ elementos en $k$ conjuntos no vacíos, sin tener en cuenta el orden.
+
+Estas propiedades destacan la versatilidad y la importancia de los números de Stirling de segunda especie en diversas áreas de las matemáticas y la combinatoria.
+
+
+
+\subsection{Aplicaciones}
+\begin{enumerate}
+    \item Combinatoria
+    \begin{itemize}
+        \item Conteo de permutaciones.
+        \item División de \(n\) elementos en \(k\) ciclos.
+    \end{itemize}
+
+    \item Teoría de Grupos
+    \begin{itemize}
+        \item Cálculo de permutaciones cíclicas en grupos de simetría.
+        \item Análisis de la estructura de grupos y sus representaciones.
+    \end{itemize}
+
+    \item Teoría de Particiones
+    \begin{itemize}
+        \item Conteo de particiones de un conjunto de \(n\) elementos en \(k\) partes no vacías.
+        \item Aplicación en teoría de números y teoría de representaciones.
+    \end{itemize}
+
+    \item Teoría de Grafos
+    \begin{itemize}
+        \item Conteo de permutaciones de vértices con la misma estructura cíclica en un grafo.
+        \item Utilidad en teoría de redes y teoría de grafos.
+    \end{itemize}
+
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.3\textwidth]{grafeto.jpeg} % Reemplaza "tu_imagen.png" con el nombre de tu archivo de imagen y ajusta el ancho según lo necesites.
+        \caption{imagen 1.}
+        
+    \end{figure}
+    \item Probabilidad y Estadísticas
+    \begin{itemize}
+        \item Cálculo de probabilidades relacionadas con estructuras cíclicas en permutaciones aleatorias.
+        \end{itemize}
+    \item Algoritmos y Optimización
+    \begin{itemize}
+        \item Analizar el rendimiento de un algoritmo que involucra permutaciones.
+        \item Aplicación en problemas de optimización.
+    \end{itemize}
+    \item Teoría de la Representación
+    \begin{itemize}
+        \item Construcción de representaciones de grupos simétricos y grupos de permutación.
+        \item Utilidad en álgebra lineal y teoría de grupos.
+    \end{itemize}
+     \item Combinatoria Algebraica
+    \begin{itemize}
+        \item Estudio de propiedades combinatorias en álgebras, polinomios y operadores lineales.
+    \end{itemize}
+    % Resto de los elementos de la lista...
+\end{enumerate}
+
+
+\begin{table}[h]
+    \centering
+    \caption{Tabla de Ejemplos}
+    \begin{tabular}{|p{4.5cm}|p{8.5cm}|}
+        \hline
+        Aplicación & Ejemplo de Uso \\
+        \hline
+        Combinatoria & Contar permutaciones de \{1, 2, 3\} en 2 ciclos: \(C(3, 2) = 3\). \\
+        \hline
+        Teoría de Grupos & Calcular las permutaciones cíclicas en el grupo de simetría \(S_4\). \\
+        \hline
+        Teoría de Particiones & Contar las formas de dividir \{1, 2, 3, 4\} en 2 partes no vacías: \(C(4, 2) = 7\). \\
+        \hline
+        Teoría de Grafos & Determinar el número de permutaciones con la misma estructura cíclica en un grafo. \\
+        \hline
+        Probabilidad y Estadísticas & Calcular la probabilidad de obtener una permutación cíclica específica de \{1, 2, 3, 4\} en una permutación aleatoria. \\
+        \hline
+        Algoritmos y Optimización & Analizar el rendimiento de un algoritmo que involucra permutaciones. \\
+        \hline
+        Teoría de la Representación & Construir representaciones de grupos simétricos utilizando números de Stirling del ciclo. \\
+        \hline
+        Combinatoria Algebraica & Estudiar propiedades combinatorias en polinomios y álgebras relacionadas. \\
+        \hline
+    \end{tabular}
+\end{table}
+\newpage{}
+
+\section{Conclusión}
+Los números de Stirling de conjuntos y ciclos, a pesar de su humilde origen matemático, se alzan como herramientas esenciales en la panoplia del matemático y el científico. Su capacidad para desglosar y analizar la estructura de permutaciones y particiones, su influencia en el análisis de algoritmos y su presencia en la teoría de grupos y teoría de grafos destacan su importancia. En última instancia, estos números no solo enriquecen nuestra comprensión de las matemáticas, sino que también desempeñan un papel fundamental en la resolución de problemas prácticos en una amplia gama de disciplinas. Así, el aparentemente modesto mundo de los números de Stirling se revela como un tesoro matemático con impacto en el mundo real.
+\begin{thebibliography}{9}
+
+\bibitem{harris2008combinatorics}
+  Harris, John M, Hirst, Jeffry L y Mossinghoff, Michael J.
+  \textit{Combinatorics and Graph Theory}.
+  Springer Science \& Business Media, 2008.
+
+\bibitem{wiki:Stirling_numbers}
+  Wikipedia.
+  \textit{Números de Stirling --- Wikipedia, La enciclopedia libre}.
+  2023.
+@misc{wiki:Stirling_numbers,
+    author = "Wikipedia",
+    title = "Números de Stirling --- Wikipedia{,} La enciclopedia libre",
+    year = "2023",
+    note = "\url{https://es.wikipedia.org/wiki/N%C3%BAmeros_de_Stirling}",
+}
+
+\end{thebibliography}
+
+\end{document}
