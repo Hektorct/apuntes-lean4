@@ -1,0 +1,362 @@
+\documentclass[a4paper,12pt]{article}
+\author{}
+\date{}
+\usepackage[papersize={216mm,330mm},tmargin=20mm,bmargin=20mm,lmargin=20mm,rmargin=20mm]{geometry}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathabx}%\for eqref
+\usepackage{lscape}
+\usepackage{graphicx}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Escuela Superior Politécnica del Litoral}
+\chead{\thepage}
+\rhead{Facultad de Ciencias Naturales y Matemáticas}
+\lfoot{Differential Equations II}
+\cfoot{Workshop 3}
+\rfoot{Prof. Jesús Aponte, Ph. D}
+
+\title{\Large \textbf {Escuela Superior Politécnica del Litoral}\\ Facultad de Ciencias Naturales y Matemáticas \\ Differential Equations II\\ \vspace{5mm} \LARGE \textbf{Workshop 3} \\ \vspace{0.5cm} \normalsize por  \\\vspace{0.5cm} \Large \textit{Héctor Cabrera} \\ \vspace{0.5cm} \Large \textit{Micaela Cadena}}
+%\title{\Large \textbf Escuela Superior Politécnica del Litoral}\\ Facultad de Ciencias Naturales y Matemáticas \\ Análisis Matemático II \\ \vspace{5mm} \LARGE \textbf{Topología: Ejercicios Propuestos} \\ \vspace{1cm} \normalsize por \\ \vspace{1cm} \Large \textit{Micaela Cadena}}
+\begin{document}
+	\maketitle
+%	\begin{table}[!ht]
+%		\begin{tabular}{c c c}
+%			\textit{"Não vamos entrar em pânico! Vou vender} \\ \textit{um de meus fígados, posso viver com} \\ \textit{um só..."} \textbf{- Homer J. Simpson} & & 
+%		\end{tabular}
+%	\end{table}
+
+
+\section*{Problem 1}
+
+\begin{enumerate}
+    \item[(a)] (10 points) Find two solutions, one by simple inspection and one by separation of variables, for the Cauchy problem:
+    \[
+    x' = \sqrt{1 - x^2}, \qquad x\left( \frac{\pi}{2} \right) = 1.
+    \]
+    Why does this not contradict Picard’s Theorem? Justify your answer.\\
+    
+\textbf{Solution:} Let's find the two solutions.\\
+    \textit{First solution (by inspection):}
+
+Observe that the function \( x(t) = 1 \) satisfies
+\[
+x'(t) = 0 = \sqrt{1 - 1^2} = \sqrt{1 - x^2(t)},
+\]
+so it is a solution of the differential equation. Moreover, it satisfies the initial condition:
+\[
+x\left( \frac{\pi}{2} \right) = 1.
+\]
+Therefore, \( x_1(t) = 1 \) is one solution to the Cauchy problem.
+
+\medskip
+
+\textit{Second solution (by separation of variables):}
+
+We rewrite the equation as
+\[
+\frac{dx}{dt} = \sqrt{1 - x^2},
+\]
+and separate variables:
+\[
+\frac{dx}{\sqrt{1 - x^2}} = dt.
+\]
+Integrating both sides yields:
+\[
+\arcsin x = t + C \quad \Rightarrow \quad x(t) = \sin(t + C).
+\]
+Applying the initial condition \( x\left(\frac{\pi}{2}\right) = 1 \), we get:
+\[
+1 = \sin\left( \frac{\pi}{2} + C \right) \Rightarrow \frac{\pi}{2} + C = \frac{\pi}{2} + 2k\pi \Rightarrow C = 2k\pi, \quad k \in \mathbb{Z}.
+\]
+Taking \( C = 0 \), we obtain \( x_2(t) = \sin t \). 
+This function is clearly continuous and differentiable at \( t = \frac{\pi}{2} \), since \(x'(t)= \cos t\) and
+\[
+x_2\left( \frac{\pi}{2}^{-} \right) = \sin\left( \frac{\pi}{2} \right) = 1 = \sin\left( \frac{\pi}{2} \right) = x_2\left( \frac{\pi}{2}^{+} \right),
+\]
+
+so \( x_2 \) is also valid solution.
+
+\medskip
+
+\textit{Why does this not contradict Picard's Theorem?}
+
+This theorem guarantees local existence and uniqueness of solutions provided the considered function is Lipschitz continuous in a neighborhood of the initial condition. However, the function
+\[
+f(x) = \sqrt{1 - x^2}
+\]
+is not Lipschitz near \( x = 1 \) since its derivative,
+\[
+f'(x) = \frac{-x}{\sqrt{1 - x^2}},
+\]
+diverges as \( x \to 1 \) (The result follows from the MVT). Thus, the hypotheses of the uniqueness theorem are not satisfied, and multiple solutions can exist. Therefore, the existence of more than one solution does not contradict Picard's Theorem.
+
+
+    
+    \item[(b)] (10 points) What is the interval of definition of the solutions you found in part (a)? Show that both solutions can be right-extended up to \( +\infty \).\footnote{Be careful with your answer.}
+    
+    From the IVP, we must consider the condition \(\vert x(t)\vert\leq 1 \), or else the problem can become undefined. It is clear that \( x_1(t) = 1 \) and \( x_2(t) = \sin t\)  satisfy such condition, they are continuous and differentiable for all \(t \in \mathbb{R}\), therefore, the interval of definition for both solutions is \( (-\infty, +\infty) \).
+    
+
+Therefore, both solutions are defined for all real numbers and can be extended to \( +\infty \).
+
+\end{enumerate}
+
+\section*{Problem 2}
+
+(25 points) The differential equation
+\[
+x'' + \frac{g}{\ell} \sin x = 0,
+\]
+is called the \textbf{Pendulum equation}. Show that for every \( x_0, v_0 \in \mathbb{R} \), there exists a unique solution for this equation which is defined on all of \( \mathbb{R} \) and satisfies the initial conditions:
+\[
+x(0) = x_0, \qquad x'(0) = v_0.
+\]
+\\
+\textbf{Solution:} We define the variables:
+\[
+x_1 = x, \qquad x_2 = x' = \dot{x}.
+\]
+Then the second-order equation becomes the first-order system:
+\[
+\begin{cases}
+x_1' = x_2, \\
+x_2' = -\dfrac{g}{\ell} \sin x_1.
+\end{cases}
+\]
+This can be rewritten as:
+\[
+\mathbf{x}' = F(\mathbf{x}), \quad \text{where } \mathbf{x} = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}, \quad
+F(\mathbf{x}) = \begin{pmatrix} x_2 \\ -\dfrac{g}{\ell} \sin x_1 \end{pmatrix}.
+\]
+\\
+Note that the function \( F : \mathbb{R}^2 \to \mathbb{R}^2 \) is continuously differentiable because:
+\[
+DF(x_1, x_2) = 
+\begin{pmatrix}
+0 & 1 \\
+-\dfrac{g}{\ell} \cos x_1 & 0
+\end{pmatrix}
+\]
+has continuous entries. This is sufficient to affirm that \( F \) is locally Lipschitz on \( \mathbb{R}^2 \).
+
+By the Existence and Uniqueness Theorem for first-order systems, for every initial condition \( \mathbf{x}(0) = (x_0, v_0) \in \mathbb{R}^2 \), there exists a unique solution \( \varphi \) defined on an interval I: \( [t_0 -\delta, \delta + t_0] \subset \mathbb{R} \), where \(\delta := \min\left( a, \frac{b}{M} \right) \) where \(M:= \max \left\{ |f_i(t, x)| : (t, x) \in \Delta, \ i = 1, \ldots, n \right\}\) and \(\Delta := \left\{ (t, x_1, \ldots, x_n) \in \mathbb{R}^{n+1} : |t - t_0| \leq a,\ |x_i - x_i^0| \leq b,\ i = 1, \ldots, n \right\}.
+\)
+
+\section*{Problem 3}
+
+Consider the differential equation:
+\begin{equation}
+x' = f(x), \tag{1}
+\end{equation}
+where \( f : U \subseteq \mathbb{R}^n \to \mathbb{R}^n \) is a continuous locally Lipschitz function on the open set \( U \). For each \( x_0 \in U \), let \( x(\cdot; 0, v) : (a_v, b_v) \to \mathbb{R}^n \) be the saturated solution of (1) satisfying the Cauchy condition \( x(0) = v \).
+
+Define:
+\[
+X = \bigcup_{v \in U} (a_v, b_v) \times \{v\}.
+\]
+
+\begin{enumerate}
+    \item[(a)] (10 points) Prove that \( X \) is an open subset of \( \mathbb{R} \times \mathbb{R}^n \).
+    Let $(t_0, v_0) \in X$. By definition, this means that $t_0 \in (a_{v_0}, b_{v_0})$, where $(a_{v_0}, b_{v_0})$ is the maximal interval of existence for the solution $x(t; 0, v_0)$ of the initial value problem:
+\[
+x' = f(x), \quad x(0) = v_0.
+\]
+
+Since $f$ is locally Lipschitz on the open set $U$, the solution $x(t; 0, v_0)$ depends continuously on the initial condition $v_0$. Therefore, there exists an open neighborhood $V \subseteq U$ of $v_0$ and $\delta > 0$ such that for all $v \in V$ and $t \in (t_0 - \delta, t_0 + \delta)$, the solution $x(t; 0, v)$ is defined.
+
+This implies:
+\[
+(t_0 - \delta, t_0 + \delta) \times V \subseteq X,
+\]
+because for any $(t, v)$ in this product set, $t$ lies within the maximal interval $(a_v, b_v)$ of the solution $x(t; 0, v)$.
+
+Since $(t_0, v_0)$ was arbitrary, every point in $X$ has an open neighborhood contained in $X$. Thus, $X$ is open in $\mathbb{R} \times \mathbb{R}^n$.
+
+\[
+\boxed{X \text{ is open in } \mathbb{R} \times \mathbb{R}^n.}
+\]
+    \item[(b)] Let \( \varphi : X \to \mathbb{R}^n \) be the map defined by
+    \[
+    \varphi(t, v) = x(t; 0, v).
+    \]
+    \begin{enumerate}
+
+        \item[(i)] (5 points) Prove that \( \varphi \) is continuous.
+        \\We shall prove that the map $\varphi: X \to \mathbb{R}^n$ defined by $\varphi(t, v) = x(t; 0, v)$ is continuous, where $X = \bigcup_{v \in U} (a_v, b_v) \times \{v\}$ is the open set established in part (a).
+
+By the fundamental existence and uniqueness theorem for ODEs, since $f$ is locally Lipschitz on the open set $U \subseteq \mathbb{R}^n$, the solution $x(t; 0, v)$ not only exists and is unique, but also depends continuously on the initial condition $v$ and the time parameter $t$.
+
+Let $(t_0, v_0) \in X$ be an arbitrary point. To prove continuity at this point, fix $\epsilon > 0$. The continuous dependence on initial conditions guarantees the existence of $\delta_1 > 0$ such that for all $v \in B_{\delta_1}(v_0) \subset U$, we have:
+\[
+\|x(t_0; 0, v) - x(t_0; 0, v_0)\| < \frac{\epsilon}{2}.
+\]
+This controls the variation in the initial condition.
+
+Moreover, since $x(\cdot; 0, v_0)$ is a solution to the ODE, it is differentiable and hence uniformly continuous on compact intervals containing $t_0$. Thus, there exists $\delta_2 > 0$ such that for all $t$ with $|t - t_0| < \delta_2$:
+\[
+\|x(t; 0, v_0) - x(t_0; 0, v_0)\| < \frac{\epsilon}{2}.
+\]
+This controls the temporal variation.
+
+Taking $\delta = \min(\delta_1, \delta_2)$, for any $(t, v) \in X$ with $\|(t, v) - (t_0, v_0)\| < \delta$, we can estimate:
+\begin{align*}
+\|\varphi(t, v) - \varphi(t_0, v_0)\| &= \|x(t; 0, v) - x(t_0; 0, v_0)\| \\
+&\leq \|x(t; 0, v) - x(t; 0, v_0)\| + \|x(t; 0, v_0) - x(t_0; 0, v_0)\| \\
+&< \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+\end{align*}
+The first term is controlled by the Lipschitz dependence on initial conditions, while the second term follows from the temporal continuity of solutions.
+
+Since $(t_0, v_0)$ was arbitrary and we have found a neighborhood around each point where the $\epsilon$-$\delta$ condition holds, we conclude that $\varphi$ is continuous on all of $X$.
+        \item[(ii)] (10 points) Prove that if \( t \in (a_v, b_v) \) and \( s \in (a_{\varphi(t,v)}, b_{\varphi(t,v)}) \) are real numbers satisfying \( s + t \in (a_v, b_v) \), then
+        \[
+        \varphi(s, \varphi(t, v)) = \varphi(s + t, v).
+        \]
+        We prove the property $\varphi(s, \varphi(t,v)) = \varphi(s+t, v)$ for the map $\varphi$ associated to the autonomous ODE $x' = f(x)$. Consider any $t \in (a_v, b_v)$ and $s \in (a_{\varphi(t,v)}, b_{\varphi(t,v)})$ such that $s+t \in (a_v, b_v)$. 
+
+The left-hand side $\varphi(s, \varphi(t,v)) = x(s;0,x(t;0,v))$ represents the solution at time $s$ starting from the initial condition $x(t;0,v)$, which is the state reached after flowing for time $t$ from initial condition $v$. The right-hand side $\varphi(s+t, v) = x(s+t;0,v)$ is the solution at time $s+t$ starting directly from $v$.
+
+The equality follows from the autonomous nature of the differential equation and the uniqueness of solutions. Define $\psi(r) = x(r+t;0,v)$, which satisfies $\psi(0) = x(t;0,v)$ and $\psi'(r) = f(\psi(r))$ by the chain rule. Thus $\psi$ solves the same ODE with initial condition $\psi(0) = x(t;0,v)$. By uniqueness of solutions (guaranteed by the Lipschitz condition on $f$), we must have $\psi(s) = x(s;0,x(t;0,v))$. Substituting the definition of $\psi$ yields $x(s+t;0,v) = x(s;0,x(t;0,v))$, which is exactly the desired equality $\varphi(s, \varphi(t,v)) = \varphi(s+t, v)$.
+
+
+        
+        \item[(iii)] (5 points) Prove that for every \( (t, v) \in X \),
+        \[
+        \frac{\partial \varphi}{\partial t}(t, v) = f(\varphi(t, v)).
+        \]
+
+        Thus we directly obtain:
+\[
+\frac{\partial \varphi}{\partial t}(t,v) = \frac{d}{dt}x(t;0,v) = f(x(t;0,v)) = f(\varphi(t,v)).
+\]
+
+    \end{enumerate}
+\end{enumerate}
+
+\section*{Problem 4}
+
+(25 points) Complete the details of the proof of the \textbf{Continuous Dependence on Parameters Theorem}.\\
+First, we enounce the theorem:\\
+Consider the parameter-dependent differential equation:
+\[
+   (\ast) \quad x' = f(t, x, \lambda), \quad \lambda \in \Lambda \subset \mathbb{R}^m
+\]
+where:
+\begin{itemize}
+    \item $f : \Omega \times \Lambda \to \mathbb{R}^n$ is continuous,
+    \item $\Omega \subset \mathbb{R} \times \mathbb{R}^n$ and $\Lambda \subset \mathbb{R}^m$ are open,
+    \item $f$ is locally Lipschitz in $x$ on $\Omega \times \Lambda$: for any compact sets $K_1 \subset \Omega$ and $K_2 \subset \Lambda$, there exists a constant $L > 0$ such that:
+    \[
+        \|f(t, x, \lambda) - f(t, y, \mu)\| \leq L(\|x - y\| + \|\lambda - \mu\|), \quad \forall (t, x), (t, y) \in K_1,\ \lambda, \mu \in K_2
+    \]
+\end{itemize}
+
+ Fix a point $(t_0, x_0, \lambda_0) \in \Omega \times \Lambda$. Let $[t_0, T)$ be the maximal interval of existence on the right of the solution $x(t; t_0, x_0, \lambda_0)$. Then for any $T' \in (t_0, T)$, there exists $\eta = \eta(T') > 0$ such that for all $\lambda \in B(\lambda_0, \eta)$, the solution is defined on $[t_0, T']$ and the map:
+\[
+    \lambda \in B(\lambda_0, \eta) \mapsto x(t; t_0, x, \lambda) \in C([t_0, T']; \mathbb{R}^n)
+\]
+is continuous.
+
+\textbf{Proof:}\\
+\textbf{Step 1.} We denote $z = (x, \lambda) \in \mathbb{R}^{n+m}$ and let \(\tilde{f}: \Omega \times \Lambda \mapsto \mathbb{R}^{n+m}\) so that
+\[
+    \tilde{f}(t, z) := (f(t, x, \lambda), 0) \in \mathbb{R}^{n+m}
+\]
+We rewrite the system $(\ast)$ as:
+\[
+    z'(t) = \tilde{f}(t, z(t)), \quad z(t_0) = z_0 := (x_0, \lambda_0)
+\]
+
+\textbf{Step 2.} Let's fix $T' \in (t_0, T)$. Since $z_0(t)$ is continuous on $[t_0, T']$, its graph is compact. Then there exists an open set $(\Omega \times \Lambda)'$ with compact closure contained in $\Omega \times \Lambda$ such that:
+\[
+   (II) \quad \{(t, z(t; t_0, z_0)) : t \in [t_0, T']\} \subset \overline{(\Omega \times \Lambda)}',
+\]
+and
+\[
+  (III) \quad  \operatorname{dist}(\overline{(\Omega \times \Lambda)}', \partial(\Omega \times \Lambda)') > 0
+\]
+Now, define the compact set:
+\[
+  (IV) \quad K := \{(t, x, \lambda) \in \Omega \times \Lambda : \operatorname{dist}((t, x), \overline{(\Omega \times \Lambda)}') \leq \delta / 2\}.
+\]
+
+Then, for any $(t_0, u) \in (\Omega \times \Lambda)'$, the solution $z(t; t_0, u)$ exists on some maximal interval $[t_0, \tilde{T}] \subset [t_0, T']$, and \(\{ (t,z): t \in [t_0, \tilde{T} ]\} \subset K.\)
+On the interval $[t_0, T']$, we have
+\[
+z(t; t_0, z_0) - z(t; t_0,u) = \int_{t_0}^{t} \left( f(s, z(s; t_0, z_0)) - f(s, z(s; t_0,u)) \right) \, ds
+\].
+
+Since the graphs are contained in $K$, the locally Lipschitz assumption
+implies that there exists a constant $L_K > 0$ such that
+\[
+\| z(t; t_0, z_0) - z(t; t_0, u) \| \leq \| z_0 - u \| + L_K \int_{t_0}^{t} \| z(s; t_0, x_0) - z(s; t_0, u) \| \, ds
+\]
+By Gr\"onwall's inequality, and defining \( u_0=(x_0, \mu) \) we obtain:
+\[
+    \|z(t; t_0, x_0, \lambda) - z(t; t_0, x_0, \mu)\| \leq \|\lambda - \mu\| e^{L_K(t - t_0)} \quad \forall t \in [t_0, \tilde{T}] 
+\]
+\[
+    \quad \quad \quad \quad \quad \quad = \|z - u\| e^{L_K(t - t_0)} \quad \forall t \in [t_0, \tilde{T}]
+\]
+
+\textbf{Step 3.} Suppose by contradiction that continuity fails. Let \( (u_j) _{j \geq 1}\) be a sequence in $R^{n}$ such that $\|z_0 - u_j\| < 1/j$ for all $j\geq 1$ and the maximal closed interval \([t_0, T_j]\)  
+whose graph contained in \( K \) is a subinterval of \([t_0, T']\).  
+
+So,
+\[
+\| z(t; t_0, z_0) - z(t; t_0, u_j) \| \leq \| z_0 - u_j \| e^{L_K(t - t_0)} \leq \frac{e^{L_K(t - t_0)}}{j}, \quad \forall t_0 \leq t \leq T_j
+\]
+
+Thus, if
+\[
+j \geq \frac{\delta e^{L_K(t - t_0)}}{4}
+\]
+
+then the distance between the graph of \( z(t; t_0, u_j) \) and the graph  
+\( z(t; t_0, z_0) \) over \( [t_0, T_j] \) is less or equal to \( \delta / 4 \).\\
+Now, from $(II), (III)$ and $(IV)$:
+\[
+\operatorname{dist}\left((t, z(t; t_0, u_j)), \partial K\right) > \delta/4 \quad \forall t \in [t_0, T_j]
+\]
+
+Now, the function \( z(t; x(t_0, u_j)) \) can be extended to the right of \( T_j \) 
+as a solution and its graph continues to be inside \( K \). This is absurd, 
+because \([t_0, T_j]\) is maximal.
+
+This proves the existence of \( \eta(T') \) with the solution 
+\( z(t; t_0, u) \) being defined on \([t_0, T']\) and the graph of the solution 
+is contained in \( K \).
+
+Then, considering two solutions \( z(t; t_0, u_1), z(t; t_0, u_2) \), where 
+\( u_1, u_2 \in B(z_0, \eta(T')) \).
+
+For \( t \in [t_0, T'] \), we have
+\[
+z(t; t_0, u_1) - z(t; t_0, u_2) = u_1 - u_2 + \int_{t_0}^{t} \left( f(s, z(s; t_0, u_1)) - f(s, z(s; t_0, u_2)) \right) ds
+\]
+
+By the Lipschitz condition,
+\[
+\| z(t; t_0, u_1) - z(t; t_0, u_2) \| \leq \| u_1 - u_2 \| + L_K \int_{t_0}^{t} \| z(s; t_0, u_1) - z(s; t_0, u_2) \| ds
+\]
+
+Also, by Grönwall’s inequality,
+\[
+\| z(t; t_0, u_1) - z(t; t_0, u_2) \| \leq \| u_1 - u_2 \| e^{L_K(t - t_0)} \quad \forall t \in [t_0, T']
+\]
+
+So in particular,
+\[
+\| z(t; t_0, u_1) - z(t; t_0, u_2) \| \leq \| u_1 - u_2 \| e^{L_K(T - t_0)} \quad \text{(There's no dependence on } t\text{)}
+\]
+
+This proves the continuity of the map 
+\( u \mapsto z(t; t_0, u) \) on the ball \( B(z_0, \eta(T')) \).
+
+In particular, it also proves that the map 
+\( \lambda \mapsto x(t; t_0, x_0, \lambda) \) 
+is continuous on the ball \( B(\lambda_0, \eta(T')) \).
+\end{document}
