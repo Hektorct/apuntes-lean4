@@ -1,0 +1,193 @@
+\documentclass[12pt]{report}
+\usepackage[spanish]{babel}  % Configuración del idioma
+\usepackage[utf8]{inputenc} % Codificación UTF-8
+\usepackage{amsmath, amssymb} % Paquetes para matemáticas
+\usepackage{graphicx}       % Para incluir imágenes
+\usepackage{hyperref}       % Enlaces clicables
+
+% Configuración de márgenes
+\usepackage[a4paper, margin=1in]{geometry}
+
+\begin{document}
+
+% Portada
+\begin{titlepage}
+    \centering
+    \vspace*{1in}
+    \Huge
+    \textbf{Teorema de Dini}
+
+    \vspace{1in}
+    \Large
+    Héctor Miguel Cabrera Torbay\\
+    Paralelo: 1\\
+    Análisis Matemático II
+
+
+    \vfill
+    \Large
+\end{titlepage}
+
+% Tabla de contenido
+\tableofcontents
+\newpage
+
+% Introducción
+\chapter*{Introducción}
+\addcontentsline{toc}{chapter}{Introducción}
+El análisis de la convergencia de sucesiones de funciones es uno de los pilares fundamentales del análisis matemático, debido a su relevancia en la resolución de problemas complejos en diversas áreas de la matemática y las ciencias aplicadas. En este contexto, el Teorema de Dini se presenta como una herramienta esencial, ya que establece condiciones bajo las cuales la convergencia puntual de una sucesión de funciones en un conjunto cerrado y acotado implica la convergencia uniforme.
+
+Este teorema resulta particularmente importante debido a las aplicaciones de la convergencia uniforme en la teoría de la integración y la continuidad, permitiendo intercambiar límites y otras operaciones fundamentales. Además, proporciona un criterio práctico para estudiar el comportamiento de funciones en espacios métricos compactos.
+
+El presente trabajo tiene como objetivo exponer la demostración del Teorema de Dini, analizando en detalle las hipótesis necesarias para su validez. Asimismo, se presentarán ejemplos ilustrativos que evidencien tanto el cumplimiento como el fallo de las condiciones del teorema, permitiendo un entendimiento más profundo de su alcance y limitaciones.
+
+% Objetivo general
+\chapter*{Objetivo General}
+\addcontentsline{toc}{chapter}{Objetivo General}
+Analizar y demostrar el Teorema de Dini, destacando su importancia en el estudio de la convergencia uniforme de sucesiones de funciones, y proporcionar ejemplos prácticos que evidencien tanto la aplicación como las limitaciones del teorema.
+
+
+
+% Marco teórico utilizado
+\chapter*{Marco Teórico}
+\addcontentsline{toc}{chapter}{Marco Teórico}
+
+El \textbf{Teorema de Dini} es un resultado fundamental en el análisis matemático que establece condiciones específicas bajo las cuales la convergencia puntual de una sucesión de funciones en un conjunto cerrado y acotado implica convergencia uniforme. Este teorema tiene aplicaciones significativas en áreas como el análisis funcional, las ecuaciones diferenciales y la teoría de funciones, ya que garantiza la estabilidad de propiedades funcionales al intercambiar límites y operaciones.
+
+Para comprender a fondo este resultado, es esencial revisar algunos conceptos clave:
+
+\begin{itemize}
+    \item \textbf{Convergencia puntual:} Una sucesión de funciones \(\{f_n(x)\}_{n \in \mathbb{N}}\) converge puntualmente hacia una función \(f(x)\) si, para cada \(x\) fijo en el dominio, \(\lim_{n \to \infty} f_n(x) = f(x)\). Esta forma de convergencia depende de cada punto del dominio y no garantiza un comportamiento uniforme de las funciones en el conjunto.
+    
+    \item \textbf{Convergencia uniforme:} Una sucesión de funciones \(\{f_n(x)\}_{n \in \mathbb{N}}\) converge uniformemente hacia una función \(f(x)\) si, para cualquier \(\epsilon > 0\), existe un índice \(N\) tal que para todo \(n \geq N\) y para todo \(x\) en el dominio, se cumple \(|f_n(x) - f(x)| < \epsilon\). Este tipo de convergencia es más fuerte que la puntual y asegura que la sucesión de funciones converge de manera uniforme en todo el dominio.
+
+    \item \textbf{Conjuntos cerrados y acotados:} El teorema se formula sobre conjuntos \(K\) que son cerrados (contienen todos sus puntos límite) y acotados (contenidos en un espacio finito). Estas propiedades del dominio son esenciales para garantizar la convergencia uniforme.
+
+    \item \textbf{Monotonía:} Una de las hipótesis del teorema requiere que la sucesión de funciones \(\{f_n(x)\}_{n \in \mathbb{N}}\) sea monótona, es decir, \(f_1(x) \leq f_2(x) \leq \cdots\) para todo \(x \in K\). La monotonía asegura que las funciones mantengan una relación de orden creciente o decreciente a medida que \(n\) aumenta.
+\end{itemize}
+
+El Teorema de Dini, formulado originalmente en el contexto de espacios reales y métricos, aporta una herramienta poderosa para manejar problemas donde se necesita garantizar una convergencia global. Además, su demostración involucra principios básicos del análisis como la propiedad de los conjuntos compactos y la continuidad de las funciones, conceptos que resultan esenciales para el estudio avanzado en matemáticas.
+
+
+% Desarrollo del tema
+\chapter*{Desarrollo del Tema}
+\addcontentsline{toc}{chapter}{Desarrollo del Tema}
+Sea \( f_n \) una sucesión de funciones continuas en un conjunto cerrado y acotado \( K \subset \mathbb{R}^p \). Supongamos que \( f_1(x) \leq f_2(x) \leq \cdots \) para todo \( x \in K \). Si la sucesión \( \{f_n\} \) es puntualmente convergente a una función continua \( f \) en \( K \), entonces la convergencia es uniforme en \( K \).
+
+\subsection*{Demostración:}
+
+Debemos probar que existe un \( n_0 \) tal que, para todo \( x \in K \) y todo \( n \geq n_0 \), se cumple:  
+\[
+|f(x) - f_n(x)| < \epsilon.
+\]
+
+Fijemos \( \epsilon > 0 \).
+
+Para \( x_0 \in K \), por la continuidad de \( f \), existe \( \delta_{f, x_0} > 0 \) tal que:  
+\[
+x \in B(x_0, \delta_{f, x_0}) \implies |f(x) - f(x_0)| < \frac{\epsilon}{3}.
+\]
+De manera análoga, para \( x_0 \in K \), por la continuidad de \( f_n \), existe \( \delta_{f_n, x_0} > 0 \) tal que:  
+\[
+x \in B(x_0, \delta_{f_n, x_0}) \implies |f_n(x) - f_n(x_0)| < \frac{\epsilon}{3}.
+\]
+
+Por la convergencia puntual de \( f_n \to f \), existe \( n_{x_0} \in \mathbb{N} \) tal que:  
+\[
+n \geq n_{x_0} \implies |f(x_0) - f_n(x_0)| < \frac{\epsilon}{3}.
+\]
+
+Definimos \( \delta = \min\{\delta_{f, x_0}, \delta_{f_n, x_0}\} \), lo cual asegura que \( x \in B(x_0, \delta) \) cumple las tres desigualdades. Aplicamos la desigualdad triangular:  
+\[
+|f(x) - f_n(x)| \leq |f(x) - f(x_0)| + |f(x_0) - f_n(x_0)| + |f_n(x_0) - f_n(x)|.
+\]
+
+Dado que:  
+\[
+|f(x) - f(x_0)| < \frac{\epsilon}{3}, \quad |f(x_0) - f_n(x_0)| < \frac{\epsilon}{3}, \quad |f_n(x_0) - f_n(x)| < \frac{\epsilon}{3},
+\]  
+se tiene que:  
+\[
+|f(x) - f_n(x)| \leq |f(x) - f(x_0)| + |f(x_0) - f_n(x_0)| + |f_n(x_0) - f_n(x)|.
+\]  
+Sustituyendo las desigualdades:  
+\[
+|f(x) - f_n(x)| < \frac{\epsilon}{3} + \frac{\epsilon}{3} + \frac{\epsilon}{3} = \epsilon.
+\]  
+
+Por lo tanto, se concluye que:  
+\[
+|f(x) - f_n(x)| < \epsilon.
+\]
+
+Esto es válido para todo \( x \in B(x_0, \delta) \).
+
+---
+
+Por la compacidad de \( K \), podemos cubrirlo con un número finito de bolas:  
+\[
+K = \bigcup_{i=1}^m B(x_i, \delta_i),
+\]
+donde \( \delta_i = \min\{\delta_{f, x_i}, \delta_{f_n, x_i}\} \).
+
+---
+
+Definición de \( n_0 \):
+
+Tomamos \( n_0 = \max\{n_{x_1}, n_{x_2}, \dots, n_{x_m}\} \), donde \( x_i \) son los centros de las bolas finitas que cubren \( K \). Esto asegura que, para cualquier \( n \geq n_0 \), y dado que \( x \in K \), este pertenece a alguna bola \( B(x_i, \delta_i) \).
+
+Para \( n \geq n_0 \), usamos la monotonía de \( \{f_n\} \):
+\[
+|f(x) - f_n(x)| \leq |f(x) - f_{n_0}(x)| \leq \epsilon.
+\]
+Notemos que esto es válido ya que \( f(x) \) es mayor a \( f_n(x) \) para todo \( n \in \mathbb{N} \) y para todo \( x \in K \).
+
+Por lo tanto, hemos probado que \( f_n \to f \) uniformemente en \( K \).
+
+\subsection*{Ejemplos}
+
+\noindent
+\textbf{Ejemplo donde el teorema de Dini se cumple:}
+Consideremos las funciones \( f_n(x) = \frac{x}{1 + n x} \) para \( x \in [0, 1] \). Podemos ver que esta es monótonamente creciente. En efecto, dado que \( f'(x) = \frac{1}{(1 + n x)^2} \) es siempre positiva, se tiene que \( f_n(x) \) es creciente.
+
+Sea \( x \in [0, 1] \), luego 
+\[
+\lim_{n \to \infty} f_n(x) = 0.
+\]
+Este es un caso de dominio compacto, la función límite también es continua y la sucesión es monótonamente creciente. Por lo tanto, la sucesión \( f_n(x) \) converge uniformemente a 0 en el intervalo \( [0, 1] \).
+
+\noindent
+\textbf{Ejemplo donde el teorema de Dini falla:}
+Consideremos las funciones:
+\[ f_n(x) = x^n \]
+en \( K = [0,1] \). Esta sucesión cumple que \( f_n(x) \leq f_{n+1}(x) \), y es también continua en \( [0, 1] \), y converge puntualmente a la función:
+\[ f(x) = \begin{cases} 0 & \text{si } 0 \leq x < 1 \\ 1 & \text{si } x = 1 \end{cases} \]
+Aquí, la convergencia puntual no es a una función continua y no converge uniformemente.
+
+% Conclusiones
+\chapter*{Conclusiones}
+\addcontentsline{toc}{chapter}{Conclusiones}
+El Teorema de Dini es un resultado central en el análisis matemático que proporciona una conexión crucial entre la convergencia puntual y la convergencia uniforme, bajo condiciones específicas como la continuidad, la monotonía y la compacticidad del dominio. Su importancia radica en que garantiza la estabilidad de las propiedades de las funciones, lo cual tiene aplicaciones directas en áreas como la integración, la teoría de funciones y las ecuaciones diferenciales.
+
+La demostración presentada evidencia cómo conceptos fundamentales del análisis, como la compacidad, la continuidad y la desigualdad triangular, se combinan para establecer este resultado. Además, el uso de ejemplos prácticos destaca la relevancia del teorema y permite comprender las implicaciones de las condiciones necesarias para su validez.
+
+En conclusión, el Teorema de Dini no solo es una herramienta poderosa en la teoría matemática, sino que también sirve como base para avanzar en el estudio de sucesiones y series de funciones, fortaleciendo la comprensión de fenómenos más complejos en matemáticas y ciencias aplicadas.
+
+
+% Bibliografía
+\chapter*{Bibliografía}
+\addcontentsline{toc}{chapter}{Bibliografía}
+\begin{thebibliography}{99}
+    \bibitem{convergencia_puntual} Wikipedia. \textit{Convergencia puntual}. Recuperado de: \url{https://es.wikipedia.org/wiki/Convergencia_puntual}. [Accedido el 4 de enero de 2025].
+
+    \bibitem{convergencia_uniforme} Wikipedia. \textit{Convergencia uniforme}. Recuperado de: \url{https://es.wikipedia.org/wiki/Convergencia_uniforme}. [Accedido el 4 de enero de 2025].
+
+    \bibitem{espacio_compacto} Wikipedia. \textit{Espacio compacto}. Recuperado de: \url{https://es.wikipedia.org/wiki/Espacio_compacto}. [Accedido el 4 de enero de 2025].
+
+    \bibitem{funcion_monotona} Wikipedia. \textit{Función monótona}. Recuperado de: \url{https://es.wikipedia.org/wiki/Funci%C3%B3n_mon%C3%B3tona}. [Accedido el 4 de enero de 2025].
+
+    \bibitem{teorema_dini} LibreIM. \textit{Teorema de Dini}. Recuperado de: \url{https://libreim.github.io/blog/2015/04/20/teorema-dini/}. [Accedido el 4 de enero de 2025].
+\end{thebibliography}
+
+
+\end{document}
