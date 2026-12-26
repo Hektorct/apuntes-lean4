@@ -10,3 +10,4 @@ import Lean4.CocienteOperador
 import Lean4.AnalisisIIPractica12
 import Lean4.TeoremaDini
 import Lean4.ComplejosResiduo
+import Lean4.PoincareBendixsonLyapunov
