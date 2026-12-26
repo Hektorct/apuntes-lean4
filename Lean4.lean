@@ -1,2 +1,5 @@
 import Lean4.ConvergenciaDistribucionProbabilidad
 import Lean4.CompletitudC0
+import Lean4.ProbabilidadPoissonHipergeometrica
+import Lean4.TopologiaSeparacion
+import Lean4.TopologiaMetrizableLindelof
