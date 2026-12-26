@@ -1,0 +1,6 @@
+name = "apuntes-lean4"
+version = "0.1.0"
+defaultTargets = ["Lean4"]
+
+[[lean_lib]]
+name = "Lean4"
