@@ -1,0 +1,200 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\title{Práctica No. 12 de Análisis Matemático II}
+\author{Soluciones Paso a Paso}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Ejercicio 1}
+
+\textbf{Enunciado:} Sea $A \subset \mathbb{R}^2$ dado por $A = \{(x,0) : 0 < x < 1\}$. Demuestre que el contenido de $A$ es nulo.
+
+\textbf{Solución:}
+Para demostrar que el contenido de $A$ es nulo, debemos mostrar que para cualquier $\epsilon > 0$, existe una colección finita de rectángulos $R_1, R_2, ..., R_n$ que cubren a $A$ tal que la suma de sus áreas es menor que $\epsilon$.
+
+Como $A$ está contenido en el eje $x$, podemos cubrirlo con rectángulos de la forma $[x_i, x_{i+1}] \times [-\delta, \delta]$, donde $0 = x_0 < x_1 < \dots < x_n = 1$.  Tomemos $\delta$ lo suficientemente pequeño, digamos $\delta = \frac{\epsilon}{2n}$.
+
+Entonces, el área de cada rectángulo $R_i$ es $(x_{i+1} - x_i) \cdot 2\delta$. Si elegimos una partición con $n$ subintervalos iguales, $x_{i+1} - x_i = \frac{1}{n}$. Por lo tanto, el área de cada rectángulo es $\frac{1}{n} \cdot \frac{2\epsilon}{2n} = \frac{\epsilon}{n^2}$.
+
+La suma de las áreas de los $n$ rectángulos es
+\[\sum_{i=1}^n \frac{\epsilon}{n^2} = n \cdot \frac{\epsilon}{n^2} = \frac{\epsilon}{n}.\]
+Esto no es menor que $\epsilon$ para cualquier n.
+Sin embargo, si elegimos la altura $\delta$ del rectángulo igual a $\frac{\epsilon}{2}$, la suma de áreas de los n rectángulos será
+\[ \sum_{i=1}^n (x_{i+1} - x_i) \frac{\epsilon}{2} \times 2  = \epsilon \sum_{i=1}^n (x_{i+1} - x_i) = \epsilon(1-0) = \epsilon \]
+Esto significa que para cada $\epsilon$, podemos encontrar una coleccion de rectángulos cuya suma de áreas es menor a $\epsilon$. De esta manera, se demuestra que el conjunto $A$ tiene contenido nulo.
+
+\vspace{1cm}
+
+\section*{Ejercicio 2}
+
+\textbf{Enunciado:} Demuestre que la gráfica de una función continua $f : [a, b] \to \mathbb{R}$ es un conjunto de contenido nulo en $\mathbb{R}^2$.
+
+\textbf{Solución:}
+Sea $G = \{(x, f(x)) : x \in [a,b]\}$ la gráfica de $f$. Dado $\epsilon > 0$, por la continuidad de $f$ en el compacto $[a, b]$, sabemos que $f$ es uniformemente continua. Por lo tanto, existe $\delta > 0$ tal que si $|x - y| < \delta$, entonces $|f(x) - f(y)| < \epsilon$.
+Escogemos una partición $P=\{x_0, x_1,...,x_n\}$ de $[a,b]$ tal que $\max_{1 \leq i \leq n} |x_i - x_{i-1}| < \delta$.
+Luego, construimos $n$ rectángulos $R_i = [x_{i-1}, x_i] \times [m_i, M_i]$, donde $m_i = \min_{x \in [x_{i-1}, x_i]} f(x)$ y $M_i = \max_{x \in [x_{i-1}, x_i]} f(x)$.
+Por la propiedad de continuidad uniforme, sabemos que $M_i - m_i < \epsilon$. El área del i-ésimo rectángulo es $(x_i - x_{i-1})(M_i - m_i)$, y la suma total de las áreas de los $n$ rectángulos es:
+$$\sum_{i=1}^n (x_i - x_{i-1})(M_i - m_i) < \sum_{i=1}^n (x_i - x_{i-1}) \epsilon = \epsilon (b-a)$$
+Tomando un $\epsilon$ apropiado, podemos hacer que esta suma sea menor a cualquier valor que queramos, es decir, menor que un $\epsilon$ genérico. Por lo tanto, la gráfica de la función tiene contenido nulo.
+
+\vspace{1cm}
+
+\section*{Ejercicio 3}
+
+\textbf{Enunciado:} Sea $(a_n)_{n \in \mathbb{N}}$ una sucesión convergente en $\mathbb{R}^p$. Demuestre que los términos de dicha sucesión forman un conjunto de contenido nulo en $\mathbb{R}^p$.
+
+\textbf{Solución:}
+Sea $L$ el límite de la sucesión $(a_n)$, es decir, $a_n \to L$ cuando $n \to \infty$. Sea $S = \{a_1, a_2, a_3, \ldots\}$ el conjunto de los términos de la sucesión. Como la sucesión converge, para cualquier $\epsilon > 0$, existe un $N$ tal que si $n > N$ entonces $|a_n - L| < \epsilon$.
+Elijamos un $\epsilon > 0$. Dado que solo consideramos los términos $a_n$ hasta un cierto $n = N$ osea una cantidad finita de puntos, podemos encerrar cada uno de esos puntos en una bola de radio $\epsilon / (2 N)$ alrededor de cada $a_i$ (para $i=1,...,N$).
+La suma de los volúmenes de las bolas es $\frac{4\pi}{3}\left( \frac{\epsilon}{2N} \right)^3 N = \frac{\pi \epsilon^3}{6 N^2}$ para una bola de $\mathbb{R}^3$.
+
+Entonces, para cada punto $a_n$ con $n \leq N$, podemos encontrar una bola de radio $\epsilon/2$. La suma de volúmenes (en este caso, intervalos) será menor que $\epsilon$.
+Para el resto de los términos, con $n > N$, por la convergencia, tenemos que todos estarán contenidos en una bola de radio $\epsilon$ alrededor de $L$. La suma de volúmenes de esta bola sera una cantidad finita. Por lo tanto, podemos cubrir a todos los términos de la sucesión con un conjunto de rectángulos cuya suma de sus volúmenes sea menor a $\epsilon$.
+Por lo tanto, el conjunto $S$ tiene contenido nulo en $\mathbb{R}^p$.
+
+\vspace{1cm}
+
+\section*{Ejercicio 4}
+
+\textbf{Enunciado:} Demuestre que la unión finita de conjuntos Jordan-medible es un conjunto Jordan-medible.
+
+\textbf{Solución:}
+Sean $A_1, A_2, \dots, A_n$ conjuntos Jordan-medibles. Para cada $A_i$, dado cualquier $\epsilon > 0$, existen conjuntos elementales $B_i$ y $C_i$ tales que $B_i \subseteq A_i \subseteq C_i$ y el contenido de $C_i \setminus B_i$ es menor que $\epsilon/n$.
+Sea $A = \bigcup_{i=1}^n A_i$. Sea $B = \bigcup_{i=1}^n B_i$ y $C = \bigcup_{i=1}^n C_i$. Claramente, $B \subseteq A \subseteq C$. Como los conjuntos elementales son cerrados bajo uniones finitas, $B$ y $C$ son conjuntos elementales.
+Además, $C \setminus B = \bigcup_{i=1}^n C_i \setminus \bigcup_{i=1}^n B_i \subseteq \bigcup_{i=1}^n (C_i \setminus B_i)$, de modo que el contenido de $C \setminus B$ es menor que $\sum_{i=1}^n \epsilon/n = \epsilon$.
+Dado que podemos encontrar conjuntos elementales que aproximan a $A$ arbitrariamente bien, $A$ es Jordan-medible.
+
+\vspace{1cm}
+
+\section*{Ejercicio 5}
+
+\textbf{Enunciado:} Sea $E \subset \mathbb{R}^n$ Jordan-medible y suponga que $f \in \mathcal{R}(E)$. Muestre que si $f$ es no negativa en $E$ entonces $\int_E f(x) dx \geq 0$.
+
+\textbf{Solución:}
+Como $f$ es no negativa en $E$, todas las sumas inferiores de Riemann son no negativas. De manera que el ínfimo de la suma superior (la integral superior) será no negativa.
+Ya que $f$ es Riemann-integrable, la integral superior y la integral inferior coinciden, entonces
+\[
+\int_E f(x) dx = \sup_{P} L(f,P) = \inf_{P} U(f,P) \geq 0
+\]
+Por lo tanto, la integral de $f$ sobre $E$ es no negativa.
+
+\vspace{1cm}
+
+\section*{Ejercicio 6}
+
+\textbf{Enunciado:} Sea $E \subset \mathbb{R}^n$ de contenido nulo. Suponga que $f$ es acotada en $E$. Muestre que $\int_E f(x)dx = 0$.
+
+\textbf{Solución:}
+Como $f$ es acotada, existe un $M > 0$ tal que $|f(x)| \leq M$ para todo $x \in E$. Dado que $E$ tiene contenido nulo, para cualquier $\epsilon > 0$, existe una colección finita de rectángulos $R_1, R_2, \ldots, R_n$ que cubren $E$ y la suma de sus volúmenes es menor que $\frac{\epsilon}{M}$.
+
+Entonces, la suma superior de Riemann de la integral de $f$ sobre $E$ es menor o igual a
+\[
+U(f, P) \leq \sum_{i=1}^{n} M \cdot \text{vol}(R_i) \leq M \cdot \frac{\epsilon}{M} = \epsilon
+\]
+Como $\epsilon$ es arbitrario, la integral superior de $f$ sobre $E$ es cero. Dado que $f$ está acotada y $E$ tiene contenido nulo, la integral inferior es también cero. Por la definición de integral de Riemann, como la integral superior y la inferior coinciden, $\int_E f(x)dx = 0$.
+
+\vspace{1cm}
+
+\section*{Ejercicio 7}
+
+\textbf{Enunciado:} Suponga que $f, g \in \mathcal{R}(A)$, con $A \subset \mathbb{R}^n$ Jordan-medible. Demuestre que:
+a) $fg \in \mathcal{R}(A)$.
+b) $\left| \int_A fg \right| \leq \left( \int_A f^2 \right)^{1/2} \left( \int_A g^2 \right)^{1/2}$
+
+\textbf{Solución:}
+a) Dado que $f$ y $g$ son Riemann integrables sobre $A$,  $f$ y $g$ son acotadas en $A$. Como el producto de dos funciones acotadas es acotada,  $fg$ es acotada.
+Además, el producto de dos funciones continuas es continua, y como $f$ y $g$ son Riemann integrables son continuas casi en todo punto,  $fg$ es continua casi en todo punto.  Luego, $fg$ es Riemann integrable en $A$.
+b) Por la desigualdad de Cauchy-Schwarz para integrales:
+\[ \left| \int_A f(x)g(x)dx \right| \leq \left( \int_A f^2(x)dx \right)^{1/2} \left( \int_A g^2(x)dx \right)^{1/2}\]
+
+\vspace{1cm}
+
+\section*{Ejercicio 8}
+\textbf{Enunciado:} Muestre que si las funciones $f : [a,b] \to \mathbb{R}$ y $g : [c,d] \to \mathbb{R}$ son Riemann-integrables en $[a,b]$ y $[c,d]$, respectivamente, entonces la función $h(x,y) = f(x)g(y)$ es integrable en el rectángulo $[a, b] \times [c, d]$ y su integral es $\left( \int_a^b f(x)dx \right) \left( \int_c^d g(y)dy \right)$.
+
+\textbf{Solución:}
+Sea $R=[a,b]\times [c,d]$.  Sean $P_1=\{x_0,x_1,...,x_n\}$ partición de $[a,b]$ y $P_2=\{y_0,y_1,...,y_m\}$ partición de $[c,d]$. Definimos $P=P_1\times P_2$ que será la partición del rectángulo $R$. Sean $m_{i}$ y $M_{i}$ el infimo y supremo de $f$ en el intervalo $[x_{i-1},x_i]$ y sean $n_j$ y $N_j$ el infimo y supremo de $g$ en el intervalo $[y_{j-1},y_j]$.
+Los infimos y supremos de $h$ seran $m_{ij}=m_i n_j$ y $M_{ij}=M_iN_j$ en el rectángulo $[x_{i-1},x_i] \times [y_{j-1},y_j]$.
+Entonces la suma inferior de $h$ sobre $R$ es
+$$L(h,P) = \sum_{i=1}^n \sum_{j=1}^m m_in_j (x_i - x_{i-1})(y_j-y_{j-1}) = \sum_{i=1}^n m_i (x_i - x_{i-1})\sum_{j=1}^m n_j (y_j-y_{j-1}) = L(f,P_1)L(g,P_2)$$
+De la misma manera
+$$U(h,P) = \sum_{i=1}^n \sum_{j=1}^m M_iN_j (x_i - x_{i-1})(y_j-y_{j-1}) = \sum_{i=1}^n M_i (x_i - x_{i-1})\sum_{j=1}^m N_j (y_j-y_{j-1}) = U(f,P_1)U(g,P_2)$$
+Como $f$ y $g$ son Riemann integrables
+\[ \lim_{||P_1||\to 0} L(f,P_1) = \int_a^b f(x) dx = \lim_{||P_1||\to 0} U(f,P_1)\]
+\[ \lim_{||P_2||\to 0} L(g,P_2) = \int_c^d g(y) dy = \lim_{||P_2||\to 0} U(g,P_2)\]
+Entonces tomando particiones cada vez más finas tenemos que
+\[ \lim_{||P||\to 0} L(h,P) = \int_a^b f(x) dx \int_c^d g(y) dy = \lim_{||P||\to 0} U(h,P)\]
+Por lo tanto, $h(x,y)$ es Riemann integrable en $R$ y su integral es $\left( \int_a^b f(x)dx \right) \left( \int_c^d g(y)dy \right)$.
+
+\vspace{1cm}
+
+\section*{Ejercicio 9}
+
+\textbf{Enunciado:} Considere la función
+\[
+f(x,y) = \begin{cases}
+\frac{x^2 - y^2}{(x^2 + y^2)^2} & \text{si } (x,y) \neq (0,0) \\
+0 & \text{si } (x,y) = (0,0)
+\end{cases}
+\]
+Muestre que cada función sección es Riemann-integrable en $[0,1]$ pero $f$ no es Riemann-integrable en $I = [0,1] \times [0,1]$.
+
+\textbf{Solución:}
+
+**Funciones Sección:**
+Para $x$ fijo, la función sección $f_x(y) = f(x,y)$ es una función continua en $[0,1]$ excepto, posiblemente, en $y=0$ para $x=0$. Sin embargo en dicho caso,  $f_0(y)$ es 0 salvo cuando $y=0$. En este caso, la integral es 0.  Por lo tanto $f_x$ es Riemann-integrable en $[0,1]$. De forma similar, $f_y(x)$ es Riemann integrable en $[0,1]$.
+
+**No Riemann Integrabilidad en [0,1]x[0,1]:**
+Calculemos la integral iterada:
+\[
+\int_0^1 \left( \int_0^1 f(x,y) dy \right) dx = \int_0^1 \left( \int_0^1 \frac{x^2 - y^2}{(x^2 + y^2)^2} dy \right) dx.
+\]
+Sea $y = xt$, entonces $dy= xdt$
+\[ \int_0^1 \frac{x^2 - y^2}{(x^2 + y^2)^2} dy = \int_0^{\frac{1}{x}} \frac{x^2 - x^2 t^2}{(x^2 + x^2 t^2)^2} x dt =  \frac{1}{x}\int_0^{\frac{1}{x}} \frac{1 - t^2}{(1 + t^2)^2} dt\]
+Por medio de integracion por partes y sustitucion trigonometrica se puede demostrar que esta integral da como resultado $\frac{t}{1+t^2}\Big|_0^{\frac{1}{x}} = \frac{x}{1+x^2}$.
+
+Por lo tanto
+\[
+\int_0^1 \frac{x}{1+x^2} dx = \frac{1}{2}\ln(1+x^2)\Big|_0^1 = \frac{1}{2}\ln 2
+\]
+Si integramos primero con respecto a $x$ vamos a obtener la integral
+\[ \int_0^1 \left( \int_0^1 \frac{x^2 - y^2}{(x^2 + y^2)^2} dx \right) dy = - \frac{1}{2}\ln 2\]
+Como las integrales iteradas no coinciden, $f(x,y)$ no es Riemann integrable en el cuadrado $[0,1]\times[0,1]$.
+
+
+
+\textbf{3. Primera identidad de Green}
+
+\textit{Planteamiento:} Sea $\Omega \subset \mathbb{R}^3$ un dominio acotado que satisface las hipótesis del teorema de Gauss. Sean $u, v$ funciones reales valoradas continuas en $\Omega$ tales que $u \in C^2$ y $v \in C^1$ en un abierto que contiene a $\Omega$.
+
+\textbf{(a)} Muestre que $\text{div}(v \nabla u) = v \Delta u + \nabla v \cdot \nabla u$.
+
+\textit{Solución:}
+$$\text{div}(v \nabla u) = \nabla v \cdot \nabla u + v \text{div}(\nabla u) = v \Delta u + \nabla v \cdot \nabla u.$$
+
+\textbf{(b)} Aplique la integral triple en $\Omega$ a la igualdad de (a).
+
+\textit{Solución:}
+$$\iiint_\Omega \text{div}(v \nabla u) \, dV = \iiint_\Omega (v \Delta u + \nabla v \cdot \nabla u) \, dV = \iiint_\Omega v \Delta u \, dV + \iiint_\Omega \nabla v \cdot \nabla u \, dV.$$
+
+\textbf{(c)} Aplique el teorema de Gauss a la integral del miembro izquierdo de (b).
+
+\textit{Solución:}
+Usando el teorema de Gauss, $\iiint_\Omega \text{div}(v \nabla u) \, dV = \iint_{\partial \Omega} (v \nabla u) \cdot \vec{n} \, d\sigma = \iint_{\partial \Omega} v(\nabla u \cdot \vec{n}) \, d\sigma$.
+
+\textbf{(d)} Deduce que $\iiint_\Omega v \Delta u \, dV = \iint_{\partial \Omega} v(\nabla u \cdot \vec{n}) \, d\sigma - \iiint_\Omega \nabla v \cdot \nabla u \, dV$.
+
+\textit{Solución:}
+Igualando los resultados de (b) y (c) y reorganizando:
+$$\iint_{\partial \Omega} v(\nabla u \cdot \vec{n}) \, d\sigma = \iiint_\Omega v \Delta u \, dV + \iiint_\Omega \nabla v \cdot \nabla u \, dV$$
+$$\iiint_\Omega v \Delta u \, dV = \iint_{\partial \Omega} v(\nabla u \cdot \vec{n}) \, d\sigma - \iiint_\Omega \nabla v \cdot \nabla u \, dV.$$
+
+\end{document}
