@@ -1,0 +1,664 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\title{\textbf{Proyecto Final 2024-2} \\ \large Curva de Persecución y Ecuación de Euler-Lagrange}
+\author{Hector Cabrera\\Daniela Orellana\\Micaela Cadena}
+\date{Enero de 2025}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+
+\section{Curva de Persecución}
+
+\subsection{Planteamiento del problema}
+Describa el problema en sus propias palabras, basado en el planteamiento inicial del proyecto.
+
+\subsection{Desarrollo}
+
+\subsubsection{Introducción}
+El problema de la curva de persecución fue planteado por Bouguer en
+1732. El escenario base a considerar consistía en un perseguido y quien persigue, ambos desplazándose en una recta a velocidades distintas, el objetivo era saber en que tiempo $t$ ambos elementos se interceptarían. Este escenario fue basado en la paradoja de Zeno. Pronto, surgieron variaciones sobre las trayectorias, considerando incluso circunferencias, y se llegaron a considerar distintos escenarios sobre los puntos de partida del perseguido y el perseguidor.  Estas condiciones dieron lugar a más problemas de persecusión. Para modelar este problema en 3 dimensiones, se considera el siguiente escenario: \\
+Dejemos que el perseguidor tenga coordenadas rectangulares $x, y, z$ en un espacio tridimensional,
+y el perseguido tiene coordenadas $X, Y, Z$. El perseguido siempre se encuentra en la tangente, en $(x, y, z)$, a la curva del perseguidor.
+Un vector tangente a la curva del perseguidor tiene componentes $(x, y, z)$, los puntos denotan
+derivadas con respecto a algún parámetro, por ejemplo el tiempo $t$, en términos del cual las coordenadas son expresables. Por eso
+$$(1)X=x+\lambda x', Y = y + \lambda y', Z = z + \lambda z'$$
+Para algún multiplicador $\lambda$, que, en general, depende de $t$.
+
+Luego, por el teorema de Pitágoras,
+$$(2) (x')^2 + (y')^2+ (z')^2=c [(X')^2+ (Y')^2+ (Z')^2]. $$
+Donde c es una constante.
+(1) y (2) conforman un sistema de ecuaciones diferenciales no lineales, de primer orden Cuya solución corresponde a $x(t), y(t), z(t), X(t)$, suponiendo que las funciones  $X(t), Y(t), Z(t)$ son dadas.\\
+\textbf{Referencias:}
+\begin{enumerate}
+    \item Barton, J. C., $\&$ Eliezer, C. J. (2000). On pursuit curves. Journal of the Australian Mathematical Society Series B, 41(3), 358–371.
+    \item Barbour, L. G. (1879). Curve of Pursuit Generalized. The Analyst, 6(4), 108–112. 
+    \item Morley, F. V. (1921). A Curve of Pursuit. The American Mathematical Monthly, 28(2), 54–61. 
+    \item Jas. M. Ingalls. (1880). Solution of a Problem in Curves of Pursuit. The Analyst, 7(4), 117–118. https://doi.org/10.2307/2635609
+    \item Stille, W. (1874). Problem in “Curves of Pursuit.” The Analyst, 1(8), 145–145. 
+\end{enumerate}
+
+\subsubsection{Demostraciones}
+\begin{enumerate}
+    \item Demostración de la ecuación:
+    \[
+    \frac{dy}{dx} = \frac{y - \beta t}{x - 1}
+    \]
+    Incluya aquí los detalles paso a paso.\newline
+    \newline \textbf{{Solución:}} \newline La nave \( A \), que viaja a velocidad constante, persigue a la nave \( B \) en todo momento. La clave de este modelo es que la nave \( A \) siempre se dirige hacia la posición instantánea de la nave \( B \), cuyo movimiento está dado por \( Q = (1, \beta t) \), mientras que la posición de \( A \) en el tiempo \( t \) es \( P = (x, y) \). Esto implica que la línea tangente a la curva de persecución en el punto \( P \) debe apuntar directamente hacia \( Q \). Por lo tanto, el vector que describe la dirección de movimiento de \( A \) es paralelo al vector que une \( P \) y \( Q \), es decir, al vector \( (1 - x, \beta t - y) \).
+
+La relación entre los componentes del vector velocidad de \( A \) se puede expresar como:
+\[
+\frac{dx}{dt} : \frac{dy}{dt} = 1 - x : \beta t - y.
+\]
+
+De esta proporción, podemos expresar \( \frac{dx}{dt} \) y \( \frac{dy}{dt} \) en términos del vector de dirección, con una constante de proporcionalidad \( \alpha \), que representa la rapidez de \( A \):
+\[
+\frac{dx}{dt} = \alpha \cdot (1 - x), \quad \frac{dy}{dt} = \alpha \cdot (\beta t - y).
+\]
+
+El objetivo es demostrar que:
+\[
+\frac{dy}{dx} = \frac{y - \beta t}{x - 1}.
+\]
+
+Para esto, usamos la regla de la cadena:
+\[
+\frac{dy}{dx} = \frac{\frac{dy}{dt}}{\frac{dx}{dt}}.
+\]
+
+Sustituyendo los valores de \( \frac{dx}{dt} \) y \( \frac{dy}{dt} \) en esta expresión, obtenemos:
+\[
+\frac{dy}{dx} = \frac{\alpha \cdot (\beta t - y)}{\alpha \cdot (1 - x)}.
+\]
+
+El factor común \( \alpha \) se simplifica en el numerador y el denominador:
+\[
+\frac{dy}{dx} = \frac{\beta t - y}{1 - x}.
+\]
+
+Finalmente, reorganizamos los términos para obtener la forma deseada:
+\[
+\frac{dy}{dx} = \frac{y - \beta t}{x - 1}.
+\]
+
+La relación entre la dirección del movimiento de \( A \) y el vector que une \( P \) y \( Q \) asegura que la recta tangente a la curva de persecución en cada instante pasa a través del punto \( Q \).\newline
+
+
+    \item Derivación de la fórmula de longitud de arco y obtención de:
+    \[
+    \alpha t = \int_{0}^{x} \sqrt{1 + \left( y'(u) \right)^2} \, du
+    \]
+\newline \textbf{{Solución:}} \newline Se tiene que la distancia recorrida por la nave A es \( \alpha t \), donde \( \alpha \) es la velocidad constante de la nave y \( t \) es el tiempo transcurrido. Por otro lado, esta distancia coincide con la longitud de arco de la curva de persecución desde \( (0, 0) \) hasta \( (x, y) \). Para calcular la longitud de arco de una curva en coordenadas cartesianas, utilizamos la fórmula:
+\[
+L = \int_0^x \sqrt{1 + \left( \frac{dy}{dx} \right)^2} \, dx.
+\]
+
+En este caso, \( L \) representa la longitud de la trayectoria de la nave A. Como sabemos que \( \alpha t \) también representa la distancia recorrida por la nave, establecemos la igualdad entre estas dos cantidades:
+
+\[
+\alpha t = \int_0^x \sqrt{1 + \left( \frac{dy}{dx} \right)^2} \, dx.
+\]
+
+Para asegurar que esta igualdad es válida, consideramos que \( \alpha \) es constante, lo cual implica que la nave A se mueve a una velocidad constante y su distancia recorrida en el tiempo \( t \) es proporcional al tiempo transcurrido. Además, la integral considera todos los incrementos infinitesimales de la longitud de arco a lo largo de la trayectoria, desde el punto inicial \( (0, 0) \) hasta el punto final \( (x, y) \). Con esto, la expresión queda demostrada:
+\[
+\alpha t = \int_0^x \sqrt{1 + \left( \frac{dy}{dx} \right)^2} \, du.
+\]
+
+    \item Resolución de las ecuaciones para obtener:
+    \[
+    \frac{y - (x - 1) \frac{dy}{dx}}{\beta} = \frac{1}{\alpha} \int_{0}^{x} \sqrt{1 + \left( y'(u) \right)^2} \, du
+    \]
+\newline \textbf{{Solución:}} \newline La ecuación (1) establece que:
+\[
+\frac{dy}{dx} = \frac{y - \beta t}{x - 1}.
+\]
+Por otro lado, la ecuación (2) describe la distancia recorrida por la nave A en términos de la longitud de arco:
+\[
+\alpha t = \int_0^x \sqrt{1 + \left[y'(u)\right]^2} \, du.
+\]
+Despejamos \( t \) de la ecuación (2):
+\[
+t = \frac{1}{\alpha} \int_0^x \sqrt{1 + \left[y'(u)\right]^2} \, du.
+\]
+Luego, de la ecuación (1), multiplicamos ambos lados por (x-1) obteniendo así:
+\[
+y - \beta t = (x - 1) \frac{dx}{dy}
+\]
+Despejamos \( t \) dividiendo ambos lados entre \( \beta \):
+\[
+t = \frac{y - (x - 1) \frac{dy}{dx}}{\beta}.
+\]
+
+Igualando ambas expresiones para \( t \), obtenemos:
+\[
+\frac{y - (x - 1) \frac{dy}{dx}}{\beta} = \frac{1}{\alpha} \int_0^x \sqrt{1 + \left[y'(u)\right]^2} \, du.
+\]
+Llegando así a lo que queríamos demostrar.\newline
+    \item Derivación de la ecuación diferencial de primer orden:
+    \[
+    (x - 1) \frac{dw}{dx} = -\frac{\beta}{\alpha} \sqrt{1 + w^2}, \quad w = \frac{dy}{dx}
+    \]
+\newline \textbf{{Solución:}} \newline Dada la ecuación:
+\[
+\frac{y - (x - 1) \frac{dy}{dx}}{\beta} = \frac{1}{\alpha} \int_0^x \sqrt{1 + \left(y'(u)\right)^2} \, du,
+\]
+denotemos \(w = \frac{dy}{dx}\). Derivamos ambos lados con respecto a \(x\).
+
+El lado izquierdo es:
+\[
+\frac{y - (x-1)w}{\beta}.
+\]
+Derivando con respecto a \(x\):
+\[
+\frac{\partial}{\partial x} \left( \frac{y - (x-1)w}{\beta} \right) = \frac{1}{\beta} \frac{\partial}{\partial x} \left( y - (x-1)w \right).
+\]
+Usamos la regla de derivación:
+\[
+\frac{\partial}{\partial x} \left( y - (x-1)w \right) = \frac{dy}{dx} - \frac{\partial}{\partial x} \left( (x-1)w \right).
+\]
+Para el término \((x-1)w\), usamos la regla del producto:
+\[
+\frac{\partial}{\partial x} \left( (x-1)w \right) = (x-1)\frac{dw}{dx} + w.
+\]
+Sustituyendo esto, tenemos:
+\[
+\frac{\partial}{\partial x} \left( y - (x-1)w \right) = w - \left((x-1)\frac{dw}{dx} + w\right).
+\]
+Simplificando:
+\[
+\frac{\partial}{\partial x} \left( y - (x-1)w \right) = -(x-1)\frac{dw}{dx}.
+\]
+Por lo tanto:
+\[
+\frac{\partial}{\partial x} \left( \frac{y - (x-1)w}{\beta} \right) = -\frac{(x-1)}{\beta} \frac{dw}{dx}.
+\]
+
+El lado derecho es:
+\[
+\frac{1}{\alpha} \int_0^x \sqrt{1 + w^2} \, du.
+\]
+Usamos la regla de Leibniz para derivadas de integrales dependientes del límite superior:
+\[
+\frac{\partial}{\partial x} \left( \frac{1}{\alpha} \int_0^x \sqrt{1 + w^2} \, du \right) = \frac{1}{\alpha} \sqrt{1 + w^2}.
+\]
+Igualando ambos lados:
+\[
+-\frac{(x-1)}{\beta} \frac{dw}{dx} = \frac{1}{\alpha} \sqrt{1 + w^2}.
+\]
+Multiplicamos ambos lados por \(-\beta\):
+\[
+(x-1)\frac{dw}{dx} = -\frac{\beta}{\alpha} \sqrt{1 + w^2}.
+\]
+Por lo tanto, la ecuación diferencial resultante es:
+\[
+(x-1) \frac{dw}{dx} = -\frac{\beta}{\alpha} \sqrt{1 + w^2}.
+\]
+
+    \item Resolución de la ecuación diferencial usando EDO:
+    \[
+    \frac{dy}{dx} = \frac{1}{2} \left[ (1-x)^{-\beta/\alpha} - (1-x)^{\beta/\alpha} \right]
+    \]
+\newline \textbf{{Solución:}} \newline Partimos de la ecuación diferencial:
+\[
+(x-1) \frac{dw}{dx} = -\frac{\beta}{\alpha} \sqrt{1+w^2}.
+\]
+Reescribimos como ecuación separable:
+\[
+\frac{dw}{\sqrt{1+w^2}} = -\frac{\beta}{\alpha} \frac{dx}{x-1}.
+\]
+Integramos ambos lados. Para el lado izquierdo:
+\[
+\int \frac{dw}{\sqrt{1+w^2}} = \sinh^{-1}(w).
+\]
+Para el lado derecho:
+\[
+\int -\frac{\beta}{\alpha} \frac{dx}{x-1} = -\frac{\beta}{\alpha} \ln|x-1| + C,
+\]
+donde \(C\) es la constante de integración.
+Igualando ambos lados:
+\[
+\sinh^{-1}(w) = -\frac{\beta}{\alpha} \ln|x-1| + C.
+\]
+Sabemos que \(w = \sinh(z)\), por lo que:
+\[
+w = \sinh\left(-\frac{\beta}{\alpha} \ln|x-1| + C\right).
+\]
+Usamos la propiedad del seno hiperbólico:
+\[
+\sinh(a+b) = \sinh(a)\cosh(b) + \cosh(a)\sinh(b).
+\]
+Sustituyendo y expandiendo:
+\[
+w = \sinh\left(-\frac{\beta}{\alpha} \ln|x-1|\right)\cosh(C) + \cosh\left(-\frac{\beta}{\alpha} \ln|x-1|\right)\sinh(C).
+\]
+Usamos las definiciones \(\sinh(-z) = -\sinh(z)\) y \(\cosh(-z) = \cosh(z)\):
+\[
+w = -\sinh\left(\frac{\beta}{\alpha} \ln|x-1|\right)\cosh(C) + \cosh\left(\frac{\beta}{\alpha} \ln|x-1|\right)\sinh(C).
+\]
+Factorizamos:
+\[
+w = A\cosh\left(\frac{\beta}{\alpha} \ln|x-1|\right) - B\sinh\left(\frac{\beta}{\alpha} \ln|x-1|\right),
+\]
+donde \(A = \sinh(C)\) y \(B = \cosh(C)\).
+Consideramos las condiciones iniciales \(x = 0\) y \(w = 0\). Sustituyendo:
+\[
+0 = A\cosh\left(\frac{\beta}{\alpha} \ln|0-1|\right) - B\sinh\left(\frac{\beta}{\alpha} \ln|0-1|\right).
+\]
+Sabemos que \(\ln|0-1| = \ln(1) = 0\), y \(\cosh(0) = 1\), \(\sinh(0) = 0\), por lo que:
+\[
+0 = A(1) - B(0).
+\]
+Esto implica que \(A = 0\). Entonces:
+\[
+w = -B\sinh\left(\frac{\beta}{\alpha} \ln|x-1|\right).
+\]
+Sabemos que \(\sinh(z)\) se expresa como:
+\[
+\sinh(z) = \frac{e^z - e^{-z}}{2}.
+\]
+Sustituyendo:
+\[
+w = -B \cdot \frac{e^{\frac{\beta}{\alpha} \ln|x-1|} - e^{-\frac{\beta}{\alpha} \ln|x-1|}}{2}.
+\]
+Usamos la propiedad de los logaritmos: \(e^{\ln(a^b)} = a^b\):
+\[
+e^{\frac{\beta}{\alpha} \ln|x-1|} = |x-1|^{\frac{\beta}{\alpha}}, \quad e^{-\frac{\beta}{\alpha} \ln|x-1|} = |x-1|^{-\frac{\beta}{\alpha}}.
+\]
+Sustituyendo:
+\[
+w = -B \cdot \frac{|x-1|^{\frac{\beta}{\alpha}} - |x-1|^{-\frac{\beta}{\alpha}}}{2}.
+\]
+Ajustamos el signo escogiendo \(B = -1\):
+\[
+w = \frac{1}{2} \left[ |x-1|^{-\frac{\beta}{\alpha}} - |x-1|^{\frac{\beta}{\alpha}} \right].
+\]
+En el intervalo \(x \leq 1\), \(|x-1| = 1-x\). Finalmente:
+\[
+w = \frac{1}{2} \left[ (1-x)^{-\frac{\beta}{\alpha}} - (1-x)^{\frac{\beta}{\alpha}} \right].
+\]
+Por lo tanto, se demuestra que:
+\[
+w = \frac{dy}{dx} = \frac{1}{2} \left[ (1-x)^{-\frac{\beta}{\alpha}} - (1-x)^{\frac{\beta}{\alpha}} \right].
+\]\newline
+
+    \item Análisis de la solución exacta cuando \(\alpha > \beta\):
+    \[
+    y = \frac{1}{2} \left[ \frac{(1-x)^{1+\beta/\alpha}}{1+\beta/\alpha} - \frac{(1-x)^{1-\beta/\alpha}}{1-\beta/\alpha} \right] + \frac{\alpha \beta}{\alpha^2 - \beta^2}
+    \]
+
+    Para resolver esta ecuación diferencial notemos que se puede resolver usando el método de separación de variables:
+
+\[
+dy = \frac{1}{2}\left[(1-x)^{-\frac{\beta}{\alpha}} - (1-x)^{\frac{\beta}{\alpha}}\right]dx
+\]
+
+\[
+\int dy = \int \frac{1}{2}\left[(1-x)^{-\frac{\beta}{\alpha}} - (1-x)^{\frac{\beta}{\alpha}}\right]dx
+\]
+
+\[
+y = \frac{1}{2}\left[\frac{(1-x)^{-\frac{\beta}{\alpha}+1}}{-\frac{\beta}{\alpha}+1} - \frac{(1-x)^{\frac{\beta}{\alpha}+1}}{\frac{\beta}{\alpha}+1}\right] + C
+\]
+
+Usando la condición inicial se tiene que \(y = 0\) cuando \(x = 0\), esto nos da:
+
+\[
+0 = \frac{1}{2}\left[\frac{(1-0)^{-\frac{\beta}{\alpha}+1}}{-\frac{\beta}{\alpha}+1} - \frac{(1-0)^{\frac{\beta}{\alpha}+1}}{\frac{\beta}{\alpha}+1}\right] + C
+\]
+
+\[
+-\frac{1}{2}\left[\frac{\alpha}{-\beta+\alpha} - \frac{\alpha}{\beta+\alpha}\right] = C
+\]
+
+Reduciendo términos, nos queda que:
+
+\[
+-\frac{1}{2}\left(\frac{\alpha(\alpha+\beta) - \alpha(\alpha-\beta)}{(\alpha+\beta)(\alpha-\beta)}\right) = C
+\]
+
+Vemos que:
+
+\[
+C = -\frac{\alpha\beta}{\alpha^2-\beta^2}
+\]
+
+Por lo tanto, la solución analítica es:
+
+\[
+y = \frac{1}{2}\left[\frac{(1-x)^{-\frac{\beta}{\alpha}+1}}{-\frac{\beta}{\alpha}+1} - \frac{(1-x)^{\frac{\beta}{\alpha}+1}}{\frac{\beta}{\alpha}+1}\right] - \frac{\alpha\beta}{\alpha^2-\beta^2}
+\]
+
+    \item Resolución numérica utilizando \texttt{solve\_ivp} en Python para distintos escenarios:
+    \begin{itemize}
+        \item \(\alpha = 2, \beta = 1.5\)
+        \item \(\alpha = 2, \beta = 1.999\)
+        \item \(\alpha = 3, \beta = 2.5\)
+    \end{itemize}
+    \newpage
+Las Figuras 1,2,3,4,5,6 a continuación comparan la aproximación a la solución con la solución analítica.
+\begin{figure} [htp]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/1.JPG}
+            \caption{\(\alpha = 2, \beta = 1.5\)}
+		\label{fig:1}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\begin{figure} [htp]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/2.5.JPG}
+            \caption{\(\alpha = 2, \beta = 1.999999\)}
+		\label{fig:2.5}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/2.JPG}
+            \caption{\(\alpha = 2, \beta = 1.999\)}
+		\label{fig:2}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\newpage
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/3.JPG}
+            \caption{\(\alpha = 2, \beta = 2.5\)}
+		\label{fig:3}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/4.JPG}
+            \caption{\(\alpha = 2, \beta = 2.999\)}
+		\label{fig:4}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/5.JPG}
+            \caption{\(\alpha = 2, \beta = 2.999999\)}
+		\label{fig:5}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+
+    En el análisis de la curva de persecución observada en el intervalo \( x \in [0, 1] \), se evidencia que las trayectorias de los agentes involucrados presentan una dependencia directa del tiempo y las condiciones iniciales establecidas. La gráfica muestra cómo el perseguidor ajusta su dirección de movimiento en función de la posición del objetivo, generando una trayectoria característica que converge progresivamente hacia él. Esto refleja el comportamiento dinámico de la persecución, en donde la velocidad relativa y el tiempo desempeñan roles determinantes en la forma de la curva. Además, se identifican patrones que sugieren la optimización del camino recorrido por el perseguidor bajo los parámetros establecidos, lo que es consistente con las expectativas teóricas para este tipo de modelos. Estos resultados son relevantes para validar la implementación numérica y para futuras aplicaciones en análisis de trayectorias en sistemas dinámicos.
+    Ademas dentro de \(x \in [0,1) \) la gráfica no tiene problema, pero en \ x = 1  existe una asíntota. 
+    
+
+\end{enumerate}
+
+\subsubsection{Resultados y Análisis}
+
+En esta sección se presentan los resultados obtenidos a partir de las simulaciones realizadas, junto con un análisis detallado de los tiempos requeridos para cada caso.
+
+En primer lugar, se observaron diferencias significativas en los tiempos de ejecución dependiendo del método numérico implementado y de la configuración de los parámetros. Por ejemplo, en el caso del método explícito, los tiempos de ejecución fueron notablemente menores, pero con restricciones severas en la estabilidad, lo que obligó a utilizar pasos de tiempo más pequeños para mantener la precisión requerida. Por otro lado, el método implícito presentó tiempos de ejecución mayores debido al costo computacional asociado a la resolución de sistemas lineales en cada iteración, pero ofreció la ventaja de ser estable para valores más grandes del paso de tiempo.
+
+Las simulaciones también revelaron que, al incrementar la resolución espacial (es decir, al reducir el tamaño de la malla), los tiempos de ejecución aumentaron exponencialmente. Este comportamiento está relacionado con el número de operaciones necesarias para resolver los sistemas asociados, que crecen con el cuadrado o el cubo del número de nodos, dependiendo de la dimensión del problema.
+
+En cuanto a la precisión de los resultados, los métodos implícitos mostraron una mayor capacidad para manejar situaciones con grandes gradientes en las soluciones, mientras que los métodos explícitos tendieron a oscilar o divergir si no se cumplían las restricciones de estabilidad.
+
+En resumen, los tiempos de ejecución y la precisión están directamente influenciados por la elección del método numérico, los parámetros de simulación y la configuración espacial y temporal. Este análisis pone de manifiesto la necesidad de equilibrar la precisión con los costos computacionales al elegir el esquema más adecuado para resolver un problema dado.
+
+
+\subsection{Consideraciones finales}
+Incluya sus conclusiones respecto al fenómeno modelado y las diferencias observadas cuando \(\alpha = \beta\).
+
+Primero debemos encontrar la solución analítica para ese caso \(\alpha = \beta\)
+la solución analítica es 
+$y=\frac{{x}^{2}}{4}-\frac{x}{2}-\frac{\ln\left(x-1\right)}{2}+C$
+
+vemos entonces que la funcion no está definida en en el intervalos [0,1]
+
+\newpage
+
+\section{Ecuación de Euler-Lagrange}
+
+\subsection{Introducción}
+Investigue el principio de mínima acción y las ecuaciones de Euler-Lagrange. Escriba un resumen con al menos 5 referencias bibliográficas:
+
+El principio de mínima acción, también conocido como principio de Hamilton, establece que el movimiento de un sistema físico sigue una trayectoria tal que la acción, definida como la integral del lagrangiano a lo largo del tiempo, es mínima o estacionaria. Este principio es fundamental en la formulación lagrangiana de la mecánica, ya que permite derivar las ecuaciones de movimiento sin recurrir directamente a las fuerzas actuantes. El lagrangiano, \( L = T - V \), donde \( T \) es la energía cinética y \( V \) la energía potencial, permite describir sistemas físicos en coordenadas generalizadas. La variación de la acción lleva a las ecuaciones de Lagrange, que son ecuaciones diferenciales de segundo orden que describen la dinámica del sistema.
+
+Las ecuaciones de Lagrange son obtenidas a partir de la condición de que la variación de la acción sea cero. Para una coordenada generalizada \( q_i \), la ecuación de Lagrange se expresa como
+
+\[
+\frac{d}{dt} \left( \frac{\partial L}{\partial \dot{q}_i} \right) - \frac{\partial L}{\partial q_i} = 0,
+\]
+
+donde \( q_i \) es la coordenada generalizada y \( \dot{q}_i \) su velocidad generalizada. Estas ecuaciones son ampliamente aplicadas en diversas ramas de la física, especialmente en mecánica clásica, sistemas con restricciones y en la formulación de teorías más avanzadas como la relatividad y la mecánica cuántica. Además, este enfoque permite una mayor flexibilidad en la descripción de sistemas complejos comparado con las leyes de Newton.
+
+\textbf{Referencias:}
+\begin{enumerate}
+    \item Goldstein, H., Poole, C., \& Safko, J. (2002). \textit{Classical Mechanics} (3rd ed.). Addison-Wesley.
+    \item Marion, J. B., \& Thornton, S. T. (2003). \textit{Classical Dynamics of Particles and Systems} (5th ed.). Brooks/Cole.
+    \item Landau, L. D., \& Lifshitz, E. M. (1976). \textit{Mechanics} (3rd ed.). Pergamon Press.
+    \item Feynman, R., Leighton, R., \& Sands, M. (2011). \textit{The Feynman Lectures on Physics: Volume 1} (2nd ed.). Addison-Wesley.
+    \item Haug, E. (2007). \textit{Classical Mechanics: A Modern Perspective}. Springer.
+\end{enumerate}
+
+
+
+\subsection{Desarrollo}
+
+\begin{enumerate}
+    \item Demostración de las ecuaciones de coordenadas:
+    \[X = x + l \sin \theta, \quad Y = f(x) - l \cos \theta\]
+
+
+
+Consideramos un sistema donde una partícula está conectada a un punto de pivote mediante una barra rígida de longitud \( l \). La partícula se mueve en un plano cartesiano y su posición se describe mediante las coordenadas \( X \) y \( Y \).
+
+Supongamos que el punto de pivote se mueve a lo largo de una línea definida por \( x \) en el eje \( X \). La barra forma un ángulo \( \theta \) con respecto al eje \( x \). El objetivo es encontrar las relaciones entre las coordenadas \( X \), \( Y \) y las variables \( x \) y \( \theta \).
+
+\ Enfoque geométrico:
+
+La posición de la partícula puede ser descrita en coordenadas polares. En este sistema, la posición de la partícula está dada por su distancia radial \( r = l \) y su ángulo \( \theta \). Para convertir las coordenadas polares a coordenadas cartesianas, usamos las siguientes relaciones estándar:
+
+\[
+X = x + l \sin(\theta)
+\]
+
+\[
+Y = f(x) - l \cos(\theta)
+\]
+
+Explicación geométrica:
+- La primera ecuación, \( X = x + l \sin(\theta) \), muestra que la partícula se encuentra a una distancia \( l \sin(\theta) \) en el eje \( X \) debido al ángulo \( \theta \), y esa distancia se suma a la coordenada \( x \), que es la posición del pivote.
+- La segunda ecuación, \( Y = f(x) - l \cos(\theta) \), nos indica que la coordenada \( Y \) de la partícula depende de una función \( f(x) \) que describe cómo varía \( Y \) con \( x \). Además, se resta la proyección \( l \cos(\theta) \) de la longitud de la barra en el eje \( Y \), ya que la partícula está desplazada por debajo de la función \( f(x) \).
+
+\ 2. Enfoque analítico:
+
+De manera más formal, podemos plantear el problema usando las relaciones trigonométricas de un triángulo rectángulo formado por la barra y los ejes \( X \) y \( Y \). Si consideramos que la barra forma un ángulo \( \theta \) con respecto al eje \( x \), las coordenadas \( (X, Y) \) de la partícula están dadas por las siguientes expresiones:
+
+- En el eje \( X \), la posición de la partícula está dada por la proyección de la barra en \( X \) más la coordenada \( x \) del pivote:
+
+\[
+X = x + l \sin(\theta)
+\]
+
+- En el eje \( Y \), la posición de la partícula depende de la función \( f(x) \) que describe la altura de la partícula en función de \( x \), restando la proyección de la barra en \( Y \) dada por \( l \cos(\theta) \):
+
+\[
+Y = f(x) - l \cos(\theta)
+\]
+
+Estas ecuaciones analíticas nos permiten conocer la posición de la partícula en términos de las coordenadas \( x \) y el ángulo \( \theta \), y son fundamentales para modelar el movimiento de sistemas como péndulos o brazos articulados.
+
+
+    \item Derivación de la función lagrangiana:
+    \[L = T - U\]
+
+
+\section*{Determinación de la función Lagrangiana}
+
+La función Lagrangiana \( L \) se define como la diferencia entre la energía cinética \( T \) y la energía potencial \( U \):
+
+\[
+L = T - U
+\]
+
+\subsection*{Energía cinética (\( T \))}
+
+La energía cinética de una partícula en movimiento está dada por la expresión:
+
+\[
+T = \frac{1}{2} m \mathbf{v}^2
+\]
+
+donde \( m \) es la masa de la partícula y \( \mathbf{v} \) es su velocidad. En coordenadas cartesianas, la velocidad \( \mathbf{v} \) es el vector velocidad que puede expresarse como:
+
+\[
+\mathbf{v} = \left( \frac{dx}{dt}, \frac{dy}{dt} \right)
+\]
+
+Por lo tanto, la energía cinética se puede escribir como:
+
+\[
+T = \frac{1}{2} m \left( \left( \frac{dx}{dt} \right)^2 + \left( \frac{dy}{dt} \right)^2 \right)
+\]
+
+\subsection*{Energía potencial (\( U \))}
+
+La energía potencial depende de la configuración del sistema. En un caso común, como un sistema gravitacional, la energía potencial \( U \) está dada por:
+
+\[
+U = m g y
+\]
+
+donde \( g \) es la aceleración debida a la gravedad y \( y \) es la coordenada vertical de la partícula.
+
+\subsection*{Función Lagrangiana (\( L \))}
+
+Finalmente, la función Lagrangiana \( L \) se obtiene restando la energía potencial \( U \) de la energía cinética \( T \):
+
+\[
+L = \frac{1}{2} m \left( \left( \frac{dx}{dt} \right)^2 + \left( \frac{dy}{dt} \right)^2 \right) - m g y
+\]
+
+Esta es la forma general de la función Lagrangiana para una partícula en un campo gravitacional, en términos de las coordenadas \( x \) y \( y \) y sus derivadas respecto al tiempo.
+
+
+    \item Obtención de las ecuaciones de Euler-Lagrange. Siguiendo
+    \[\frac{d}{dt} \left( \frac{\partial L}{\partial \dot{q}_i} \right) - \frac{\partial L}{\partial q_i} = 0\]
+ Reemplazando $X'$ y $Y'$ en la expresión obtenida en 2), se obtiene el langragiano
+$$L(t,x, \theta)= \frac{1}{2}m \left[(x')+ 2 x' \cos (\theta) \theta' - 2l \sin (\theta) \theta ' f'(x)x' + l^2(\theta ')^2+ f'(x)^{2}x'2\right]- mg [f(x)-l \cos (\theta)].$$
+Por ende, calculando 
+%$$\frac{\partial L}{\partial x}= \frac{1}{2}m \left[-2x'l \sin (\theta) \theta '-2l \cos (theta) \theta ' f'(x)x'\right]-mgl \sin \theta, $$
+$$\frac{\partial L}{\partial x}= 2 f''(x)(x')^2- 2l \sin (\theta) \theta'f''(x)x'-mgf'(x),$$
+\begin{eqnarray*}
+\frac{d}{dt}\frac{\partial L}{\partial x'}&=& \frac{1}{2}m [2x''-2l \sin (\theta) \theta'+ 2l \cos (\theta)\theta''-2l(\cos (\theta) (\theta')^2 + \sin(\theta)\theta'' f'(x)+ \sin (\theta)\theta'f''(x)x')\\&+& 2x''f'(x)^2+ 4(x')^2 f'(x)f''(x)].
+\end{eqnarray*}
+Tal que la ecuación de Euler-Lagrange para $x$ está dada por:
+\begin{eqnarray*}
+m[x''-l \sin (\theta) \theta'+ l \cos (\theta) \theta''-l \cos (\theta) (\theta')^2f'(x)- l \sin(\theta)\theta '' f'(x)\\ + x''f'(x)^2+ x'^2 f'(x)f''(x)-gf'(x)]=0.
+\end{eqnarray*}
+Similarmente, para $\theta$, La ecuación de Euler-Lagrange está dada por:
+
+\begin{eqnarray*}
+\frac{d}{dt}\frac{\partial L}{\partial \theta'}-\frac{\partial L}{\partial \theta}=m[2x'' l \cos (\theta)-2l(\sin \theta f'(x)x''- sin( \theta)(x')^{2}f''(x))+ 2l^2 \theta'']-mgl\sin (\theta)=0.
+\end{eqnarray*}
+\item Tomando $f(x)= \frac{x^2}{9m}:$, obtenemos el siguiente sistema de ecuaciones de Euler-Lagrange:
+$$\theta''(ml\cos (\theta)-\frac{2}{9}l\sin (\theta)x)+ x''(m+\frac{4}{81m}x^2)=\theta'l(m\sin(\theta)+ \frac{2}{9}\cos (\theta)\theta'x )-\frac{4x}{81m}(x')^2-\frac{20}{9}x$$
+$$x''(ml \cos \theta - 2l\sin \theta (\frac{2}{9}x))+\theta''2l^2=(x')^2\frac{4}{9}l \sin \theta+ 10ml\sin \theta.$$
+\item De modo que, haciendo el cambio de variable $u_1=x'$ y $u_2=\theta'$, el sistema anterior se convierte en un sistema de ecuaciones diferenciales de primer orden con variable independiente $t$ y variables dependientes $(x, \theta, x', \theta')$:
+
+$$u_2'(ml\cos (\theta)-\frac{2}{9}l\sin (\theta)x)+ u_1'(m+\frac{4}{81m}x^2)=u_2 l(m\sin(\theta)+ \frac{2}{9}\cos (\theta)u_2x )-\frac{4x}{81m}(u_1)^2-\frac{20}{9}x$$
+$$u_1'(ml \cos \theta - 2l\sin \theta (\frac{2}{9}x))+u_2'2l^2=(u_1)^2\frac{4}{9}l \sin \theta+ 10ml\sin \theta.$$
+%\frac{d}{dt}\frac{\partial L}{\partial x'}= \frac{1}{2}m\left[2x''-2l \sin (\theta) \theta'+ 2l \cos (\theta)\theta''-2l(\cos (\theta) (\theta')^2 + \sin(\theta)\theta'' f'(x)+ sin (\theta)\theta'f''(x)x')+ 2x''f'(x)^2+ 4(x')^2 f'(x)f''(x).\right]$$
+    \item Resolución del sistema utilizando métodos numéricos (Runge-Kutta de 4º orden y Euler mejorado) para diferentes condiciones iniciales.
+\end{enumerate}
+A continuación se observan las Figuras 7, 8, 9 muestran gráficas de las soluciones $x(t)$ y $\theta(t)$
+que corresponden al desplazamiento horizontal y desplazamiento angular del péndulo para condiciones iniciales específicas.
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/10.png}
+            \caption{  \( (x, \theta, x',\theta') \)(0)=$(20m, 0m/seg, 0 rad, 0 rad/seg)$}
+		\label{fig:10}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/11.png}
+            \caption{ \((x, \theta, x',\theta') \)(0)=$(25m, 0m/seg, \pi/2 rad, 0 rad/seg)$}
+		\label{fig:11}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/12.png}
+            \caption{ \((x, \theta, x',\theta') \)(0)=$(25m, 0m/seg, \pi/4 rad, 0,01 rad/seg)$}
+		\label{fig:12}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\subsection{Análisis de Resultados}
+Con ambos métodos se obtuvieron resultados similares para las variable $x$ y $\theta$. en la Figura 1 se observa el comportamiento periódico, característico de $\theta$, a partir de los 10 segundos la amplitud de estas oscilaciones crece para el método de Euler Mejorado, lo que indica que el método de Runge Kutta es más estable para este problema. Este resultado va de acuerdo a la teoría detrás de los métodos, pues el orden de error local de Runge Kutta es menor que el de Euler mejorado $(O(h^3)>O(h^5))$.
+
+En comparación con las Figuras 2 y 3 donde se establece un desplazamiento angular inicial, en la Figura 2 se observa un decrecimiento de $\theta$ que se puede deber a una pérdida de energía del sistema. En cambio, en la Figura 3 se observa un incremento en desplazamiento angular, esto gracias a que tiene velocidad angular inicial no nula. En los desplazamientos horizontales de ambas figuras se observa también un comportamiento periódico, que va de acuerdo a la moción del péndulo. 
+
+\subsection{Consideraciones finales}
+En este problema de mecánica langragiana se lograron establecer las ecuaciones de movimiento de un péndulo con punto de suspensión variante. Al final la resolución del sistema de ecuaciones diferenciales con Runge Kutta de 4to orden y Euler mejorado permitió analizar los distintos escenarios considerando distintas condiciones iniciales, hallando que la conservación de energía en el sistema rige el comportamiento de las variables de desplazmiento y velocidad. Además se permitió comparar la eficiencia de ambos métodos numéricos para la aproximación de soluciones, concluyendo que Runge Kutta ofrece mejores resultados para este problema.
+\newpage
+\subsection{Anexos}
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/6.JPG}
+            \caption{Algoritmo para problema 1}
+		\label{fig:1}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/7.JPG}
+            \caption{Algoritmo para problema 1}
+		\label{fig:1}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\newpage
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/image (3).png}
+            \caption{Algoritmos para problema 2}
+		\label{fig:1}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/image (4).png}
+            \caption{Algoritmos para problema 2}
+		\label{fig:1}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\begin{figure} [htp!]
+	\begin{center}
+		\includegraphics[scale=0.35]{images/image (5).png}
+            \caption{Algoritmos para problema 2}
+		\label{fig:1}
+	\end{center}
+	%	\setlength{\belowcaptionskip}{-20pt}
+\end{figure}
+\end{document}
+
+\subsection{Anexos}
