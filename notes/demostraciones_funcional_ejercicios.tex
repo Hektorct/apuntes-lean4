@@ -1,0 +1,126 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{example}{Ejemplo}[section]
+
+\begin{document}
+
+\section*{Ejercicio 2}
+\emph{Dar ejemplos que muestren que las suposiciones de completitud en el Teorema de la Aplicación Abierta son importantes incluso en presencia de la completitud del otro espacio.}
+
+\subsection{Solución}
+
+El Teorema de la Aplicación Abierta establece que un operador lineal, continuo y sobreyectivo entre dos espacios de Banach debe ser una aplicación abierta. La completitud de ambos espacios es crucial. A continuación se presentan dos ejemplos que demuestran la necesidad de esta condición.
+
+\subsubsection{Fallo cuando el Codominio no es Completo}
+
+Consideremos el espacio de las funciones continuamente diferenciables en $[0,1]$, denotado por $C^1[0,1]$.
+\begin{itemize}
+    \item \textbf{Dominio ($X$)}: El espacio $C^1[0,1]$ con la norma $\|f\|_X = \|f\|_{\infty} + \|f'\|_{\infty}$. Bajo esta norma, $X$ es un \textbf{espacio de Banach} (completo).
+    \item \textbf{Codominio ($Y$)}: El mismo espacio $C^1[0,1]$ con la norma del supremo $\|f\|_Y = \|f\|_{\infty}$. Bajo esta norma, $Y$ \textbf{no es completo}.
+    \item \textbf{Operador}: La aplicación identidad $I: X \to Y$ definida por $I(f) = f$.
+\end{itemize}
+$I$ es lineal y sobreyectiva. Es continua porque $\|I(f)\|_Y = \|f\|_{\infty} \le \|f\|_{\infty} + \|f'\|_{\infty} = \|f\|_X$. Sin embargo, $I$ \textbf{no es una aplicación abierta}. La imagen de la bola unitaria abierta en $X$, $B_X(0,1)$, no es un conjunto abierto en $Y$. Este ejemplo demuestra que la completitud del codominio es necesaria.
+
+\subsubsection{Fallo cuando el Dominio no es Completo}
+
+Consideremos el espacio de las funciones continuas en $[0,1]$, $C[0,1]$.
+\begin{itemize}
+    \item \textbf{Dominio ($X$)}: El espacio $C[0,1]$ con la norma $L^1$, $\|f\|_X = \|f\|_1 = \int_0^1 |f(t)| \, dt$. Bajo esta norma, $X$ \textbf{no es completo}.
+    \item \textbf{Codominio ($Y$)}: El mismo espacio $C[0,1]$ con la norma del supremo, $\|f\|_Y = \|f\|_{\infty} = \sup_{t \in [0,1]} |f(t)|$. Bajo esta norma, $Y$ es un \textbf{espacio de Banach} (completo).
+    \item \textbf{Operador}: La aplicación identidad $I: X \to Y$ definida por $I(f) = f$.
+\end{itemize}
+$I$ es lineal y biyectiva, pero \textbf{no es continua}. Como el operador no es continuo, el Teorema de la Aplicación Abierta no se aplica, lo que demuestra que la completitud del dominio es necesaria para que el teorema sea válido.
+
+
+\section*{Ejercicio 3}
+\emph{Dar un ejemplo de un espacio normado $X$ con dos normas $\|\cdot\|$ y $\|\cdot\|'$ tales que $(X, \|\cdot\|)$ es completo, la aplicación identidad $I: (X, \|\cdot\|) \to (X, \|\cdot\|')$ es continua pero la aplicación inversa no lo es.}
+
+\subsection{Solución}
+
+Consideremos el espacio vectorial $X = C[0,1]$, el conjunto de todas las funciones continuas en el intervalo $[0,1]$.
+
+\subsubsection{Definición de las Normas}
+
+\begin{itemize}
+    \item \textbf{Primera norma ($\|\cdot\|$)}: La \textbf{norma del supremo}, que es:
+    $$\|f\|_{\infty} = \sup_{t \in [0,1]} |f(t)|$$
+    El espacio $(C[0,1], \|\cdot\|_{\infty})$ es un \textbf{espacio de Banach}, por lo tanto, es completo.
+
+    \item \textbf{Segunda norma ($\|\cdot\|'$)}: La \textbf{norma $L^1$}, que es:
+    $$\|f\|_1 = \int_0^1 |f(t)| \, dt$$
+    El espacio $(C[0,1], \|\cdot\|_1)$ \textbf{no es completo}.
+\end{itemize}
+
+\subsubsection{Continuidad de la Aplicación Identidad ($I$)}
+
+La aplicación identidad $I: (X, \|\cdot\|_{\infty}) \to (X, \|\cdot\|_1)$ es continua si existe una constante $C > 0$ tal que $\|f\|_1 \le C \|f\|_{\infty}$ para toda $f \in X$.
+Tenemos la siguiente desigualdad:
+$$\|f\|_1 = \int_0^1 |f(t)| \, dt \le \int_0^1 \sup_{s \in [0,1]} |f(s)| \, dt = \|f\|_{\infty} \cdot (1 - 0) = \|f\|_{\infty}$$
+Podemos elegir $C=1$, lo que demuestra que $I$ es \textbf{continua}.
+
+\subsubsection{Discontinuidad de la Aplicación Inversa ($I^{-1}$)}
+
+La aplicación inversa $I^{-1}: (X, \|\cdot\|_1) \to (X, \|\cdot\|_{\infty})$ es continua si existe una constante $C > 0$ tal que $\|f\|_{\infty} \le C \|f\|_1$ para toda $f \in X$.
+Para demostrar que $I^{-1}$ es discontinua, construimos una sucesión de funciones $\{f_n\}$ para la cual esta desigualdad no se cumple. Consideremos la sucesión de funciones "triangulares":
+$$f_n(t) = \begin{cases} nt & \text{si } 0 \le t \le 1/n \\ 2-nt & \text{si } 1/n < t \le 2/n \\ 0 & \text{si } 2/n < t \le 1 \end{cases}$$
+Para esta sucesión:
+\begin{itemize}
+    \item La norma del supremo es: $\|f_n\|_{\infty} = 1$.
+    \item La norma $L^1$ es: $\|f_n\|_1 = \frac{1}{n}$.
+\end{itemize}
+El cociente $\frac{\|f_n\|_{\infty}}{\|f_n\|_1} = n$ no está acotado. A medida que $n \to \infty$, el cociente tiende a infinito, lo que prueba que la aplicación inversa $I^{-1}$ es \textbf{discontinua}.
+
+
+\section*{Ejercicio 1}
+
+\emph{Si $X, Y$ son espacios seminormados y $T \in L(X,Y)$, demuestre que la aplicación inducida $\hat{T}: X/\ker(T) \to Y$ es lineal, continua y que $\|T\| = \|\hat{T}\|$.}
+
+\subsection{Solución}
+
+\subsubsection{1. Demostración de que $\hat{T}$ es lineal}
+
+La aplicación $\hat{T}$ se define como $\hat{T}([x]) = T(x)$, donde $[x] = x + \ker(T)$ es la clase de equivalencia de $x$.
+Para demostrar que $\hat{T}$ es lineal, se deben verificar dos propiedades:
+
+\begin{itemize}
+    \item \textbf{Aditividad}: Para $[x], [y] \in X/\ker(T)$,
+    $$ \hat{T}([x] + [y]) = \hat{T}([x+y]) = T(x+y) $$
+    Dado que $T$ es lineal, $T(x+y) = T(x) + T(y) = \hat{T}([x]) + \hat{T}([y])$.
+    
+    \item \textbf{Homogeneidad}: Para $[x] \in X/\ker(T)$ y $\alpha$ un escalar,
+    $$ \hat{T}(\alpha[x]) = \hat{T}([\alpha x]) = T(\alpha x) $$
+    Dado que $T$ es lineal, $T(\alpha x) = \alpha T(x) = \alpha \hat{T}([x])$.
+\end{itemize}
+Por lo tanto, $\hat{T}$ es lineal.
+
+\subsubsection{2. Demostración de que $\hat{T}$ es continua}
+
+Para probar que $\hat{T}$ es continua, debemos demostrar que su norma está acotada. La norma en el espacio cociente $X/\ker(T)$ se define como $\|[x]\| = \inf_{z \in \ker(T)} \|x+z\|$.
+La continuidad de $T$ implica que $\|T(x+z)\| \le \|T\| \|x+z\|$ para cualquier $z \in \ker(T)$.
+Dado que $T(z)=0$ para $z \in \ker(T)$, tenemos $T(x+z) = T(x) + T(z) = T(x)$.
+Por lo tanto, $\|T(x)\| = \|T(x+z)\| \le \|T\| \|x+z\|$ para todo $z \in \ker(T)$.
+Tomando el ínfimo sobre $z \in \ker(T)$ en el lado derecho de la desigualdad, obtenemos:
+$$ \|\hat{T}([x])\| = \|T(x)\| \le \inf_{z \in \ker(T)} \|T\| \|x+z\| = \|T\| \inf_{z \in \ker(T)} \|x+z\| = \|T\| \|[x]\| $$
+Esto prueba que $\hat{T}$ es continua y, por definición, su norma satisface $\|\hat{T}\| \le \|T\|$.
+
+\subsubsection{3. Demostración de que $\|T\| = \|\hat{T}\|$}
+
+Para completar la prueba, necesitamos demostrar que $\|T\| \le \|\hat{T}\|$.
+Recordemos la definición de la norma de un operador:
+$$ \|T\| = \sup_{x \in X, x \ne 0} \frac{\|T(x)\|}{\|x\|} $$
+Para cualquier $x \in X$, la definición de la norma cociente nos dice que $\|[x]\| \le \|x\|$.
+Por la continuidad de $\hat{T}$, sabemos que $\|\hat{T}([x])\| \le \|\hat{T}\| \|[x]\|$.
+Sustituyendo las definiciones, tenemos:
+$$ \|T(x)\| = \|\hat{T}([x])\| \le \|\hat{T}\| \|[x]\| \le \|\hat{T}\| \|x\| $$
+Dividiendo por $\|x\|$ (para $x \ne 0$), obtenemos $\frac{\|T(x)\|}{\|x\|} \le \|\hat{T}\|$.
+Tomando el supremo sobre todos los $x \in X, x \ne 0$, se concluye que:
+$$ \|T\| \le \|\hat{T}\| $$
+Como ya habíamos demostrado que $\|\hat{T}\| \le \|T\|$, se tiene la igualdad.
+$$ \|T\| = \|\hat{T}\| $$
+
+\end{document}
