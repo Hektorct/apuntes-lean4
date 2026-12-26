@@ -7,3 +7,6 @@ import Lean4.TeoriaMedidaDCT
 import Lean4.StirlingCombinatoria
 import Lean4.JordanDescomposicion
 import Lean4.CocienteOperador
+import Lean4.AnalisisIIPractica12
+import Lean4.TeoremaDini
+import Lean4.ComplejosResiduo
