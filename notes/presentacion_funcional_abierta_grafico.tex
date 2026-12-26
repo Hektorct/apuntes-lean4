@@ -1,0 +1,323 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{amsmath, amssymb}
+
+\newtcolorbox{myproof}[1][]{
+    colback=white,
+    colframe=blue!50!white,
+    fonttitle=\bfseries,
+    title=Demostración,
+    #1,
+    breakable,
+    enhanced
+}
+% Eliminar todos los elementos del pie de página
+\setbeamertemplate{footline}{}  % Quita número de diapositivas, autor, etc.
+\title{Los Teoremas de la Aplicación Abierta \\ y del Gráfico Cerrado}
+\date{}  % Elimina la fecha
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Definición: Seminorma Contablemente Subaditiva}
+    \begin{block}{Definición 10.1}
+        Un seminorma \( p \) en un espacio normado \( X \) es \alert{contablemente subaditiva} si:
+        \[
+        p\left(\sum_{j=1}^\infty x_j\right) \leq \sum_{j=1}^\infty p(x_j)
+        \]
+        para toda serie convergente \( \sum_{j=1}^\infty x_j \).
+    \end{block}
+\end{frame}
+\begin{frame}{Ejemplo: Seminorma contablemente subaditiva en $c_{00}$}
+    \begin{exampleblock}{Ejemplo 10.2}
+        Se define una seminorma \( p \) en \( c_{00} \) (sucesiones finitas) como:
+        \[
+        p(t) = p(\{t_j\}) = \sum_{j=1}^\infty |t_j| \quad \text{(suma finita)}.
+        \]
+        \textbf{Afirmación}: \( p \) es contablemente subaditiva. \\
+
+        \textbf{Demostración}: Sea \( t = \sum_{k=1}^\infty t^k \) una serie convergente en \( c_{00} \). Entonces:
+        \[
+        t_j = \sum_{k=1}^\infty t_j^k \quad \forall j, \quad \text{y}
+        \]
+        \[
+        p(t) = \sum_{j=1}^\infty |t_j| = \sum_{j=1}^\infty \left|\sum_{k=1}^\infty t_j^k\right| \leq \sum_{j=1}^\infty \sum_{k=1}^\infty |t_j^k| = \sum_{k=1}^\infty p(t^k).
+        \]
+    \end{exampleblock}
+\end{frame}
+\begin{frame}{Lema de Zabreiko}
+    \begin{block}{Lema 10.3 (Zabreiko)}
+        Sea \( X \) un espacio de Banach. Toda seminorma \( p \) contablemente subaditiva en \( X \) es continua.
+    \end{block}
+
+\end{frame}
+
+% Añade esto después del Lema de Zabreiko (Diapositiva 3)
+% ======================================================
+\begin{frame}{Teorema de Categoría de Baire (Contexto)}
+    \begin{block}{Conjuntos de Primera/Segunda Categoría}
+        \begin{itemize}
+            \item $E \subset X$ es \alert{nunca denso} si $\text{int}(\overline{E}) = \emptyset$
+            \item $E$ es de \alert{primera categoría} si es unión numerable de nunca densos
+            \item $E$ es de \alert{segunda categoría} si no es de primera categoría
+        \end{itemize}
+    \end{block}
+
+    \begin{block}{Teorema de Baire}
+        Todo espacio métrico completo $X$ es de \alert{segunda categoría} en sí mismo.
+    \end{block}
+
+    \begin{alertblock}{Corolario Clave}
+        Si $X = \bigcup_{k=1}^\infty A_k$ en un espacio métrico completo, algún $\overline{A_k}$ tiene interior no vacío.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Demostración}
+Es suficiente mostrar que \( p \) es continua en \( 0 \) (Proposición 1.3). Sea \( \epsilon > 0 \). Defina \( E = \{x : p(x) \leq \epsilon\} \). Note que \( E \) es simétrico y convexo y \( X = \cup_{n=1}^{\infty} nE \). Por el Teorema de Categoría de Baire (Apéndice D), algún \( \overline{nE} \) contiene una bola, así que \( \overline{E} \) contiene una bola \( S(x, r) = \{y : \|x - y\| < r\} \). Como \( E \) es simétrico, \( \overline{E} \) contiene \( -S(x, r) \) y como \( E \) es convexo, \( \frac{1}{2} S(x, r) - \frac{1}{2} S(x, r) \subset \overline{E} \), así que existe una bola abierta \( S(0, \delta) \subset \overline{E} \).
+
+Afirmamos que \( z \in S(0, \delta) \) implica \( p(z) \leq 2\epsilon \), lo cual mostrará que \( p \) es continua en \( 0 \). Sea \( z \in S(0, \delta) \subset \overline{E} \), entonces existe \( x_1 \in E \) tal que \( \|z - x_1\| < \delta/2 \). Entonces \( z - x_1 \in \frac{1}{2} S(0, \delta) \subset \frac{1}{2} \overline{E} \), así que existe \( x_2 \in \frac{1}{2} E \) tal que \( \|z - x_1 - x_2\| < \frac{1}{2^2} \delta \). Continuando esta construcción, hay una sucesión \( \{x_j\} \) tal que \( x_j \in \frac{1}{2^{j-1}} E \) y \( z - \sum_{j=1}^k x_j \in \frac{1}{2^k} S(0, \delta) \). Por lo tanto,
+\end{frame}
+
+\begin{frame}{Demostración (continuación)}
+\( p(x_j) \leq \frac{1}{2^{j-1}} \epsilon \) y \( z = \sum_{j=1}^\infty x_j \). Como \( p \) es contablemente subaditiva, \( p(z) \leq \sum_{j=1}^\infty p(x_j) \leq \sum_{j=1}^\infty \frac{1}{2^{j-1}} \epsilon = 2 \epsilon \).
+
+Ahora usamos el Lema de Zabreiko para probar el Teorema del Gráfico Cerrado. Sean \( X, Y \) espacios normados y sea \( A \) un operador lineal con dominio \( D(A) \subset X \) y rango en \( Y \). El gráfico de \( A \) es \( G(A) = \{(x, Ax) : x \in D(A)\} \).
+\end{frame}
+
+
+\begin{frame}{Definición: Operador Cerrado}
+    \begin{block}{Definición 10.4}
+        Un operador \( A \) es cerrado si su gráfico \( G(A) \) es cerrado en \( X \times Y \) (aquí usamos la norma \( \|(x, y)\| = \|x\| + \|y\| \) en \( X \times Y \)).
+    \end{block}
+\end{frame}
+
+\begin{frame}{Proposición: Caracterización de Operadores Cerrados}
+    \begin{block}{Proposición 10.5}
+        Un operador \( A \) es cerrado si y sólo si para toda sucesión \( \{x_j\} \subseteq D(A) \) tal que:
+        \[
+        x_j \to x \quad \text{y} \quad Ax_j \to y,
+        \]
+        se cumple que \( (x,y) \in G(A) \) (i.e., \( x \in D(A) \) y \( Ax = y \)).
+    \end{block}
+\end{frame}
+
+\begin{frame}{Demostración}
+Basta observar que una sucesión $\{(z_j, y_j)\} \subset X \times Y$ converge a $(x, y) \in X \times Y$ si y sólo si $z_j \to x$ y $y_j \to y$.
+\end{frame}
+
+\begin{frame}{Corolario: Operadores Acotados son Cerrados}
+    \begin{block}{Corolario 10.6}
+        Si \( X \), \( Y \) son espacios normados y \( T \in \mathcal{L}(X,Y) \) (i.e., \( T \) es un operador lineal acotado), entonces \( T \) es cerrado.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Ejemplo: Operador Cerrado no Acotado}
+    \begin{exampleblock}{Ejemplo 10.7}
+        Sea \( X = Y = C[0,1] \). Definimos el operador derivación:
+        \[
+        D: C^1[0,1] \to X \quad \text{como} \quad Df = f'
+        \]
+        \begin{itemize}
+            \item \( D \) es lineal pero \alert{no continuo}.
+            \item Sin embargo, \( D \) es \alert{cerrado}: si \( f_j \to f \) en \( X \) con \( f_j \in C^1[0,1] \) y \( Df_j \to g \), entonces:
+            \[
+            f \in C^1[0,1] \quad \text{y} \quad f' = g.
+            \]
+        \end{itemize}
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Ejemplo: Operador No Cerrado pero Continuo}
+    \begin{exampleblock}{Ejemplo 10.8}
+        Sea \( X = Y = c_0 \). El operador identidad:
+        \[
+        I: c_{00} \to c_0
+        \]
+        \begin{itemize}
+            \item Es \alert{continuo} (como operador entre espacios normados)
+            \item Pero \alert{no es cerrado}: Su gráfico no es cerrado en \( c_{00} \times c_0 \)
+        \end{itemize}
+    \end{exampleblock}
+    
+    \begin{alertblock}{Observación clave}
+        Muestra que en el Corolario 10.6, es esencial que el dominio sea \textbf{todo el espacio} \( X \).
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Teorema del Gráfico Cerrado}
+    \begin{block}{Teorema 10.9 (Teorema del Gráfico Cerrado)}
+        Sean \( X \), \( Y \) espacios de Banach y \( T: X \to Y \) un operador lineal con gráfico cerrado. Entonces \( T \) es continuo.
+    \end{block}
+
+\end{frame}
+\begin{frame}{Demostración del Teorema del Gráfico Cerrado}
+\begin{block}{Demostración}
+Definimos una seminorma $p$ en $X$ mediante $p(x) = \|Tx\|$. Afirmamos que $p$ es contablemente subaditiva. Supongamos que $\sum_{j=1}^\infty x_j = x$ es convergente en $X$ y podemos asumir que $\sum_{j=1}^\infty p(x_j) < \infty$. Entonces $\sum_{j=1}^\infty Tx_j$ es absolutamente convergente en $Y$ y, por lo tanto, converge a algún $y \in Y$. 
+
+Por la Proposición 5, tenemos que $y = Tx = T\left(\sum_{j=1}^\infty x_j\right)$, de modo que $p(x) = \|Tx\| \leq \sum_{j=1}^\infty \|Tx_j\| = \sum_{j=1}^\infty p(x_j)$. 
+
+Así, $p$ es contablemente subaditiva y continua por el Lema de Zabreiko, lo que implica que $T$ es continuo.
+\end{block}
+\end{frame}
+
+
+\begin{frame}{Proposición: Inversa de un Operador Cerrado}
+    \begin{block}{Proposición 10.10}
+        Si \( A: D(A) \subset X \to Y \) es lineal, cerrado e inyectivo, entonces \( A^{-1} \) es cerrado.
+    \end{block}
+    \begin{block}{Demostración:}
+Sea \( \{(y_n, x_n)\} \subset G(A^{-1}) \) tal que \( y_n \to y \) en \( Y \) y \( x_n \to x \) en \( X \). Como \( (y_n, x_n) \in G(A^{-1}) \), tenemos \( y_n = A x_n \). 
+
+Dado que \( A \) es cerrado, \( (x_n, A x_n) \to (x, y) \) implica \( (x, y) \in G(A) \), es decir:
+\[
+y = Ax \quad \text{con} \quad x \in D(A).
+\]
+Por la definición de \( A^{-1} \), esto equivale a \( (y, x) \in G(A^{-1}) \). \qedhere
+\end{block}
+
+
+\end{frame}
+\begin{frame}{Ejemplo 10.11 (parte 1)}
+Sea $X$ un espacio de Banach separable con una base de Hamel 
+$\{x_h : h \in H\}$ con $\|x_h\| = 1$ para $h \in H$ 
+(recordar que $H$ es no numerable, ver Ejercicio 4.6).  
+
+Definimos una norma $\|\cdot\|'$ en $X$ por:
+\[
+\|x\|' = \sum_{h \in H} |t_h|,
+\]
+donde $x = \sum_{h \in H} t_h x_h$.
+
+Como $\|x_h\| = 1$, se tiene:
+\[
+\|x\| \le \sum_{h \in H} |t_h| = \|x\|',
+\]
+y la identidad
+\[
+I : (X, \|\cdot\|) \to (X, \|\cdot\|')
+\]
+es continua (y cerrada, Corolario 6).
+\end{frame}
+
+\begin{frame}{Ejemplo 10.11 (parte 2)}
+Sin embargo, como $(X, \|\cdot\|')$ no es separable 
+(pues $\|x_h - x_k\|' = 2$ para $h \neq k$), 
+la identidad
+\[
+I : (X, \|\cdot\|') \to (X, \|\cdot\|)
+\]
+no es continua, pero tiene gráfico cerrado por la proposición anterior.
+
+Este ejemplo muestra que un operador lineal puede tener gráfico cerrado y no ser continuo.  
+La utilidad del Teorema del Gráfico Cerrado es que a menudo ofrece una forma práctica de verificar la continuidad de un operador lineal.
+\end{frame}
+
+
+
+
+
+
+%-------------------------------------------------
+% Teorema 10.12
+%-------------------------------------------------
+\begin{frame}{Teorema 10.12}
+\begin{block}{Teorema 10.12}
+Si \(X, Y\) son espacios de Banach y \(T: X \to Y\) es lineal, continuo, inyectivo y sobreyectivo,  
+entonces \(T^{-1}: Y \to X\) es continuo, es decir, \(T\) es un homeomorfismo.
+\end{block}
+
+\begin{exampleblock}{Demostración}
+Por la \textbf{Proposición 10}, \(T^{-1}\) es un operador cerrado.  
+Como \(X\) y \(Y\) son Banach, el \alert{Teorema del Gráfico Cerrado}  
+garantiza que \(T^{-1}\) es continuo.
+\(\quad \blacksquare\)
+\end{exampleblock}
+\end{frame}
+%--- Enunciado ---
+%--- Enunciado ---
+%--- Enunciado ---
+\begin{frame}{Teorema 10.13 (Teorema de la Aplicación Abierta)}
+\begin{block}{Enunciado}
+Sean \(X, Y\) Banach y \(T:X\to Y\) lineal, continuo y sobreyectivo.
+Entonces \(T\) es \textbf{abierta}.
+\end{block}
+\end{frame}
+
+%--- Demostración parte 1 ---
+\begin{frame}{Teorema 10.13 — Demostración}
+\begin{exampleblock}{Demostración}
+Recordar que (Cap.~3, Prop.~3.1): si \(M\subset X\) es cerrado y \(X\) es completo,  
+entonces \(X/M\) es Banach y el cociente \(Q:X\to X/M\), \(Q(x)=x+M\), es lineal, continuo y abierto.
+
+Como \(T\) es continua, \(\ker T = T^{-1}(\{0\})\) es cerrado.  
+Tomamos \(M = \ker T\). Por la Proposición 3.1, \(X/M\) es Banach y \(Q\) es abierta.
+
+Sea \(\widehat{T}:X/M\to Y\) el operador inducido \(\widehat{T}([x]) = T(x)\).  
+Por el resultado del ejercicio 1, \(\widehat{T}\) es lineal, continuo y \(\|\widehat{T}\| = \|T\|\).
+\end{exampleblock}
+\end{frame}
+
+%--- Demostración parte 2 ---
+\begin{frame}{Teorema 10.13 — Demostración (cont.)}
+\begin{exampleblock}{Demostración (cont.)}
+Como \(T\) es sobreyectiva, para todo \(y \in Y\) existe \(x \in X\) con \(Tx = y\);  
+entonces \(y = \widehat{T}([x])\) y \(\widehat{T}\) es sobreyectiva.
+
+Siendo biyectiva y continua entre Banach, por el \textbf{Teorema 10.12} \(\widehat{T}\) es un homeomorfismo, en particular abierta.
+
+Para \(U \subset X\) abierto:
+\[
+T(U) = \widehat{T}(Q(U)).
+\]
+Como \(Q\) es abierta y \(\widehat{T}\) es abierta, se concluye que \(T\) es abierta.
+\(\quad\blacksquare\)
+\end{exampleblock}
+\end{frame}
+
+
+
+
+% --- Diapositiva 1: Enunciado ---
+\begin{frame}{Proposición 10.14}
+\begin{block}{Enunciado}
+Sea \(X\) un espacio vectorial completo respecto a dos normas \(\|\cdot\|\) y \(\|\cdot\|'\).  
+Si la identidad
+\[
+I : (X, \|\cdot\|) \longrightarrow (X, \|\cdot\|')
+\]
+es continua, entonces las dos normas son equivalentes.
+\end{block}
+\end{frame}
+
+% --- Diapositiva 2: Demostración ---
+\begin{frame}{Proposición 10.14 — Demostración}
+\begin{exampleblock}{Demostración}
+Como \(I\) es continua, existe \(C>0\) tal que:
+\[
+\|x\|' \leq C \|x\| \quad \forall x \in X. \tag{1}
+\]
+
+Además, \(I\) es biyectiva y \((X,\|\cdot\|)\), \((X,\|\cdot\|')\) son Banach.  
+
+Por el \textbf{Teorema 10.12}, un operador lineal biyectivo y continuo entre Banach es un homeomorfismo.  
+Aplicando el \textbf{Teorema de la Aplicación Abierta} (T. 10.13) a \(I\),  
+se deduce que \(I^{-1} : (X, \|\cdot\|') \to (X, \|\cdot\|)\) es continuo,  
+por lo que existe \(m>0\) tal que:
+\[
+\|x\| \leq m \|x\|' \quad \forall x \in X. \tag{2}
+\]
+
+De (1) y (2) obtenemos:
+\[
+\frac{1}{m} \|x\| \leq \|x\|' \leq C \|x\| \quad \forall x \in X.
+\]
+\(\quad\blacksquare\)
+\end{exampleblock}
+\end{frame}
+
+\end{document}
