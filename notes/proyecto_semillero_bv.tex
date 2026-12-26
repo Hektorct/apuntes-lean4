@@ -1,0 +1,240 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{hyperref}
+\usepackage[spanish]{babel}
+
+\title{Proyecto Final: Semillero de Investigación}
+\author{Héctor Cabrera // Iván Lucas}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introducción}
+
+Este estudio se enmarca en el semillero de investigación enfocado en el análisis funcional. El propósito de este trabajo es realizar una lectura y análisis detallado del Capítulo 1, Clases Clásicas de Funciones, de la literatura asignada, con el fin de comprender los fundamentos teóricos y las propiedades de los espacios de funciones de variación acotada.
+
+El capítulo sirve como una base teórica que introduce y relaciona espacios de funciones como las funciones continuas ($C$), acotadas ($B$), de Darboux ($D$), y de variación acotada de Jordan ($BV$). Este trabajo tiene como objetivo principal la reescritura detallada de las demostraciones y la profundización en los ejemplos presentados, con el fin de solidificar la comprensión de estos conceptos.
+
+Para lograr este objetivo, se plantean las siguientes preguntas de investigación:
+\begin{itemize}
+    \item ¿Cómo se relacionan las variaciones generalizadas con la variación clásica de Jordan?
+    \item ¿Bajo qué condiciones una función pertenece a múltiples espacios (por ejemplo, $BV \cap C$)?
+    \item ¿Qué propiedades (linealidad, estructura algebraica, etc.) preservan las operaciones como la suma y el producto en estos espacios?
+\end{itemize}
+
+El presente informe documenta el progreso realizado y los resultados clave obtenidos hasta el momento, los cuales incluyen el estudio del Teorema de Descomposición de Jordan y el Principio de Selección de Helly.
+
+\section{Clases Clásicas de Funciones}
+
+Este apartado se dedica a la definición y el análisis de las propiedades fundamentales de los espacios de funciones clásicos, los cuales forman la base teórica del estudio sobre la variación acotada. Se examinan las relaciones de inclusión entre estos espacios y se ilustran con ejemplos clave.
+
+\subsection{Definiciones y Propiedades}
+
+\begin{itemize}
+    \item \textbf{Funciones Continuas ($C[0,1]$):} Es el conjunto de todas las funciones reales que son continuas en el intervalo compacto $[0,1]$. Este espacio es un álgebra de Banach bajo la norma del supremo $\|x\|_\infty = \sup_{t \in [0,1]} |x(t)|$.
+    \item \textbf{Funciones Acotadas ($B[0,1]$):} Este espacio comprende todas las funciones reales definidas en $[0,1]$ cuyo rango está contenido en un intervalo finito. Al igual que $C[0,1]$, es un espacio de Banach con la norma del supremo.
+    \item \textbf{Funciones de Darboux ($D[0,1]$):} Una función $x: [0,1] \to \mathbb{R}$ es de Darboux si la imagen de cualquier subintervalo es un intervalo. Si bien toda función continua es de Darboux (Teorema del Valor Intermedio), se ha demostrado que el espacio $D[0,1]$ no es un espacio lineal, ya que no es cerrado bajo la adición. Por ejemplo, la suma de dos funciones de Darboux no necesariamente pertenece al mismo espacio.
+    \item \textbf{Funciones de Variación Acotada ($BV[0,1]$):} Es el conjunto de funciones $x:[0,1]\rightarrow\mathbb{R}$ para las cuales la variación total es finita. La variación total, $Var(x)$, se define como el supremo de las sumas $\sum_{j=1}^{n} |x(t_{j-1})-x(t_j)|$ sobre todas las particiones finitas del intervalo. El espacio $BV[0,1]$ tiene una estructura de álgebra de Banach bajo la norma $\|x\|_{BV} = \|x\|_\infty + Var(x)$.
+\end{itemize}
+
+\subsection{Relaciones de Inclusión y Ejemplos Clave}
+
+El estudio de las relaciones entre estos espacios es crucial, y se utilizan ejemplos específicos para demostrar que las inclusiones no son triviales.
+
+\begin{itemize}
+    \item \textbf{$C \subsetneq B$}: La inclusión de las funciones continuas en las funciones acotadas es estricta. Un ejemplo de una función que pertenece a $B$ pero no a $C$ es la función de oscilación $\varphi_{0,0,1}(t)$, definida como $\sin(1/t)$ para $t \in (0,1]$ y $0$ en $t=0$. Esta función está acotada por $1$ en el intervalo $[0,1]$ pero no es continua en el origen, lo cual demuestra que la inclusión es estricta.
+    \item \textbf{$BV \subsetneq C$}: Se demuestra que el espacio $BV$ y el espacio $C$ no tienen una relación de inclusión directa. Por un lado, no toda función continua es de variación acotada. Un contraejemplo es la función $f(t) = t \sin(1/t)$ para $t \in (0,1]$ y $f(0)=0$. Esta función es continua en $[0,1]$ pero no tiene variación acotada debido a sus oscilaciones rápidas cerca del origen. Por otro lado, no toda función de variación acotada es continua. Por ejemplo, una función con un número contable de saltos finitos puede ser de variación acotada pero no continua.
+    \item \textbf{$D \not\subseteq C$ y $B$}: Se ha demostrado que el espacio de funciones de Darboux no está contenido ni en el espacio de funciones continuas ni en el de funciones acotadas. Un contraejemplo es la función $\varphi_{-1,\beta,1}(t)$. Esta función es de Darboux, pero no está acotada y, por lo tanto, no es continua, lo que demuestra que las inclusiones son estrictas.
+\end{itemize}
+\section{Teoremas Fundamentales}
+
+En esta sección, se profundiza en los resultados teóricos más significativos del capítulo, que proporcionan una comprensión más robusta de la estructura de las funciones de variación acotada y sus propiedades de convergencia. Se presenta una reescritura detallada del Teorema de Descomposición de Jordan y del Principio de Selección de Helly.
+
+\subsection{Teorema de Descomposición de Jordan}
+
+Este teorema es una de las piedras angulares en el estudio de las funciones de variación acotada. Establece que toda función de variación acotada $x:[a,b] \to \mathbb{R}$ puede ser expresada como la diferencia de dos funciones monótonas crecientes.
+
+\textbf{Teorema 4.1.1 (Teorema de Descomposición de Jordan)}: Una función $x:[0,1]\rightarrow\mathbb{R}$ es de variación acotada si y solo si puede escribirse como la diferencia de dos funciones monótonas crecientes.
+
+
+\textbf{Demostración:} La demostración se basa en la construcción de las funciones de variación positiva y negativa, y la verificación de que estas funciones son monótonas crecientes.
+
+\textbf{Demostración de la suficiencia ($\Leftarrow$)}
+Supongamos que $f(x) = f_1(x) - f_2(x)$, donde $f_1$ y $f_2$ son funciones monótonas crecientes en el intervalo $[a, b]$.
+
+Consideremos una partición arbitraria $\mathcal{P} = \{x_0, x_1, \dots, x_n\}$ de $[a, b]$, con $a=x_0 < x_1 < \dots < x_n=b$.
+La variación total de $f$ es:
+$$ V_a^b(f) = \sup_{\mathcal{P}} \sum_{i=1}^n |f(x_i) - f(x_{i-1})| $$
+Usando la descomposición de $f$:
+$$ |f(x_i) - f(x_{i-1})| = |(f_1(x_i) - f_1(x_{i-1})) - (f_2(x_i) - f_2(x_{i-1}))| $$
+Por la desigualdad del triángulo,
+$$ |f(x_i) - f(x_{i-1})| \le |f_1(x_i) - f_1(x_{i-1})| + |f_2(x_i) - f_2(x_{i-1})| $$
+Como $f_1$ y $f_2$ son monótonas crecientes, las diferencias dentro de los valores absolutos son no negativas, por lo tanto:
+$$ |f(x_i) - f(x_{i-1})| \le (f_1(x_i) - f_1(x_{i-1})) + (f_2(x_i) - f_2(x_{i-1})) $$
+Sumando sobre la partición, obtenemos sumas telescópicas:
+$$ \sum_{i=1}^n |f(x_i) - f(x_{i-1})| \le \sum_{i=1}^n (f_1(x_i) - f_1(x_{i-1})) + \sum_{i=1}^n (f_2(x_i) - f_2(x_{i-1})) = (f_1(b) - f_1(a)) + (f_2(b) - f_2(a)) $$
+El lado derecho es un valor finito y no depende de la partición, por lo que el supremo (la variación total) es finito. Por lo tanto, $f$ es de variación acotada.
+
+\textbf{Demostración de la necesidad ($\Rightarrow$)}
+Supongamos que $f$ es una función de variación acotada en $[a, b]$.
+Definimos la función de variación total $V(x) = V_a^x(f)$, la cual es monótona creciente.
+
+Ahora, definimos la función $g(x) = V(x) - f(x)$. Demostramos que $g(x)$ también es monótona creciente. Para $x_1 < x_2$:
+$$ g(x_2) - g(x_1) = (V(x_2) - f(x_2)) - (V(x_1) - f(x_1)) = (V(x_2) - V(x_1)) - (f(x_2) - f(x_1)) $$
+Por la aditividad de la variación total, $V(x_2) - V(x_1) = V_{x_1}^{x_2}(f)$. Sabemos que $V_{x_1}^{x_2}(f) \ge |f(x_2) - f(x_1)| \ge f(x_2) - f(x_1)$.
+
+De esta desigualdad se sigue que $V(x_2) - V(x_1) \ge f(x_2) - f(x_1)$, lo que implica:
+$$ (V(x_2) - V(x_1)) - (f(x_2) - f(x_1)) \ge 0 $$
+Por lo tanto, $g(x_2) - g(x_1) \ge 0$, probando que $g(x)$ es monótona creciente.
+
+Finalmente, podemos escribir $f(x)$ como la diferencia de dos funciones monótonas crecientes:
+$$ f(x) = V(x) - (V(x) - f(x)) = V(x) - g(x) $$
+donde $f_1(x) = V(x)$ y $f_2(x) = g(x)$.
+\subsection{Principio de Selección de Helly}
+
+Este principio es un resultado de compacidad fundamental en el análisis funcional. Es análogo al Teorema de Arzelà-Ascoli para el espacio $BV$.
+
+\textbf{Teorema 4.2.1 (Principio de Selección de Helly)}: Sea $(x_n)$ una sucesión de funciones uniformemente acotada en $[a,b]$ y de variación uniformemente acotada. Entonces, existe una subsucesión $(x_{n_k})$ que converge puntualmente en $[a,b]$ a una función $x$ de variación acotada.
+
+\subsection{Demostración del Principio de Selección de Helly}
+
+La prueba se basa en el **método de diagonalización de Cantor**, un argumento poderoso para construir una subsucesión que converge en todos los puntos de un conjunto denso y contable.
+
+\textbf{1. Construcción de la subsucesión convergente en un conjunto denso}
+
+Sea $Q = \{q_1, q_2, q_3, \dots\}$ el conjunto de números racionales en el intervalo $[a,b]$. Este conjunto es denso y contable.
+
+\begin{itemize}
+    \item Consideremos la sucesión de números reales $(x_n(q_1))$. Esta sucesión está acotada por la hipótesis de que $(x_n)$ es uniformemente acotada. Por el Teorema de Bolzano-Weierstrass, existe una subsucesión $(x_{n_{1,k}})_{k=1}^\infty$ que converge en el punto $q_1$.
+    
+    \item Tomemos ahora esta nueva sucesión de funciones $(x_{n_{1,k}})$. La sucesión de valores $(x_{n_{1,k}}(q_2))_{k=1}^\infty$ también está acotada. Volvemos a aplicar el Teorema de Bolzano-Weierstrass para extraer una subsucesión $(x_{n_{2,k}})_{k=1}^\infty$ que converge en $q_2$.
+    
+    \item Continuamos este proceso de forma inductiva. Para cada $j \in \mathbb{N}$, la sucesión de valores en $q_j$ de la subsucesión anterior es acotada, permitiéndonos extraer una subsucesión $(x_{n_{j,k}})_{k=1}^\infty$ que converge en $q_j$.
+\end{itemize}
+
+El paso clave es considerar la "sucesión diagonal" $(x_{n_{k,k}})_{k=1}^\infty$. Llamamos a esta subsucesión $(x_k)$. Por construcción, $(x_k)$ converge en cada punto racional $q_j$. Definimos la función límite $x(q_j) = \lim_{k \to \infty} x_k(q_j)$ para todos los $q_j \in Q$.
+
+\textbf{2. La función límite es de variación acotada}
+
+La variación total es una funcional semicontinua inferiormente con respecto a la convergencia puntual. Esto significa que:
+$$V_a^b(x) \le \liminf_{k \to \infty} V_a^b(x_k)$$
+Como la sucesión $(x_k)$ es de variación uniformemente acotada, existe una constante $M$ tal que $V_a^b(x_k) \le M$ para todo $k$. Esto implica que $V_a^b(x) \le M < \infty$, demostrando que la función límite $x$ es de variación acotada.
+
+\textbf{3. Extensión de la convergencia a todo el intervalo}
+
+Este es el paso que requiere mayor detalle. Debemos demostrar que la subsucesión $(x_k)$ converge puntualmente en cada punto $t \in [a,b]$, no solo en los racionales. Esto es posible gracias a las propiedades de las funciones de variación acotada.
+
+Una función de variación acotada en un intervalo $[a,b]$ tiene límites laterales finitos en cada punto y es discontinua a lo sumo en un conjunto contable de puntos. Esto nos permite usar el conjunto denso de racionales para demostrar la convergencia en cualquier punto $t$.
+
+* Tomemos un punto arbitrario $t \in [a,b]$. Por la propiedad de la variación acotada, para cualquier $\epsilon > 0$, podemos encontrar dos puntos racionales $q_i$ y $q_j$ en $Q$ tales que $a \le q_i \le t \le q_j \le b$ y $V_{q_i}^{q_j}(x) < \epsilon$.
+* Por la definición de variación total, para cualquier función $f \in BV$, se tiene que $|f(x)-f(y)| \le V_x^y(f)$. Esta propiedad implica que la variación entre dos puntos controla la diferencia de los valores de la función. Para cualquier $k$, se tiene:
+$$|x_k(t) - x_k(q_i)| \le V_{q_i}^t(x_k) \quad \text{y} \quad |x_k(q_j) - x_k(t)| \le V_t^{q_j}(x_k)$$
+* El hecho de que la subsucesión $(x_k)$ converge en los puntos racionales $q_i$ y $q_j$, junto con la acotación uniforme de la variación, "fuerza" a la sucesión a converger en el punto $t$ también. Esto se puede formalizar con la desigualdad del triángulo:
+$$|x_k(t) - x(t)| \le |x_k(t) - x_k(q_i)| + |x_k(q_i) - x(q_i)| + |x(q_i) - x(t)|$$
+Los dos últimos términos son pequeños por la convergencia en los racionales y por la variación acotada de la función límite $x$. El primer término se controla por la uniformidad de la variación acotada de la sucesión.
+
+Concluimos que la subsucesión $(x_k)$ converge puntualmente en todo el intervalo $[a,b]$ a la función $x$.
+
+\textbf{Análisis y Utilidad:} La reescritura de la demostración de este teorema es un proceso complejo. El resultado es vital porque, aunque la subsucesión puede no converger en la norma de $BV$, sí garantiza la existencia de una función límite. Este principio se aplica para demostrar la compacidad débil en el espacio $BV$, lo cual tiene implicaciones importantes en la teoría de ecuaciones diferenciales y de control óptimo.
+
+\section{Generalizaciones del Espacio BV}
+
+El concepto clásico de variación acotada ha sido generalizado de diversas maneras para incluir un espectro más amplio de funciones y para estudiar propiedades de variación más sutiles. En esta sección, se presentan las generalizaciones del espacio $BV[0,1]$, destacando la motivación detrás de cada una y sus propiedades distintivas.
+
+\subsection{Variación de Waterman (ABV)}
+
+El espacio de funciones de variación acotada de Waterman ($ABV$) se define para capturar la variación de funciones para las cuales la variación de Jordan es infinita. A diferencia de la variación de Jordan, la variación de Waterman permite que los puntos de la partición de un intervalo se consideren en cualquier orden (a través de permutaciones $\sigma$). Esto es crucial para manejar el comportamiento oscilatorio de ciertas funciones. Formalmente, una función $x$ está en $ABV$ si
+$$Var_{\Lambda}(x) = \sup_{\sigma} \sum_{i=1}^{n} \frac{|x(t_{\sigma(i)}) - x(t_{\sigma(i-1)})|}{\lambda_{\sigma(i-1)}} < \infty$$
+donde $\Lambda$ es una sucesión de números reales positivos.
+
+\subsection{Variación de Young ($YBV_{\varphi}$)}
+
+El espacio de variación de Young ($YBV_{\varphi}$) generaliza el espacio $BV$ utilizando una función convexa $\varphi$ para medir la variación. Este enfoque es particularmente útil para estudiar la variación de funciones en espacios de Orlicz. La condición clave para este espacio es la condición de crecimiento de Young, $\delta_2$, que establece que $\varphi(2u) \le K \varphi(u)$ para alguna constante $K$. Esta condición es fundamental para garantizar que $YBV_{\varphi}$ sea un espacio lineal, lo que permite que la suma de dos funciones en el espacio permanezca en él.
+
+\subsection{Variación de Riesz ($RBV_{p}$)}
+
+El espacio de variación de Riesz ($RBV_{p}$) se define en términos de la variación de una función en la $p$-ésima potencia. Es una generalización que tiene una relación directa con el espacio de Lebesgue ($L_p$). Las funciones en $RBV_{p}$ son aquellas cuya variación $p$-ésima es finita, lo cual permite un estudio más profundo de las funciones con derivadas en $L_p$ y de las funciones absolutamente continuas. La variación de Riesz de una función $x$ se define como:
+$$V_p(x) = \sup \left( \sum_{i=1}^{n} |x(t_i) - x(t_{i-1})|^p \right)^{1/p} < \infty$$
+para todas las particiones del intervalo. Para $p=1$, este espacio coincide con el espacio de variación acotada de Jordan.
+
+\section{Conclusiones y Discusión}
+
+El estudio detallado del Capítulo 1 ha permitido una comprensión profunda de las clases clásicas y generalizadas de funciones de variación acotada. A través de la reescritura de demostraciones y el análisis de ejemplos, se han alcanzado los objetivos planteados al inicio del proyecto.
+
+\subsection{Hallazgos Principales}
+
+\begin{itemize}
+    \item \textbf{Relaciones entre espacios}: Se confirmó que las inclusiones entre los espacios de funciones son estrictas y no triviales. Ejemplos como la función de oscilación de Weierstrass $\varphi_{\alpha,\beta,n}(t)$ fueron cruciales para demostrar que las funciones continuas no siempre son de variación acotada y que las funciones de Darboux no necesariamente son acotadas o continuas.
+    \item \textbf{Teoremas fundamentales}: La comprensión del Teorema de Descomposición de Jordan y el Principio de Selección de Helly fue un logro clave. El primero demostró la estructura subyacente de las funciones de variación acotada, revelando que su comportamiento puede ser descrito por la diferencia de dos funciones monótonas. El segundo, por su parte, proporcionó una herramienta poderosa para analizar la compacidad en estos espacios, garantizando la existencia de subsucesiones convergentes.
+    \item \textbf{Generalizaciones del espacio BV}: El análisis de las variaciones generalizadas (Young, Waterman, Riesz) ha mostrado que el concepto de "variación acotada" es mucho más rico de lo que parece. Cada generalización aborda un tipo diferente de patología o comportamiento oscilatorio de las funciones, lo que evidencia la necesidad de un marco teórico más amplio para el análisis funcional. Por ejemplo, la variación de Riesz está estrechamente ligada a las propiedades de diferenciabilidad, mientras que la de Waterman se adapta mejor a funciones con oscilaciones muy rápidas.
+\end{itemize}
+
+\subsection{Reflexiones y Aprendizaje}
+
+La principal dificultad encontrada fue la complejidad de ciertas demostraciones y la necesidad de entender la intuición detrás de cada generalización. Sin embargo, el proceso de reescribir las pruebas y construir los ejemplos detalladamente ha solidificado la comprensión. En particular, la aplicación de la condición de crecimiento de Young ($\delta_2$) para asegurar que $YBV_{\varphi}$ sea un espacio lineal fue un concepto clave que requirió una atención especial.
+
+Este proyecto ha sido una excelente oportunidad para explorar la riqueza del análisis matemático y ha sentado las bases para futuros estudios en el área de las ecuaciones diferenciales y el control óptimo, donde estos espacios funcionales son de gran relevancia.
+
+\newpage
+\section*{Apendice: Demostraciones y Ejemplos Adicionales}
+
+\subsection*{Teorema de la Descomposición de Jordan (Demostraci\'on Detallada)}
+\begin{theorem}
+Una funci\'on $x:[0,1]\rightarrow\mathbb{R}$ es de variaci\'on acotada si y solo si puede ser escrita como la diferencia $x=y-z$ de dos funciones crecientes $y,z:[0,1]\rightarrow\mathbb{R}$.
+\end{theorem}
+\begin{proof}
+\textbf{Implicaci\'on ($\Leftarrow$):} Si una funci\'on se puede expresar como la diferencia de dos funciones crecientes, entonces es de variaci\'on acotada.
+Sea $x(t) = y(t) - z(t)$, donde $y$ y $z$ son funciones crecientes. Consideremos una partici\'on $P: 0=t_{0}<\dots<t_{n}=1$. La variaci\'on total de $x$ es $Var(x) = \sup_{P} \sum_{j=1}^{n} |x(t_{j}) - x(t_{j-1})|$. Como $y$ y $z$ son crecientes, tenemos que $y(t_j) - y(t_{j-1}) \geq 0$ y $z(t_j) - z(t_{j-1}) \geq 0$.
+\begin{equation*}
+\sum_{j=1}^{n} |x(t_{j}) - x(t_{j-1})| = \sum_{j=1}^{n} |(y(t_{j}) - z(t_{j})) - (y(t_{j-1}) - z(t_{j-1}))|
+\end{equation*}
+\begin{equation*}
+= \sum_{j=1}^{n} |(y(t_{j}) - y(t_{j-1})) - (z(t_{j}) - z(t_{j-1}))|
+\end{equation*}
+\begin{equation*}
+\leq \sum_{j=1}^{n} (|y(t_{j}) - y(t_{j-1})| + |z(t_{j}) - z(t_{j-1})|)
+\end{equation*}
+\begin{equation*}
+= \sum_{j=1}^{n} (y(t_{j}) - y(t_{j-1})) + \sum_{j=1}^{n} (z(t_{j}) - z(t_{j-1}))
+\end{equation*}
+\begin{equation*}
+= (y(1) - y(0)) + (z(1) - z(0))
+\end{equation*}
+Dado que el resultado es finito y no depende de la partici\'on, la variaci\'on de $x$ es acotada.
+
+\textbf{Implicaci\'on ($\Rightarrow$):} Si $x$ es de variaci\'on acotada, se puede escribir como la diferencia de dos funciones crecientes.
+Sea $x \in BV$. Definamos las funciones de variaci\'on positiva y negativa.
+\begin{itemize}
+    \item $V_{x}^{+}(t) = \sup_{P(0,t)} \sum_{j=1}^{n} \max\{x(t_{j}) - x(t_{j-1}), 0\}$
+    \item $V_{x}^{-}(t) = \sup_{P(0,t)} \sum_{j=1}^{n} \max\{-(x(t_{j}) - x(t_{j-1})), 0\}$
+\end{itemize}
+Ambas funciones, $V_{x}^{+}$ y $V_{x}^{-}$, son mon\'otonas crecientes. Adem\'as, se cumple que $x(t) - x(0) = V_{x}^{+}(t) - V_{x}^{-}(t)$. Definimos $y(t) = V_{x}^{+}(t) + x(0)$ y $z(t) = V_{x}^{-}(t)$.
+Entonces, $x(t) = (V_{x}^{+}(t) + x(0)) - V_{x}^{-}(t) = y(t) - z(t)$.
+Como $V_{x}^{+}$ y $V_{x}^{-}$ son crecientes, las funciones $y(t)$ y $z(t)$ tambi\'en lo son. Esto completa la demostraci\'on.
+\end{proof}
+
+\subsection*{Ejemplo Detallado: La Funci\'on de Oscilaci\'on $\varphi_{\alpha,\beta,n}(t)$}
+\begin{example}
+Considere la funci\'on de oscilaci\'on $\varphi_{1,0,1}(t) = t \sin(\frac{1}{t})$.
+\begin{itemize}
+    \item \textbf{Continuidad:} Para $t \in (0,1]$, la funci\'on es continua. En $t=0$, dado que $|\sin(\frac{1}{t})| \leq 1$, se tiene que $|x(t)| = |t \sin(\frac{1}{t})| \leq t$. Por el Teorema del S\'andwich, $\lim_{t \to 0} x(t) = 0$, que es el valor de la funci\'on en $t=0$. Por lo tanto, la funci\'on es continua en $[0,1]$.
+    \item \textbf{Variaci\'on No Acotada:} Para demostrar que la variaci\'on total es infinita, tomemos la partici\'on $P_{n}$ del intervalo $[0,1]$ con los puntos $t_{j} = \frac{1}{(j\pi + \pi/2)}$ para $j=0, 1, \ldots, n$.
+    \begin{equation*}
+    \sum_{j=1}^{n} |x(t_{j-1}) - x(t_{j})| = \sum_{j=1}^{n} \left| t_{j-1} \sin\left(\frac{1}{t_{j-1}}\right) - t_{j} \sin\left(\frac{1}{t_j}\right) \right|
+    \end{equation*}
+    \begin{equation*}
+    = \sum_{j=1}^{n} \left| \frac{(-1)^{j-1}}{(j-1)\pi + \pi/2} - \frac{(-1)^{j}}{j\pi + \pi/2} \right|
+    \end{equation*}
+    \begin{equation*}
+    = \sum_{j=1}^{n} \left( \frac{1}{(j-1)\pi + \pi/2} + \frac{1}{j\pi + \pi/2} \right)
+    \end{equation*}
+    Esta suma es mayor o igual a la serie arm\'onica divergente $\sum_{j=1}^{n} \frac{2}{j\pi}$. Dado que la serie diverge, la variaci\'on total de la funci\'on es infinita, y por lo tanto, no pertenece al espacio BV.
+\end{itemize}
+\end{example}
+
+\end{document}
