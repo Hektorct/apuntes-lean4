@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{para}
+\author{Héctor Cabrera}
+\date{November 2024}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+¡Claro! Vamos a demostrar que si una secuencia de variables aleatorias \(X_n\) converge en distribución a una constante \(c\), entonces \(X_n\) converge en probabilidad a \(c\).
+
+**Definiciones:**
+1. **Convergencia en distribución:** \(X_n \xrightarrow{d} c\) significa que la función de distribución de \(X_n\) converge a la función de distribución de \(c\), que es una función escalón en \(c\).
+2. **Convergencia en probabilidad:** \(X_n \xrightarrow{P} c\) significa que para todo \(\epsilon > 0\), \(\lim_{n \to \infty} P(|X_n - c| \geq \epsilon) = 0\).
+
+**Demostración:**
+
+1. Dado que \(X_n \xrightarrow{d} c\), para cualquier \(\epsilon > 0\), tenemos:
+\[
+\lim_{n \to \infty} P(X_n \leq c - \epsilon) = P(c \leq c - \epsilon) = 0
+\]
+y
+\[
+\lim_{n \to \infty} P(X_n \leq c + \epsilon) = P(c \leq c + \epsilon) = 1.
+\]
+
+2. Usando la propiedad de la probabilidad, podemos escribir:
+\[
+P(|X_n - c| \geq \epsilon) = P(X_n \leq c - \epsilon) + P(X_n \geq c + \epsilon).
+\]
+
+3. Dado que \(X_n \xrightarrow{d} c\), sabemos que:
+\[
+\lim_{n \to \infty} P(X_n \geq c + \epsilon) = 1 - \lim_{n \to \infty} P(X_n \leq c + \epsilon) = 1 - 1 = 0.
+\]
+
+4. Combinando los resultados anteriores, obtenemos:
+\[
+\lim_{n \to \infty} P(|X_n - c| \geq \epsilon) = \lim_{n \to \infty} P(X_n \leq c - \epsilon) + \lim_{n \to \infty} P(X_n \geq c + \epsilon) = 0 + 0 = 0.
+\]
+
+Por lo tanto, hemos demostrado que \(X_n \xrightarrow{P} c\).
+
+¿Te gustaría profundizar en algún otro concepto de probabilidad o estadística?
+\end{document}
