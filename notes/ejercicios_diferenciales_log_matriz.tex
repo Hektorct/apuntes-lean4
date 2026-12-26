@@ -1,0 +1,89 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\begin{document}
+
+For the first implication:
+
+$A$ has a real logarithm then it is nonsingular and moreover the number of blocks for each negative eigenvalue is even:
+
+\begin{itemize}
+    \item $A = e^{B}$, by exercise 2 we know that $\det(A) = e^{\text{tr}(B)}$, which guarantees that it is different from zero.
+
+
+    \item For all $\lambda \in \operatorname{spec}(A)$, $\lambda \neq 0$.
+    We know that if $\mu$ or $y$ is an eigenvalue of $B$, then $e^{\mu}$ is an eigenvalue of $e^{B}$.
+
+    It must exist $\mu_0 \in \operatorname{spec}(B)$ such that:
+    \[ e^{\lambda_0} = \mu < 0 \]
+    \[ \lambda = |\lambda| \cdot e^{i\pi} \]
+
+
+    \[
+    \begin{aligned}
+        &\mu_0 = \log(|\lambda|) + i\pi, \\
+    \end{aligned}
+    \]
+
+    an $\mu_0 = \log(|\lambda|) - i\pi$.
+
+    This leads us to:
+
+    \[
+    \begin{aligned}
+        \ker((A_{\mathbb C} - \lambda I) & = \ker((e^{B_{\mathbb C}} - e^{\mu_0}I) \oplus (e^{B_{\mathbb C }} - e^{\overline{\mu_0}}I)) \\
+        &= \ker(e^{B_{\mathbb C}} - e^{\mu_0}I) + \ker(e^{B_{\mathbb C}} - e^{\overline{\mu_0}}I) \\
+        & = 2m
+    \end{aligned}
+    \]
+\end{itemize}
+
+
+
+\section*{Proof of Sufficiency}
+
+Let $A$ be an $n \times n$ nonsingular real matrix such that for every negative eigenvalue $\lambda$ of $A$, the number of Jordan $\lambda$-blocks is even. We will construct a real matrix $B$ such that $e^B = A$.
+
+We proceed through the following steps:
+
+\begin{enumerate}
+    \item \textbf{Real Jordan Canonical Form}: \\
+    Since $A$ is real and nonsingular, it admits a real Jordan decomposition. For each negative eigenvalue $\lambda = -|\lambda|$ (with geometric multiplicity $m$), the Jordan blocks come in pairs due to our evenness condition. Each pair can be represented as:
+    \[
+    \begin{pmatrix}
+    J(\lambda) & 0 \\
+    0 & J(\lambda)
+    \end{pmatrix},
+    \]
+    where $J(\lambda)$ is a standard Jordan block for $\lambda$.
+
+    \item \textbf{Logarithm for Negative Jordan Blocks}: \\
+    For each pair of Jordan blocks associated to $\lambda = -|\lambda|$, we take the complex logarithm $\mu = \log|\lambda| + i\pi$ and construct:
+    \[
+    B_\lambda = \begin{pmatrix}
+    \log|\lambda| & -\pi \\
+    \pi & \log|\lambda|
+    \end{pmatrix} \oplus \cdots \oplus \begin{pmatrix}
+    \log|\lambda| & -\pi \\
+    \pi & \log|\lambda|
+    \end{pmatrix},
+    \]
+    where the direct sum extends over all block pairs. Note that $e^{B_\lambda}$ recovers the original pair of Jordan blocks for $\lambda$.
+
+    \item \textbf{Logarithm for Positive and Complex Eigenvalues}: \\
+    For positive eigenvalues $\lambda > 0$, we take $B_\lambda = \log(\lambda)I$. For complex conjugate pairs $\lambda = re^{i\theta}$, we use real blocks of the form:
+    \[
+    B_\lambda = \begin{pmatrix}
+    \log r & -\theta \\
+    \theta & \log r
+    \end{pmatrix}.
+    \]
+
+    \item \textbf{Construction of $B$}: \\
+    The matrix $B$ is constructed as the direct sum of all $B_\lambda$ blocks corresponding to $A$'s Jordan decomposition. By construction, $B$ is real and satisfies $e^B = A$.
+\end{enumerate}
+
+
+\end{document}
+
