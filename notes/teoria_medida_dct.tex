@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+
+\begin{document}
+21. Find \(\lim \int_{0}^{n} \left( 1 + \frac{x}{n} \right)^n e^{-2x} \, dx\).
+
+Consideremos las siguientes funciones:
+\[
+f_n = \chi_{[0,n]} \left( 1 + \frac{x}{n} \right)^n e^{-2x}.
+\]
+Vemos que \( f_n \) es medible para todo \( n \in \mathbb{N} \), ya que es el producto de funciones continuas.
+
+Fijemos un \( x \geq 0 \). Por la propiedad arquimediana, existe un \( N \in \mathbb{N} \) tal que \( N > x \). Luego, \(\forall n \geq N, n > x\), entonces \( 0 \leq x < n \).
+\[
+\lim_{n \to \infty} f_n(x) = \lim_{n \to \infty} \left( 1 + \frac{x}{n} \right)^n e^{-2x} = e^x e^{-2x} = e^{-x}.
+\]
+
+Veamos si es posible encontrar una función \(g\) tal que \( |f_n| \leq g \):
+Si \( 1 + \frac{x}{n} > 0 \),
+\[
+\log \left( \left( 1 + \frac{x}{n} \right)^n \right) = n \log \left( 1 + \frac{x}{n} \right) \leq n \frac{x}{n} = x.
+\]
+Entonces,
+\[
+\left( 1 + \frac{x}{n} \right)^n e^{-2x} \leq e^x e^{-2x} = e^{-x}.
+\]
+Definamos \( g(x) = e^{-x} \).
+
+Estamos en condiciones de usar el teorema de convergencia dominada de Lebesgue:
+\[
+\lim_{n \to \infty} \int_0^\infty \chi_{[0,n]} \left( 1 + \frac{x}{n} \right)^n e^{-2x} \, dx = \int_0^\infty e^{-x} \, dx = \lim_{b \to \infty} \left[ -e^{-x} \right]_0^b = 1.
+\]
+\end{document}
