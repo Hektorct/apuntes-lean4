@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+
+\title{Completitud del espacio \( c_0 \)}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Definición del espacio \( c_0 \)}
+
+Definimos el espacio \( c_0 \) como:
+\[
+c_0 = \{(x_n)_{n \in \mathbb{N}} : \lim_{n \to \infty} x_n = 0\}
+\]
+con la norma del supremo:
+\[
+\|(x_n)\|_\infty = \sup_{n \in \mathbb{N}} |x_n|
+\]
+
+\section{Demostración de completitud}
+
+Sea \((x^{(k)})_{k \in \mathbb{N}} \subset c_0\) una sucesión de Cauchy. Entonces:
+
+\begin{enumerate}
+\item \textbf{Convergencia puntual:} Para cada \( n \in \mathbb{N} \) fijo, la sucesión \((x_n^{(k)})_{k \in \mathbb{N}}\) es de Cauchy en \(\mathbb{R}\) (o \(\mathbb{C}\)), pues:
+\[
+|x_n^{(k)} - x_n^{(m)}| \leq \|x^{(k)} - x^{(m)}\|_\infty < \varepsilon \quad \text{para } k,m \geq N
+\]
+Como \(\mathbb{R}\) es completo, existe \(x_n = \lim_{k \to \infty} x_n^{(k)}\).
+
+\item \textbf{Construcción del límite:} Definimos \(x = (x_n)_{n \in \mathbb{N}}\).
+
+\item \textbf{Convergencia en norma:} Para \(k,m \geq N_1\):
+\[
+\|x^{(k)} - x^{(m)}\|_\infty = \sup_{n \in \mathbb{N}} |x_n^{(k)} - x_n^{(m)}| < \varepsilon
+\]
+Tomando \(m \to \infty\), obtenemos:
+\[
+\|x^{(k)} - x\|_\infty \leq \varepsilon \quad \text{para } k \geq N_1
+\]
+
+\item \textbf{Pertenencia a \(c_0\):} Como \(x^{(k)} \in c_0\), para cada \(k\) existe \(N_k\) tal que \(|x_n^{(k)}| < \varepsilon/2\) para \(n \geq N_k\). Luego:
+\[
+|x_n| \leq |x_n - x_n^{(k)}| + |x_n^{(k)}| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \quad \text{para } n \geq N_k
+\]
+Por tanto, \(\lim_{n \to \infty} x_n = 0\) y \(x \in c_0\).
+\end{enumerate}
+
+\section{Conclusión}
+
+Hemos demostrado que toda sucesión de Cauchy en \(c_0\) converge a un elemento de \(c_0\), por lo que \(c_0\) es un espacio de Banach (espacio normado completo).
+
+\end{document}
