@@ -1,0 +1,198 @@
+\documentclass{beamer}
+\usepackage{graphicx} % Para insertar imágenes
+
+\title{Análisis de la Radiación de un Pulsar mediante Integración Compleja}
+\author{Héctor Cabrera}
+\date{Agosto 2024}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}
+\frametitle{Introducción}
+Los pulsars son estrellas de neutrones que emiten radiación electromagnética periódica. En este estudio, se analiza la intensidad de la radiación de un pulsar usando una función compleja en el dominio de la frecuencia. El objetivo es calcular la integral compleja para entender la distribución de la radiación alrededor de una frecuencia característica \( \nu_0 \).
+\end{frame}
+
+\begin{frame}
+\frametitle{Conceptos Claves}
+\begin{itemize}
+    \item Pulsars: Estrellas de neutrones que emiten radiación electromagnética en pulsos regulares debido a su rápida rotación y campo magnético fuerte.
+    \item Distribución de la radiación alrededor de una frecuencia característica \( \nu_0 \): Análisis de cómo se concentra la radiación del pulsar cerca de una frecuencia específica, \( \nu_0 \), para entender la intensidad y el patrón de la radiación emitida.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Teorema 7.3.1}
+Sea \( C \) un contorno cerrado simple y sea \( f(z) \) analítica sobre \( C \) y en el interior de \( C \) excepto en un número finito de singularidades \( z_1, z_2, \dots, z_k \) contenidas en el interior de \( C \). Entonces:
+
+\[
+\int_C f(z) dz = 2\pi i \sum_{n=1}^{k} \text{Res}(f(z), z_n)
+\]
+
+donde la integral es formada a lo largo de \( C \) y en dirección positiva.
+\end{frame}
+
+\begin{frame}
+\frametitle{Teorema 7.4.1}
+Supongamos que \( f(z) \) es analítica en una vecindad de \( z = z_0 \), excepto en \( z_0 \), en el cual tiene un polo de orden \( m \), entonces
+
+\[
+\text{Res}(f(z), z_0) = b_1 = \frac{1}{(m-1)!} \lim_{z \to z_0} \frac{d^{m-1}}{dz^{m-1}} \left[ (z - z_0)^m f(z) \right]
+\]
+\end{frame}
+
+\begin{frame}
+\frametitle{Modelo Matemático}
+La función compleja que describe la intensidad de la radiación es:
+
+\[
+I(\nu) = \frac{e^{i \nu \tau}}{(\nu - \nu_0)^2 + \gamma^2}
+\]
+
+donde:
+\begin{itemize}
+    \item \( \nu_0 \) es la frecuencia característica del pulsar.
+    \item \( \gamma \) es el ancho de la línea de emisión.
+    \item \( \tau \) es el parámetro de fase.
+    \item \( \Gamma \) es el contorno.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Cálculo de la Integral}
+Para evaluar la integral compleja:
+
+\[
+\int_{\Gamma} \frac{e^{i \nu \tau}}{(\nu - \nu_0)^2 + \gamma^2} \, d\nu
+\]
+
+donde \( \Gamma \) es un contorno que solo contiene a los puntos por encima del eje real. Usamos el teorema de los residuos. Los polos están en:
+
+\[
+\nu = \nu_0 \pm i \gamma
+\]
+
+El residuo en \( \nu_0 + i \gamma \) es:
+
+\[
+\text{Res}\left( \frac{e^{i \nu \tau}}{(\nu - \nu_0)^2 + \gamma^2}, \nu_0 + i \gamma \right) = \frac{e^{i (\nu_0 + i \gamma) \tau}}{2 i \gamma}
+\]
+
+La integral es:
+
+\[
+\int_{\Gamma} \frac{e^{i \nu \tau}}{(\nu - \nu_0)^2 + \gamma^2} \, d\nu = 2 \pi i \cdot \frac{e^{i (\nu_0 + i \gamma) \tau}}{2 i \gamma}
+\]
+
+
+\end{frame}
+
+\begin{frame}
+\frametitle{Ejemplo Numérico: Parámetros}
+Consideramos los siguientes valores:
+\begin{itemize}
+    \item \( \nu_0 = 1400 \text{ MHz} \)
+    \item \( \gamma = 5 \text{ MHz} \)
+    \item \( \tau = 0.0001 \text{ s} \)
+     \item \
+     \( \Gamma \) contiene al punto \( \nu_0 + i \gamma \).
+\end{itemize}
+
+El residuo se calcula como:
+
+\[
+\text{Res} = \frac{e^{i (\nu_0 \cdot \tau)} e^{-\gamma \cdot \tau}}{2 i \gamma}
+\]
+
+
+
+\end{frame}
+
+\begin{frame}
+\frametitle{Cálculo del Residuo}
+Calculamos:
+
+\[
+e^{i (1400 \cdot 0.0001)} = e^{i \cdot 0.14} \approx \cos(0.14) + i \sin(0.14) \approx 0.990 + i \cdot 0.14
+\]
+
+\[
+e^{-0.0005} \approx 0.9995
+\]
+
+\[
+e^{i \cdot 0.14 - 0.0005} \approx (0.990 + i \cdot 0.14) \cdot 0.9995 \approx 0.9895 + i \cdot 0.1397
+\]
+
+\end{frame}
+
+\begin{frame}
+\frametitle{Cálculo del Residuo}
+Calculamos:
+
+\[
+e^{i (1400 \cdot 0.0001)} = e^{i \cdot 0.14} \approx \cos(0.14) + i \sin(0.14) \approx 0.990 + i \cdot 0.14
+\]
+
+\[
+e^{-0.0005} \approx 0.9995
+\]
+
+\[
+e^{i \cdot 0.14 - 0.0005} \approx (0.990 + i \cdot 0.14) \cdot 0.9995 \approx 0.9895 + i \cdot 0.1397
+\]
+\end{frame}
+
+\begin{frame}
+\frametitle{Residuo Final}
+El residuo se calcula como:
+
+\[
+\text{Res} = \frac{0.989 + i \cdot 0.1397}{2 i \cdot 5} = \frac{0.989 + i \cdot 0.1397}{10 i}
+\]
+
+Separando la parte real e imaginaria:
+
+\[
+\text{Res} = -0.0989 i + 0.01397
+\]
+
+Multiplicando por \( 2\pi i \):
+
+\[
+\int_{\Gamma} \frac{e^{i \nu \tau}}{(\nu - \nu_0)^2 + \gamma^2} d\nu = 2 \pi i \cdot (-0.0989 i + 0.01397)
+\]
+
+\[
+= 2 \pi \cdot 0.0989 + 2 \pi i \cdot 0.01397
+\]
+
+\[
+= 0.1978 \pi + 0.0279 \pi i
+\]
+\end{frame}
+
+\begin{frame}
+\frametitle{Interpretación física}
+\begin{itemize}
+    \item Interpretación Física: La magnitud de la integral muestra la intensidad total de la radiación cerca de la frecuencia \( \nu_0 \), mientras que la parte imaginaria proporciona información sobre la fase de la radiación. La combinación de ambos términos sugiere cómo la radiación se distribuye en el espacio complejo, afectando la interpretación espectral.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Gráfica de Intensidad}
+\includegraphics[width=\textwidth]{image.png}
+\end{frame}
+
+\begin{frame}
+\frametitle{Conclusión}
+\begin{itemize}
+    \item La intensidad de la radiación es máxima en la frecuencia \( \nu_0 \), con un valor de \( 0.1978 \pi \).
+    \item El ancho de línea \( \gamma \) afecta la forma del pico, y la fase \( \tau \) introduce variaciones periódicas en la parte imaginaria.
+    \item Los resultados numéricos y gráficos confirman que el pico en la intensidad coincide con la frecuencia característica y es modulado por el ancho de línea \( \gamma \).
+\end{itemize}
+Estos hallazgos proporcionan una visión detallada de la distribución de la radiación del pulsar y cómo la integración compleja puede aplicarse para analizar fenómenos astrofísicos.
+\end{frame}
+
+\end{document}
