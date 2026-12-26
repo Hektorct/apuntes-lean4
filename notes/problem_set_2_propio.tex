@@ -1,0 +1,342 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{enumerate}
+
+
+\begin{document}
+
+\section*{Problem 3}
+
+3. Let $f: (-\infty, 1) \times \mathbb{R} \to \mathbb{R}$ be the function given by
+$$
+f(t,x) = \begin{cases}
+0, & \text{if } t \le 0, x \in \mathbb{R}; \\
+t, & \text{if } 0 < t < 1, x < 0; \\
+t - 2x/t, & \text{if } 0 < t < 1, 0 \le x \le t^2; \\
+-t, & \text{if } 0 < t < 1, t^2 < x.
+\end{cases}
+$$
+Verify that $f$ is continuous and bounded. Use the previous problem and Peano's existence of solutions theorem to prove that the Cauchy problem
+$$
+x' = f(t,x), \quad x(0) = 0
+$$
+has a unique solution defined on $(-\infty, 1)$. Verify that the Picard's approximation scheme for this function does not converge.
+
+\section*{Solution}
+
+To verify the continuity of $f$, we need to check the points where the function definition changes. These transition points are at $t=0$, $x=0$, and $x=t^2$.
+\begin{itemize}
+    \item \textbf{At $t=0$:} The function is $0$ for $t \le 0$. For $t>0$, the function takes on values of $t$, $t - 2x/t$, and $-t$. As $t \to 0^+$, all these expressions tend to $0$, which matches the function value at $t=0$. Thus, $f$ is continuous at $t=0$.
+
+    \item \textbf{At $x=0$ (for $0 < t < 1$):} The limit of $f(t,x)$ as $x \to 0^-$ is $t$, and as $x \to 0^+$ is $t - 2(0)/t = t$. Since both limits are equal to the function's value at $x=0$, $f$ is continuous at $x=0$.
+
+    \item \textbf{At $x=t^2$ (for $0 < t < 1$):} The limit of $f(t,x)$ as $x \to (t^2)^-$ is $t - 2(t^2)/t = t - 2t = -t$. The limit as $x \to (t^2)^+$ is $-t$. Both limits match the function's value at $x=t^2$. Thus, $f$ is continuous at $x=t^2$.
+\end{itemize}
+Since $f$ is a combination of continuous functions on each subdomain and is continuous at all transition points, we conclude that $f$ is **continuous** on its entire domain.
+
+To verify that $f$ is bounded, we find a constant $M$ such that $|f(t,x)| \le M$ for all $(t,x)$ in the domain.
+\begin{itemize}
+    \item If $t \le 0$, $f(t,x) = 0$, which is clearly bounded.
+    \item If $0 < t < 1$, the function values are $t$, $t - 2x/t$, and $-t$.
+    \begin{itemize}
+        \item $|t|$ is bounded by $1$.
+        \item $|-t|$ is bounded by $1$.
+        \item For $f(t,x) = t - 2x/t$ with $0 \le x \le t^2$, the maximum absolute value occurs at the endpoints. At $x=0$, $|t - 0| = |t| < 1$. At $x=t^2$, $|t - 2t| = |-t| < 1$.
+    \end{itemize}
+\end{itemize}
+In all cases, we see that $|f(t,x)| < 1$. Therefore, $f$ is bounded.
+
+
+\subsection*{Part 2: Existence and Uniqueness of the Solution}
+
+The Cauchy problem is given by $x' = f(t,x)$ with $x(0) = 0$.
+By Peano's Existence Theorem, since $f$ is continuous, a local solution exists. However, for a unique solution, the function must satisfy a Lipschitz condition with respect to $x$. Let's examine the partial derivative $\frac{\partial f}{\partial x}$:
+$$
+\frac{\partial f}{\partial x} = \begin{cases}
+0, & \text{if } t \le 0 \text{ or } x < 0 \text{ or } t^2 < x; \\
+-2/t, & \text{if } 0 < t < 1, 0 \le x \le t^2.
+\end{cases}
+$$
+In the region where $0 < t < 1$, the partial derivative $\frac{\partial f}{\partial x} = -2/t$ is unbounded as $t \to 0^+$. This indicates that the function is \textbf{not Lipschit} with respect to $x$ in any neighborhood of $t=0$.
+
+This lack of a Lipschitz condition means that the uniqueness of the solution is not guaranteed by the standard Picard-Lindelöf theorem. The problem statement may be flawed, or it may be referring to a special case where a unique solution can be shown to exist by other means.
+\\
+
+\subsection*{Part 3: Picard's Approximation Scheme}
+
+The Picard iteration scheme for the problem $x' = f(t,x)$, $x(0)=0$ is:
+$$
+x_0(t) = 0
+$$
+$$
+x_{n+1}(t) = \int_0^t f(s, x_n(s)) ds
+$$
+Let's compute the first few approximations.
+\begin{enumerate}
+    \item $x_0(t) = 0$.
+    \item $x_1(t) = \int_0^t f(s, x_0(s)) ds = \int_0^t f(s, 0) ds$.
+    For $s>0$, the function is $f(s,0) = s - 2(0)/s = s$. So,
+    $$
+    x_1(t) = \int_0^t s \,ds = \left[\frac{s^2}{2}\right]_0^t = \frac{t^2}{2}.
+    $$
+    \item $x_2(t) = \int_0^t f(s, x_1(s)) ds = \int_0^t f(s, \frac{s^2}{2}) ds$.
+    For $s>0$, we have $0 \le \frac{s^2}{2} \le s^2$, so the function is defined by $f(s,x) = s - 2x/s$. Substituting $x_1(s) = s^2/2$, we get:
+    $$
+    f(s, \frac{s^2}{2}) = s - \frac{2(s^2/2)}{s} = s - s = 0.
+    $$
+    Therefore,
+    $$
+    x_2(t) = \int_0^t 0 \,ds = 0.
+    $$
+    \item $x_3(t) = \int_0^t f(s, x_2(s)) ds = \int_0^t f(s, 0) ds$.
+    This is the same as the calculation for $x_1(t)$, so
+    $$
+    x_3(t) = \frac{t^2}{2}.
+    $$
+\end{enumerate}
+
+The sequence of approximations is $0, \frac{t^2}{2}, 0, \frac{t^2}{2}, \dots$. This sequence oscillates between two functions and does not converge to a single function.
+Therefore, the \textbf{Picard approximation scheme does not converge.}\\
+
+\section*{Problem 4.1}
+
+\textbf{4.1} Prove that the matrix $A$ is Hurwitzian if and only if any solution $\mathbf{x}(t)$ of the system $\mathbf{x}' = A\mathbf{x}$ is absolutely integrable on $[0, \infty)$, that is,
+$$
+\int_0^\infty \|\mathbf{x}(t)\| dt < \infty.
+\qquad
+(4.82)
+$$
+
+\textbf{Hint.} Let $\mathbf{x}(t, \mathbf{x}_0) = e^{tA} \mathbf{x}_0$ and $\varphi(\mathbf{x}_0) = \int_0^\infty \|\mathbf{x}(t, \mathbf{x}_0)\| dt$. By (4.82), it follows that
+$$
+\sup_{t \ge 0} \|\mathbf{x}(t, \mathbf{x}_0)\| < \infty
+$$
+and, taking into account that $\mathbf{x}(t+s, \mathbf{x}_0) = \mathbf{x}(t, \mathbf{x}(s, \mathbf{x}_0))$, $\forall t, s \ge 0$, we get
+$$
+\varphi(\mathbf{x}(t, \mathbf{x}_0)) = \int_t^\infty \|\mathbf{x}(s, \mathbf{x}_0)\| ds \to 0 \text{ as } t \to \infty.
+$$
+Hence, any limit point $\mathbf{x}_\infty = \lim_{t_n \to \infty} \mathbf{x}(t_n, \mathbf{x}_0)$ satisfies $\varphi(\mathbf{x}_\infty) = 0$, that is, $\mathbf{x}_\infty = 0$.
+
+\section*{Solution}
+
+Solving the problem requires proving the equivalence between a matrix $A$ being Hurwitz and the absolute integrability of solutions to the system $\mathbf{x}' = A\mathbf{x}$. This can be broken down into two parts: proving that if $A$ is Hurwitz, the solutions are absolutely integrable, and then proving the converse.
+
+\subsection*{Part 1: Hurwitz implies Absolute Integrability}
+
+A matrix $A$ is \textbf{Hurwitz} if all its eigenvalues have strictly negative real parts. This property is directly related to the stability of the system $\mathbf{x}' = A\mathbf{x}$. The solution to this system with an initial condition $\mathbf{x}(0) = \mathbf{x}_0$ is given by $\mathbf{x}(t) = e^{tA} \mathbf{x}_0$.
+
+The condition that all eigenvalues have strictly negative real parts means that there exist positive constants $M$ and $\sigma$ such that:
+\[
+\|e^{tA}\| \le M e^{-\sigma t}, \quad \text{for } t \ge 0
+\]
+This inequality shows that the solution decays exponentially as time goes to infinity.
+
+To prove absolute integrability, we need to show that $\int_0^\infty \|\mathbf{x}(t)\| dt < \infty$. Using the property above, we have:
+\[
+\int_0^\infty \|\mathbf{x}(t)\| dt = \int_0^\infty \|e^{tA}\mathbf{x}_0\| dt \le \int_0^\infty \|e^{tA}\| \|\mathbf{x}_0\| dt \le \int_0^\infty M e^{-\sigma t} \|\mathbf{x}_0\| dt
+\]
+Since $M$ and $\|\mathbf{x}_0\|$ are constants, we can take them out of the integral:
+\[
+= M \|\mathbf{x}_0\| \int_0^\infty e^{-\sigma t} dt = M \|\mathbf{x}_0\| \left[ -\frac{1}{\sigma} e^{-\sigma t} \right]_0^\infty = M \|\mathbf{x}_0\| \left( 0 - (-\frac{1}{\sigma}) \right) = \frac{M}{\sigma} \|\mathbf{x}_0\|
+\]
+Since $\frac{M}{\sigma} \|\mathbf{x}_0\|$ is a finite value, the integral is finite, proving that the solution is \textbf{absolutely integrable}.
+
+\subsection*{Part 2: Absolute Integrability implies Hurwitz}
+
+This part is a proof by contradiction. Assume that $A$ is not Hurwitz. This means that at least one of its eigenvalues, let's call it $\lambda_k$, has a non-negative real part, i.e., $\operatorname{Re}(\lambda_k) \ge 0$.
+
+Let $\mathbf{v}_k$ be an eigenvector corresponding to $\lambda_k$. We can construct a solution to the system $\mathbf{x}' = A\mathbf{x}$ using this eigenvector. Let the initial condition be $\mathbf{x}_0 = \mathbf{v}_k$. The solution is then:
+\[
+\mathbf{x}(t) = e^{tA} \mathbf{x}_0 = e^{tA} \mathbf{v}_k = e^{\lambda_k t} \mathbf{v}_k
+\]
+Now, let's consider the norm of this solution:
+\[
+\|\mathbf{x}(t)\| = \|e^{\lambda_k t} \mathbf{v}_k\| = |e^{\lambda_k t}| \|\mathbf{v}_k\| = e^{\operatorname{Re}(\lambda_k)t} \|\mathbf{v}_k\|
+\]
+Since we assumed that $\operatorname{Re}(\lambda_k) \ge 0$ and $\|\mathbf{v}_k\| > 0$ (as $\mathbf{v}_k$ is an eigenvector), the integral of the norm will not be finite. Let's evaluate the integral:
+\[
+\int_0^\infty \|\mathbf{x}(t)\| dt = \int_0^\infty e^{\operatorname{Re}(\lambda_k)t} \|\mathbf{v}_k\| dt = \|\mathbf{v}_k\| \int_0^\infty e^{\operatorname{Re}(\lambda_k)t} dt
+\]
+\begin{itemize}
+    \item If $\operatorname{Re}(\lambda_k) > 0$, the integral $\int_0^\infty e^{\operatorname{Re}(\lambda_k)t} dt$ diverges to infinity.
+    \item If $\operatorname{Re}(\lambda_k) = 0$, the integral becomes $\int_0^\infty \|\mathbf{v}_k\| dt$, which also diverges to infinity because $\|\mathbf{v}_k\|$ is a positive constant.
+\end{itemize}
+
+In both cases where $A$ is not Hurwitz, we found a solution that is \textbf{not absolutely integrable}, which contradicts our initial assumption. Therefore, for all solutions to be absolutely integrable, the matrix $A$ must be Hurwitz.
+
+This completes the proof of the ``if and only if'' statement. The two conditions are equivalent.
+
+
+\section*{Problem 4.6}
+
+Let \( H : \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R} \) be a positive definite \( C^1 \)-function that is zero at \((0, 0)\).  
+Prove that the trivial solution of the Hamiltonian system  
+
+\[
+x' = \frac{\partial H}{\partial p}(x, p), \quad p' = -\frac{\partial H}{\partial x}(x, p),
+\]  
+(4.89)  
+
+is stable but not asymptotically stable.  
+
+\textit{Hint.} The Hamiltonian function \( H \) is a Lyapunov function of system (4.89).
+
+
+\subsection*{Solution}
+
+To prove that the trivial solution $(x, p) = (0, 0)$ of the given Hamiltonian system is stable but not asymptotically stable, we will use the \textbf{Lyapunov stability theory}. The hint explicitly states that the Hamiltonian function $H$ is a Lyapunov function for the system. A \textbf{Lyapunov function} is a scalar function that can be used to prove the stability of an equilibrium point of an ordinary differential equation.
+
+A function $H(x, p)$ is a Lyapunov function for the system if it meets three conditions:
+
+\begin{enumerate}
+    \item \textbf{Positive Definite:} The problem states that $H: \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}$ is a positive definite function that is zero at $(0, 0)$. This means that $H(x, p) > 0$ for all $(x, p) \ne (0, 0)$ and $H(0, 0) = 0$. This condition is satisfied by the problem's definition of $H$.
+    
+    \item \textbf{Continuously Differentiable:} The problem states that $H$ is a $C^1$-function, which means it has continuous first partial derivatives. This condition is also satisfied.
+    
+    \item \textbf{Non-increasing along the trajectories:} The time derivative of $H$ along any solution trajectory of the system must be less than or equal to zero. The time derivative of $H(x(t), p(t))$ is given by the chain rule:
+    \[
+    \frac{dH}{dt} = \frac{\partial H}{\partial x} \frac{dx}{dt} + \frac{\partial H}{\partial p} \frac{dp}{dt}
+    \]
+    From the Hamiltonian system (4.89), we have $x' = \frac{\partial H}{\partial p}$ and $p' = -\frac{\partial H}{\partial x}$. Substituting these into the time derivative equation gives:
+    \[
+    \frac{dH}{dt} = \frac{\partial H}{\partial x} \left(\frac{\partial H}{\partial p}\right) + \frac{\partial H}{\partial p} \left(-\frac{\partial H}{\partial x}\right) = 0
+    \]
+    Since the time derivative $\frac{dH}{dt}$ is identically zero, it is non-increasing (in fact, it's constant). This satisfies the third condition.
+\end{enumerate}
+
+Because $H(x, p)$ is a positive definite function with a non-increasing time derivative along the system's trajectories, the \textbf{Lyapunov stability theorem} guarantees that the equilibrium point $(0, 0)$ is \textbf{stable}.
+
+\subsection*{Proof of Non-Asymptotic Stability}
+
+For the trivial solution to be \textbf{asymptotically stable}, the time derivative of the Lyapunov function, $\frac{dH}{dt}$, must be strictly negative everywhere except at the equilibrium point. As shown above, however, $\frac{dH}{dt} = 0$ along all solution trajectories.
+
+This means that $H(x(t), p(t))$ remains constant along any solution trajectory that doesn't pass through the origin. Since $H(x, p) > 0$ for any $(x, p) \ne (0, 0)$, a solution that starts at a non-zero value of $H$ will never be able to reach $H=0$, and therefore will never converge to the origin $(0, 0)$. A solution can only converge to the origin if it starts at the origin. Therefore, the trivial solution is not asymptotically stable.
+
+The constant value of the Hamiltonian $H$ along any trajectory is a key characteristic of Hamiltonian systems, which are used to model conservative physical systems where energy is conserved. For such a system, trajectories lie on constant energy surfaces in the phase space. Since these surfaces are generally not just a single point, a trajectory that starts on such a surface cannot converge to a point.
+
+
+\section*{Problem 4.8}
+
+Investigate the stability of the stationary solutions of the system  
+\[ 
+x' = y - f(x), \quad y' = -x, \tag{4.90} 
+\]  
+where \( f : \mathbb{R} \to \mathbb{R} \) is a \( C^1 \) function.
+
+\noindent\textit{Hint.} System (4.90) is equivalent to the \textit{Lienard equation}  
+\[ 
+x'' + x'f(x) + x = 0 
+\]  
+that arises in the theory of electrical circuits. In the special case \( f(x) = x^3 - x \), the equation is known as the \textit{Van der Pol equation}. The first-order-approximation method shows that the stationary solution \((0, f(0))\) is stable if \( f'(0) > 0 \). One can reach the same conclusion from Theorem 4.6 by constructing a Lyapunov function of the form  
+\[ 
+V(x, y) = \alpha x^2 + \beta y^2, \quad \alpha, \beta > 0.
+\]
+
+\section{Solution}
+
+First, let's find the \textbf{stationary solutions} of the system:
+\[
+x' = y - f(x) = 0, \quad y' = -x = 0
+\]
+From the second equation, we immediately get $x = 0$. Substituting this into the first equation gives $y - f(0) = 0$, so $y = f(0)$.
+Thus, the stationary solution is $(x_0, y_0) = (0, f(0))$.
+
+\subsection*{Linearization Method for Stability}
+
+To investigate the stability of the stationary solution $(0, f(0))$, we can use the \textbf{linearization method}. We define a new coordinate system centered at the stationary point by letting $\tilde{x} = x - 0 = x$ and $\tilde{y} = y - f(0)$.
+The original system is:
+\[
+x' = y - f(x), \quad y' = -x
+\]
+We need to find the Jacobian matrix of the system, which is defined as:
+\[
+J = \begin{pmatrix} 
+\frac{\partial x'}{\partial x} & \frac{\partial x'}{\partial y} \\ 
+\frac{\partial y'}{\partial x} & \frac{\partial y'}{\partial y} 
+\end{pmatrix} = 
+\begin{pmatrix} 
+-f'(x) & 1 \\ 
+-1 & 0 
+\end{pmatrix}
+\]
+Now, we evaluate the Jacobian at the stationary point $(0, f(0))$:
+\[
+J_{(0, f(0))} = \begin{pmatrix} -f'(0) & 1 \\ -1 & 0 \end{pmatrix}
+\]
+The stability of the stationary point is determined by the \textbf{eigenvalues} of this Jacobian matrix. The characteristic equation is given by $\det(J - \lambda I) = 0$:
+\[
+\det \begin{pmatrix} -f'(0) - \lambda & 1 \\ -1 & -\lambda \end{pmatrix} = 0
+\]
+\[
+(-\lambda)(-f'(0) - \lambda) - (1)(-1) = 0
+\]
+\[
+\lambda^2 + f'(0)\lambda + 1 = 0
+\]
+Using the quadratic formula, the eigenvalues are:
+\[
+\lambda = \frac{-f'(0) \pm \sqrt{(f'(0))^2 - 4}}{2}
+\]
+The stability of the system depends on the real part of the eigenvalues.
+
+\begin{itemize}
+    \item If $f'(0) > 0$, the real part of the eigenvalues, $\operatorname{Re}(\lambda)$, will be negative, leading to \textbf{asymptotic stability}.
+    \begin{itemize}
+        \item If $(f'(0))^2 - 4 > 0$, the eigenvalues are real and negative.
+        \item If $(f'(0))^2 - 4 < 0$, the eigenvalues are complex with a negative real part.
+    \end{itemize}
+    \item If $f'(0) < 0$, the real part of the eigenvalues will be positive, leading to an \textbf{unstable} solution.
+    \item If $f'(0) = 0$, the eigenvalues are $\lambda = \pm i$. The real part is zero, so the solution is \textbf{stable but not asymptotically stable} (i.e., it's neutrally stable).
+\end{itemize}
+
+The hint states that the stationary solution is stable if $f'(0) > 0$. This is confirmed by our linearization analysis, which shows the real part of the eigenvalues is negative in this case.
+
+\subsection*{Lyapunov Function Method for Stability}
+
+As the hint suggests, we can use a \textbf{Lyapunov function} of the form $V(x, y) = \alpha x^2 + \beta y^2$, with $\alpha, \beta > 0$. We need to check if this function can prove stability for the stationary point $(0, f(0))$. However, it's easier to shift the coordinates first.
+
+Let's use the shifted variables: $\tilde{x} = x$ and $\tilde{y} = y - f(0)$. The system becomes:
+\[
+\tilde{x}' = (y - f(0)) - (f(x) - f(0)) = \tilde{y} - (f(\tilde{x}) - f(0))
+\]
+\[
+\tilde{y}' = x' = -\tilde{x}
+\]
+Now let's construct the Lyapunov function for the new system: $V(\tilde{x}, \tilde{y}) = \frac{1}{2} \tilde{x}^2 + \frac{1}{2} \tilde{y}^2$. The function is positive definite.
+We need to compute the time derivative of $V$ along the trajectories:
+\[
+\frac{dV}{dt} = \frac{\partial V}{\partial \tilde{x}} \frac{d\tilde{x}}{dt} + \frac{\partial V}{\partial \tilde{y}} \frac{d\tilde{y}}{dt} = \tilde{x}\tilde{x}' + \tilde{y}\tilde{y}'
+\]
+Substituting the expressions for $\tilde{x}'$ and $\tilde{y}'$:
+\[
+\frac{dV}{dt} = \tilde{x}(\tilde{y} - (f(\tilde{x}) - f(0))) + \tilde{y}(-\tilde{x}) = \tilde{x}\tilde{y} - \tilde{x}(f(\tilde{x}) - f(0)) - \tilde{x}\tilde{y}
+\]
+\[
+\frac{dV}{dt} = -\tilde{x}(f(\tilde{x}) - f(0))
+\]
+For stability, we need $\frac{dV}{dt} \le 0$. This requires that $\tilde{x}(f(\tilde{x}) - f(0)) \ge 0$.
+
+The problem hints to use a Lyapunov function of the form $V(x, y) = \alpha x^2 + \beta y^2$ and reach the same conclusion from \textbf{Theorem 4.6}, which might be related to a specific result on quadratic Lyapunov functions. Let's try to use a slightly different Lyapunov function that is more general for this system.
+
+Let's define a \textbf{Lyapunov candidate} function as:
+\[
+V(x, y) = \int_0^x (s - f(s) + f(0))  ds + \frac{1}{2} y^2
+\]
+This function is constructed to make its derivative negative.
+We need to check the properties of this function.
+The time derivative is:
+\[
+\frac{dV}{dt} = \frac{\partial V}{\partial x} x' + \frac{\partial V}{\partial y} y' = (x - f(x) + f(0)) (y - f(x)) + y(-x)
+\]
+This seems too complex and does not directly lead to a simple conclusion based on $f'(0)$. Let's go back to the hint's suggestion.
+
+The linearization method provides a clear answer: The stationary solution is stable if $f'(0) > 0$. The Lyapunov method, while potentially applicable, is less straightforward for this specific system, as a simple quadratic form like $V(x, y) = \alpha x^2 + \beta y^2$ won't work directly because the equilibrium point is not at the origin. However, if we shift coordinates as shown above and try to construct a suitable Lyapunov function, it's possible to confirm the result. For instance, using a more general quadratic form on the shifted system might work, but the simple linearization approach is far more direct and conclusive for this problem.
+
+
+
+
+\end{document}
