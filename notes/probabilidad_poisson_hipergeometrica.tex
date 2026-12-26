@@ -1,0 +1,79 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{titleblue}{RGB}{0,0,128}
+
+\setlist[itemize]{leftmargin=*, itemsep=2pt}
+
+\title{\color{titleblue}Soluciones de Probabilidad}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Problemas de Poisson}
+
+\subsection*{Ejercicio 1: Llegada de clientes}
+\begin{itemize}
+\item \textbf{Enunciado:} Promedio de 3 clientes/hora. Calcular $P(5)$.
+\item \textbf{Solución:}
+\begin{align*}
+P(5) &= \frac{3^5 e^{-3}}{5!} \\
+&= \frac{243 \cdot 0.049787}{120} \\
+&\approx 0.1008
+\end{align*}
+\end{itemize}
+\[
+\boxed{0.1008} \quad (10.08\%)
+\]
+
+\subsection*{Ejercicio 2: Defectos en producción}
+\begin{itemize}
+\item \textbf{Enunciado:} 2 defectos/100m. Calcular $P(3)$.
+\item \textbf{Solución:}
+\begin{align*}
+P(3) &= \frac{2^3 e^{-2}}{3!} \\
+&= \frac{8 \cdot 0.1353}{6} \\
+&\approx 0.1804
+\end{align*}
+\end{itemize}
+\[
+\boxed{0.1804} \quad (18.04\%)
+\]
+
+\section*{Problemas Hipergeométricos}
+
+\subsection*{Ejercicio 3: Productos defectuosos}
+\begin{itemize}
+\item \textbf{Parámetros:} $N=20$, $K=5$, $n=4$, $k=2$
+\item \textbf{Solución:}
+\begin{align*}
+\binom{5}{2} &= 10, \\
+\binom{15}{2} &= 105, \\
+\binom{20}{4} &= 4845 \\
+P(2) &= \frac{10 \times 105}{4845} \approx 0.2166
+\end{align*}
+\end{itemize}
+\[
+\boxed{0.2166} \quad (21.66\%)
+\]
+
+\subsection*{Ejercicio 4: Selección de estudiantes}
+\begin{itemize}
+\item \textbf{Parámetros:} $N=30$, $K=12$, $n=5$, $k=3$
+\item \textbf{Solución:}
+\begin{align*}
+\binom{12}{3} &= 220, \\
+\binom{18}{2} &= 153, \\
+\binom{30}{5} &= 142506 \\
+P(3) &= \frac{220 \times 153}{142506} \approx 0.2361
+\end{align*}
+\end{itemize}
+\[
+\boxed{0.2361} \quad (23.61\%)
+\]
+
+\end{document}
