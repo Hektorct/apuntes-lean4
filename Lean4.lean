@@ -4,3 +4,6 @@ import Lean4.ProbabilidadPoissonHipergeometrica
 import Lean4.TopologiaSeparacion
 import Lean4.TopologiaMetrizableLindelof
 import Lean4.TeoriaMedidaDCT
+import Lean4.StirlingCombinatoria
+import Lean4.JordanDescomposicion
+import Lean4.CocienteOperador
